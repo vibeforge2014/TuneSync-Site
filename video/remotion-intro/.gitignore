@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore scratch/archive exports, keep final master deliverables tracked
+out/*
+!out/TuneSync-Intro.mp4
+!out/TuneSync-cover.png
+!out/TuneSync-ending.png
