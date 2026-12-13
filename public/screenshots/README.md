@@ -1,29 +1,39 @@
 # Screenshots
 
-This folder holds the iOS screenshots referenced by the site. The current set
-was refreshed from the **TuneSync 1.0.32 / November 2026** capture
-(`ios-native/TuneSync/fastlane/screenshots/_source/2026-11-03/phone/`), taken
-on the iPhone 17 simulator at 1206 × 2622 with a localized demo library.
+This folder holds the iOS screenshots referenced by the site, captured on the
+iPhone 17 simulator at 1206 × 2622 (dark appearance, 9:41 status bar).
 
-Locale-specific shots live in `en/` (English UI) and `zh-CN/` (Simplified
-Chinese UI). Historically both folders contained the same Chinese capture;
-they now carry their own localized screenshots. Shared shots at the top level
-use the Chinese capture, which matches the site's default locale.
+Most locale shots now come from a **real library** — a WebDAV NAS already
+indexed in the persistent Simulator (≈2,900 tracks) — via the opt-in
+`RealLibraryCaptureUITests` in `ios-native/TuneSync/TuneSyncUITests/`. Lyrics on
+those shots are fetched live by the app. Audio Studio and take playback still use
+the earlier demo-library capture: a Simulator microphone only records silence,
+so a real take has to be sung on a device first.
+
+`en/` holds the English UI and `zh-CN/` the Simplified Chinese UI.
 
 ## Scene → filename mapping
 
-The source capture has seven scenes. Each is copied into the site under the
-filename the components expect:
+| Capture (test method)                 | `en/` and `zh-CN/` filename             | Where it appears                        | Source       |
+| ------------------------------------- | --------------------------------------- | --------------------------------------- | ------------ |
+| Home tab (`testCaptureBrowse`)        | `home.png`                              | Hero                                    | Real library |
+| Library overview (`testCaptureBrowse`)| `library.png`, `search.png`             | `/docs/library`, `/docs/discovery`      | Real library |
+| Add server (`testCaptureSources`)     | `sources.png`, `settings.png`           | Sources chapter, `/docs/settings`       | Real app UI  |
+| Player (`testCapturePlayerAndLyrics`) | `player.png`                            | Hero (back phone), playback chapter     | Real library |
+| Lyrics (`testCapturePlayerAndLyrics`) | `lyrics.png`                            | Lyrics & karaoke chapter                | Real library |
+| Sing mode (`testCaptureKaraoke`)      | `recording.png`                         | Sing & record chapter                   | Real library |
+| Audio Studio                          | `recording-studio.png`                  | Audio Studio chapter                    | Demo library |
+| Take playback                         | `take-playback.png`                     | Play-it-back chapter                    | Demo library |
 
-| Source scene                 | `en/` and `zh-CN/` filename    | Where it appears                              |
-| ---------------------------- | ------------------------------ | --------------------------------------------- |
-| `01Library.png`              | `home.png`, `library.png`, `search.png` | Hero, library row, `/docs/library`, `/docs/discovery` |
-| `02Sources.png`              | `sources.png`, `settings.png`  | Sources row, `/docs/settings`                 |
-| `03Player.png`               | `player.png`                   | Playback row                                  |
-| `04Lyrics.png`               | `lyrics.png`                   | Lyrics & karaoke row                          |
-| `05Studio.png`               | `recording-studio.png`         | Audio Studio row, `/docs/recording-studio`    |
-| `06Recording.png`            | `recording.png`                | Sing & record row                             |
-| `07RecordingPlayback.png`    | `take-playback.png`            | Play-it-back row                              |
+Re-capture (Simulator must already have the library indexed):
+
+```bash
+TEST_RUNNER_REAL_CAPTURE=1 TEST_RUNNER_REAL_CAPTURE_LANG=zh-Hans \
+TEST_RUNNER_REAL_CAPTURE_SONG="唯一" TEST_RUNNER_REAL_CAPTURE_DIR=/path/to/out \
+xcodebuild test-without-building -xctestrun <…>.xctestrun \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO \
+  -only-testing:TuneSyncUITests/RealLibraryCaptureUITests
+```
 
 Shared top-level shots used by the docs:
 

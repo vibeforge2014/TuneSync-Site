@@ -1,21 +1,46 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Server, Music4, ListMusic, Mic, AudioWaveform, PlayCircle } from "lucide-react";
 import Hero from "../../components/marketing/Hero";
+import ScrollStory, { type StoryChapter } from "../../components/marketing/ScrollStory";
+import LiveLyrics from "../../components/marketing/LiveLyrics";
+import Crate from "../../components/marketing/Crate";
 import IntroSection from "../../components/marketing/IntroSection";
 import FeatureRow from "../../components/marketing/FeatureRow";
 import FeatureGrid from "../../components/marketing/FeatureGrid";
-import TestimonialsSection from "../../components/marketing/TestimonialsSection";
 import CTASection from "../../components/marketing/CTASection";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const f = await getTranslations("features");
+  const h = await getTranslations("home");
+
+  const STORY: [string, string][] = [
+    ["sources", "sources.png"],
+    ["player", "player.png"],
+    ["lyrics", "lyrics.png"],
+    ["karaoke", "recording.png"],
+    ["audioStudio", "recording-studio.png"],
+    ["takePlayback", "take-playback.png"],
+  ];
+  const chapters: StoryChapter[] = STORY.map(([key, shot]) => ({
+    key,
+    eyebrow: f(`${key}.title`),
+    title: f(`${key}.featureTitle`),
+    description: f(`${key}.featureDesc`),
+    bullets: [1, 2, 3, 4].map((b) => f(`${key}.featureB${b}`)),
+    screenshot: `${locale}/${shot}`,
+    label: f(`${key}.screenshot`),
+  }));
 
   return (
     <>
       <Hero />
       <IntroSection />
+      <Crate />
+      <ScrollStory chapters={chapters} kicker={h("storyKicker")} />
+      {/* Narrow screens keep the stacked rows: a pinned stage needs room beside the copy. */}
+      <div className="story-fallback">
       <FeatureRow
         index={1}
         eyebrow={f("sources.title")}
@@ -79,8 +104,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         icon={PlayCircle}
         reverse
       />
+      </div>
+      <LiveLyrics />
       <FeatureGrid />
-      <TestimonialsSection />
       <CTASection />
     </>
   );

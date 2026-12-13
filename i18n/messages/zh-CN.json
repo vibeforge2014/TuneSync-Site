@@ -11,7 +11,7 @@
 	},
 	"meta": {
 		"title": "TuneSync — 把你的音乐，集中到一处",
-		"description": "连接 WebDAV、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 或本地文件夹，统一浏览与播放；支持无限播放与平滑过渡、同步歌词、人声分离，以及录制、混音与分享自己的演唱。"
+		"description": "连接 WebDAV、SMB、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 或本地文件夹，统一浏览与播放；支持无限播放与平滑过渡、同步歌词、人声分离，以及录制、混音与分享自己的演唱。"
 	},
 	"nav": {
 		"features": "功能特性",
@@ -27,7 +27,7 @@
 	"home": {
 		"badge": "TuneSync 1.0.32 · iPhone、iPad 与 Mac",
 		"headline": "<lead>把你的音乐，</lead><accent>集中到一处</accent>",
-		"subhead": "连接 WebDAV、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 或本地文件夹。TuneSync 把它们汇成一个曲库，用无限播放与平滑过渡接着听，跟随同步歌词，也能分离人声、录制并混音自己的演唱。",
+		"subhead": "连接 WebDAV、SMB、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 或本地文件夹。TuneSync 把它们汇成一个曲库：左右翻封面找专辑，无限播放接着听，点一句歌词跟着唱，再把自己的演唱录下来、混好音。",
 		"introTitle": "让音乐不再分散在多个 App 之间。",
 		"introBody": "TuneSync 将服务器、文件夹与播放器整合在一起，连接后即可开听，封面与元数据会在后台逐步补全。",
 		"ctaPrimary": "开始使用",
@@ -56,42 +56,119 @@
 			}
 		},
 		"phoneLabel": "TuneSync App 截图",
-		"testimonialsEyebrow": "用户评价",
-		"testimonialsTitle": "来自使用者的反馈",
-		"testimonials": {
-			"quote1": {
-				"text": "以前听自己的音乐需要在多个应用之间切换，连接 NAS 后，所有内容都集中在了一个地方。",
-				"author": "林一帆",
-				"role": "NAS 用户 · 自建 WebDAV"
-			},
-			"quote2": {
-				"text": "无限播放会在队列快见底时自动补上相近的歌，配合交叉淡化，听很久也不用手动切歌。",
-				"author": "M. Chen",
-				"role": "长时间连续播放"
-			},
-			"quote3": {
-				"text": "没想到可以在手机上去除原唱自行演唱，调低人声、跟随伴奏录制，再到音频工作室里混音。",
-				"author": "阿凯",
-				"role": "K 歌录音"
-			},
-			"quote4": {
-				"text": "曲库信息此前比较混乱，把文件标签与 MusicBrainz、iTunes 比对后，可以自己决定补全哪些字段。",
-				"author": "张芮",
-				"role": "元数据整理"
-			},
-			"quote5": {
-				"text": "iPad 上歌词有独立的阅读区域，随节拍轻微律动的背景也恰到好处，不会喧宾夺主。",
-				"author": "D. Wang",
-				"role": "iPad + iPhone"
-			},
-			"quote6": {
-				"text": "它在局域网中自动发现了我的服务器，配置后即完成连接，比预期更便捷。",
-				"author": "Eric",
-				"role": "家庭服务器上的 Plex"
-			}
-		},
 		"ctaTitle": "连接你的音乐，开始播放。",
-		"ctaBody": "添加一台服务器或一个本地文件夹即可开始播放，封面与元数据会在收听时逐步补全。"
+		"ctaBody": "添加一台服务器或一个本地文件夹即可开始播放，封面与元数据会在收听时逐步补全。",
+		"storyKicker": "功能巡览",
+		"live": {
+			"kicker": "实时歌词",
+			"title": "每一个字，都踩在拍子上。",
+			"song": "晚风",
+			"artist": "顾遥",
+			"play": "播放",
+			"pause": "暂停",
+			"seek": "播放进度",
+			"lines": [
+				"晚风轻轻吹过耳边",
+				"街灯照亮回家的路",
+				"脚步跟着旋律向前",
+				"熟悉的街道在心间",
+				"把喧闹留在门外",
+				"调大音量，闭上眼",
+				"今晚不必再追赶",
+				"这一刻，刚好属于自己"
+			]
+		},
+		"crate": {
+			"label": "专辑封面",
+			"prev": "上一张",
+			"next": "下一张",
+			"close": "返回资料库",
+			"play": "播放",
+			"pause": "暂停",
+			"songs": "{count} 首歌曲",
+			"albums": [
+				{
+					"title": "晚风",
+					"artist": "顾遥",
+					"tracks": [
+						"晚风",
+						"街灯",
+						"回家的路",
+						"这一刻"
+					]
+				},
+				{
+					"title": "潮汐",
+					"artist": "海屿乐队",
+					"tracks": [
+						"退潮",
+						"灯塔",
+						"盐",
+						"第二次涨潮"
+					]
+				},
+				{
+					"title": "午夜电台",
+					"artist": "林间",
+					"tracks": [
+						"调频 89.7",
+						"失眠的人",
+						"午夜来电",
+						"天亮以前"
+					]
+				},
+				{
+					"title": "夏日电车",
+					"artist": "白日梦俱乐部",
+					"tracks": [
+						"终点站",
+						"汽水",
+						"七月",
+						"下一站见"
+					]
+				},
+				{
+					"title": "第七号房间",
+					"artist": "陈默",
+					"tracks": [
+						"门牌",
+						"旧唱机",
+						"窗外的雨",
+						"第七号房间"
+					]
+				},
+				{
+					"title": "雾中城市",
+					"artist": "北岸",
+					"tracks": [
+						"清晨六点",
+						"雾",
+						"高架桥",
+						"回声"
+					]
+				},
+				{
+					"title": "慢火车",
+					"artist": "青禾",
+					"tracks": [
+						"慢火车",
+						"麦田",
+						"小站",
+						"远方来信"
+					]
+				},
+				{
+					"title": "黑胶时光",
+					"artist": "未知艺人",
+					"tracks": [
+						"A 面",
+						"B 面",
+						"间奏",
+						"彩蛋"
+					]
+				}
+			]
+		}
 	},
 	"features": {
 		"title": "功能概览",
@@ -99,24 +176,24 @@
 		"pageTitle": "功能特性",
 		"library": {
 			"title": "曲库",
-			"desc": "把各来源的歌曲、专辑、歌手与歌单放在一起，全库搜索。",
-			"featureTitle": "把分散的音乐汇成一个曲库",
-			"featureDesc": "按歌曲、专辑、歌手或歌单浏览，也可以搜索整个曲库。添加文件夹后即可开听，封面与元数据会在收听时逐步补全。",
-			"featureB1": "浏览歌曲、专辑、歌手与歌单",
-			"featureB2": "跨所有已连接来源全库搜索",
-			"featureB3": "索引在后台进行时也能立即播放",
-			"featureB4": "封面与元数据渐进补全",
+			"desc": "首页汇集最近播放与新加的专辑；资料库里左右翻封面，也能全库搜索。",
+			"featureTitle": "左右翻一翻，找到那张老唱片",
+			"featureDesc": "首页把最近播放和新加的专辑放在一起。资料库里可以左右翻专辑封面，点开专辑再返回，封面还停在刚才的位置；想直接找，就搜歌名、专辑或歌手。",
+			"featureB1": "首页汇集最近播放与最近添加",
+			"featureB2": "左右翻阅专辑封面",
+			"featureB3": "按歌名、专辑或歌手全库搜索",
+			"featureB4": "长专辑滚动更流畅",
 			"screenshot": "曲库界面"
 		},
 		"sources": {
 			"title": "音乐来源",
-			"desc": "WebDAV、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 与本地文件夹。",
+			"desc": "WebDAV、SMB、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 与本地文件夹。",
 			"featureTitle": "连接你已经拥有的音乐",
-			"featureDesc": "添加 WebDAV 服务器、选择音乐服务器，或导入本地文件夹。TuneSync 只索引你选中的目录，添加后即可开播，封面与元数据会在后台逐步补全。",
-			"featureB1": "支持 HTTPS 的 WebDAV，以及本地音乐文件夹",
-			"featureB2": "Plex、Subsonic、Navidrome、Jellyfin、Emby",
-			"featureB3": "Synology Audio Station 与文件夹级索引",
-			"featureB4": "索引未完成时即可开始播放",
+			"featureDesc": "添加 WebDAV 服务器、查找局域网里的 SMB 共享，或选择一台音乐服务器，也可以导入本地文件夹。TuneSync 只索引你选中的目录，扫描时就能播放已经入库的歌。",
+			"featureB1": "WebDAV（支持 HTTPS）与本地文件夹",
+			"featureB2": "自动发现附近的 SMB 服务器",
+			"featureB3": "Plex、Jellyfin、Emby、Navidrome、Subsonic、Audio Station",
+			"featureB4": "扫描未完成时即可开始播放",
 			"screenshot": "添加服务器界面"
 		},
 		"player": {
@@ -134,9 +211,9 @@
 			"title": "歌词与 K 歌",
 			"desc": "同步或静态歌词，字号与动效可调，一键进入演唱模式。",
 			"featureTitle": "逐句跟唱，一键切到演唱",
-			"featureDesc": "有时间轴时歌词随播放滚动并高亮当前行，没有时间轴则以纯文本静态显示。字号与动效都能自行调整；点击麦克风即可在设备端分离人声与伴奏，也可选用已配置的可选云端服务。",
+			"featureDesc": "有时间轴时歌词随播放滚动并高亮当前行，点一句就能跳到那一句。字号与动效都能自行调整；点麦克风即可在设备上分离人声与伴奏，也可以使用你配置的云端服务。",
 			"featureB1": "同步或静态歌词，字号可调",
-			"featureB2": "可选的节拍律动效果，在设备端识别",
+			"featureB2": "点一句歌词，跳到那一句",
 			"featureB3": "设备端人声分离，或可选云端服务",
 			"featureB4": "从歌词页一键进入演唱模式",
 			"screenshot": "同步歌词界面"
@@ -153,21 +230,21 @@
 			"screenshot": "录音进行中界面"
 		},
 		"audioStudio": {
-			"title": "音频工作室",
+			"title": "后期混音",
 			"desc": "在真实波形上混音、裁剪与补录，随时对比「编辑后」与「原始」。",
 			"featureTitle": "把一次演唱，打磨成想留下的版本",
-			"featureDesc": "在音频工作室打开已保存的录音：平衡人声与伴奏，裁剪保留片段，或补录其中一段。可选「人声突出」「自然融合」「现场氛围」预设，再微调音色、空间与人声对齐。随时切换「编辑后 / 原始」，源文件永远不会被覆盖。",
+			"featureDesc": "在「后期混音」里打开已保存的录音：平衡人声与伴奏，裁剪保留片段，或补录其中一段。可选「人声突出」「自然融合」「现场氛围」预设，再微调音色、空间与人声对齐。随时切换「编辑后 / 原始」，源文件永远不会被覆盖。",
 			"featureB1": "真实波形上的混音 / 裁剪 / 补录",
 			"featureB2": "人声突出、自然融合、现场氛围预设",
 			"featureB3": "音色、空间与人声对齐调节",
 			"featureB4": "编辑后 / 原始即时试听，非破坏保存",
-			"screenshot": "音频工作室界面"
+			"screenshot": "后期混音界面"
 		},
 		"takePlayback": {
 			"title": "回放作品",
 			"desc": "在播放器里听完成的作品，继续打磨或直接分享。",
 			"featureTitle": "在熟悉的播放器里，听自己的作品",
-			"featureDesc": "完成的录音会像普通曲目一样出现在播放器中，并拥有取自封面的背景色。先听一遍，决定哪里要改，回到音频工作室继续调整，满意后再把成品分享出去。",
+			"featureDesc": "完成的录音会像普通曲目一样出现在播放器中，并拥有取自封面的背景色。先听一遍，决定哪里要改，回到「后期混音」继续调整，满意后再把成品分享出去。",
 			"featureB1": "录音作品在同一个播放器中回放",
 			"featureB2": "反复打磨也不会丢失原始录音",
 			"featureB3": "可直接在应用内分享成品",
@@ -202,7 +279,7 @@
 		"player": "播放器",
 		"lyrics": "歌词",
 		"karaoke": "K 歌",
-		"recordingStudio": "音频工作室",
+		"recordingStudio": "后期混音",
 		"ai": "AI 助手",
 		"metadata": "元数据",
 		"discovery": "发现",
@@ -235,7 +312,7 @@
 			},
 			"step2": {
 				"title": "连服务器",
-				"body": "支持 WebDAV、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station，也可导入本地文件夹。先添加一个来源，再选择要索引的目录；连接状态与连接测试都集中在同一处。"
+				"body": "支持 WebDAV、SMB、Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station，也可导入本地文件夹。先添加一个来源，再选择要索引的目录；连接状态与连接测试都集中在同一处。"
 			},
 			"step3": {
 				"title": "添加曲库",
@@ -274,7 +351,8 @@
 				"mediaServers": "Plex、Jellyfin、Emby — 直接接入你已经在用的媒体服务器",
 				"subsonic": "Subsonic 与 Navidrome — 轻量的自建音乐服务器",
 				"synology": "Synology Audio Station — 登录 NAS 后添加其中的音乐目录",
-				"local": "本地文件夹 — 从「文件」导入音乐，与服务器内容一起浏览"
+				"local": "本地文件夹 — 从「文件」导入音乐，与服务器内容一起浏览",
+				"smb": "SMB — 家里的 NAS 与共享文件夹，App 会自动查找局域网中的 SMB 服务器"
 			},
 			"connect": {
 				"title": "连一台服务器",
@@ -446,11 +524,11 @@
 			},
 			"recordings": {
 				"title": "我的录音",
-				"body": "保存的作品位于「设置 → 我的录音」，为 .m4a 文件，可回放、分享或删除，也可进入音频工作室进行混音、裁剪与补录。录音同时包含你的人声与伴奏，并通过输入/输出延时补偿保持对齐。"
+				"body": "保存的作品位于「设置 → 我的录音」，为 .m4a 文件，可回放、分享或删除，也可进入「后期混音」混音、裁剪与补录。录音同时包含你的人声与伴奏，并通过输入/输出延时补偿保持对齐。"
 			},
 			"studio": {
-				"title": "在音频工作室里继续打磨",
-				"body": "「保存并停止」后选择「编辑录音」即可立即进入音频工作室，之后也能从「设置 → 我的录音」再次打开。编辑会渲染为单独的文件，原始录音不会被覆盖。"
+				"title": "在「后期混音」里继续打磨",
+				"body": "「保存并停止」后选择「编辑录音」即可立即进入「后期混音」，之后也能从「设置 → 我的录音」再次打开。编辑会渲染为单独的文件，原始录音不会被覆盖。"
 			},
 			"compatibility": {
 				"title": "K 歌设备兼容性",
@@ -462,12 +540,12 @@
 			}
 		},
 		"recordingStudio": {
-			"title": "音频工作室",
+			"title": "后期混音",
 			"lead": "平衡人声与伴奏、裁剪保留片段或补录，原始录音始终不受影响。",
-			"screenshot": "音频工作室波形与混音界面",
+			"screenshot": "后期混音波形与混音界面",
 			"open": {
 				"title": "如何打开",
-				"body": "保存 K 歌录音后选择「编辑录音」即可进入；之后也可从「设置 → 我的录音」打开音频工作室。"
+				"body": "保存 K 歌录音后选择「编辑录音」即可进入；之后也可从「设置 → 我的录音」打开「后期混音」。"
 			},
 			"workflow": {
 				"title": "编辑流程",
@@ -799,11 +877,11 @@
 		"faq": {
 			"title": "常见问题",
 			"q1": "如何将音乐添加到 TuneSync？",
-			"a1": "TuneSync 使用你自己的音乐库。可以导入本地文件夹，或连接 WebDAV 服务器，以及 Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 等音乐服务器。支持 FLAC、ALAC、M4A 等常见格式。",
+			"a1": "TuneSync 使用你自己的音乐库。可以导入本地文件夹，或连接 WebDAV、SMB 服务器，以及 Plex、Subsonic、Navidrome、Jellyfin、Emby、Synology Audio Station 等音乐服务器。支持 FLAC、ALAC、M4A 等常见格式。",
 			"q2": "TuneSync 需要联网吗？",
 			"a2": "核心播放功能可离线使用。下载专辑封面、歌词和元数据，或使用可选的 AI 功能时需要网络连接。",
 			"q3": "唱歌/K 歌模式如何工作？",
-			"a3": "播放歌曲时点击演唱/麦克风按钮，授予麦克风权限后，TuneSync 会显示同步歌词，并把你的声音与伴奏一起录制。录音保存在本机，可在音频工作室中混音、裁剪并分享。",
+			"a3": "播放歌曲时点击演唱/麦克风按钮，授予麦克风权限后，TuneSync 会显示同步歌词，并把你的声音与伴奏一起录制。录音保存在本机，可在「后期混音」中混音、裁剪并分享。",
 			"q4": "我的数据隐私吗？",
 			"a4": "是的。TuneSync 本地优先，不收集您的个人数据。详情请参阅我们的隐私政策。",
 			"q5": "支持哪些设备？",

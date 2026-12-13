@@ -28,6 +28,7 @@ export default async function LibraryPage({
       <KeyValueTable
         rows={[
           { k: "WebDAV / WebDAVs", v: t("protocols.webdav") },
+          { k: "SMB", v: t("protocols.smb") },
           { k: "Plex / Jellyfin / Emby", v: t("protocols.mediaServers") },
           { k: "Subsonic / Navidrome", v: t("protocols.subsonic") },
           { k: "Synology Audio Station", v: t("protocols.synology") },

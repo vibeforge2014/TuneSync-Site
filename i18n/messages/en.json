@@ -11,7 +11,7 @@
 	},
 	"meta": {
 		"title": "TuneSync — Your music, all in one place",
-		"description": "Connect WebDAV, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, or local folders. Browse and play one library, keep listening with infinite playback and smooth transitions, follow synced lyrics, separate vocals, and record, mix, and share your own takes."
+		"description": "Connect WebDAV, SMB, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, or local folders. Browse and play one library, keep listening with infinite playback and smooth transitions, follow synced lyrics, separate vocals, and record, mix, and share your own takes."
 	},
 	"nav": {
 		"features": "Features",
@@ -27,7 +27,7 @@
 	"home": {
 		"badge": "TuneSync 1.0.32 · iPhone, iPad & Mac",
 		"headline": "<lead>Your music,</lead><accent>all in one place</accent>",
-		"subhead": "Connect WebDAV, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, or local folders. TuneSync brings everything into one library, keeps playing with infinite playback and smooth transitions, follows synced lyrics, and lets you separate vocals to sing, record, and mix your own take.",
+		"subhead": "Connect WebDAV, SMB, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, or local folders. TuneSync turns them into one library: flip through covers to find an album, keep listening with infinite playback, tap a lyric to sing along, then record and mix your own take.",
 		"introTitle": "Music shouldn't be spread across half a dozen apps.",
 		"introBody": "TuneSync brings your servers, folders, and player together. Connect once and start listening while the rest of your library fills in.",
 		"ctaPrimary": "Get started",
@@ -56,42 +56,119 @@
 			}
 		},
 		"phoneLabel": "TuneSync app screenshot",
-		"testimonialsEyebrow": "User reviews",
-		"testimonialsTitle": "Feedback from users",
-		"testimonials": {
-			"quote1": {
-				"text": "I used to switch between several apps to play my own music. After connecting the NAS, everything is in one place.",
-				"author": "Lin Yifan",
-				"role": "NAS user · self-hosted WebDAV"
-			},
-			"quote2": {
-				"text": "Infinite playback quietly tops up the queue with similar tracks, and the crossfade keeps the music going without gaps.",
-				"author": "M. Chen",
-				"role": "Long listening sessions"
-			},
-			"quote3": {
-				"text": "I didn't expect to remove vocals and sing on my phone. Lower the original vocal, sing along, then open Audio Studio to mix the take.",
-				"author": "Kai",
-				"role": "Karaoke recording"
-			},
-			"quote4": {
-				"text": "My library info was fairly disorganized. Comparing file tags with MusicBrainz and iTunes let me choose exactly which fields to fill in.",
-				"author": "Zhang Rui",
-				"role": "Metadata cleanup"
-			},
-			"quote5": {
-				"text": "The iPad layout gives the lyrics their own space, and the beat-reactive background is a nice touch without being distracting.",
-				"author": "D. Wang",
-				"role": "iPad + iPhone"
-			},
-			"quote6": {
-				"text": "It found my server on the LAN and connected after a quick setup — easier than I expected.",
-				"author": "Eric",
-				"role": "Plex on a home server"
-			}
-		},
 		"ctaTitle": "Connect your music and start listening.",
-		"ctaBody": "Add a server or a local folder and press play — artwork and metadata fill in while you listen."
+		"ctaBody": "Add a server or a local folder and press play — artwork and metadata fill in while you listen.",
+		"storyKicker": "The tour",
+		"live": {
+			"kicker": "Live lyrics",
+			"title": "Every word lands on the beat.",
+			"song": "Evening Drift",
+			"artist": "Arden Vale",
+			"play": "Play",
+			"pause": "Pause",
+			"seek": "Playback position",
+			"lines": [
+				"Evening wind, it hums to you",
+				"Streetlights lead the way back home",
+				"Every step becomes a song",
+				"Let the quiet settle in",
+				"Leave the noise outside the door",
+				"Turn it up and close your eyes",
+				"Nothing left to chase tonight",
+				"This moment's yours, and that's enough"
+			]
+		},
+		"crate": {
+			"label": "Album covers",
+			"prev": "Previous album",
+			"next": "Next album",
+			"close": "Back to Library",
+			"play": "Play",
+			"pause": "Pause",
+			"songs": "{count} songs",
+			"albums": [
+				{
+					"title": "Evening Drift",
+					"artist": "Arden Vale",
+					"tracks": [
+						"Evening Drift",
+						"Streetlights",
+						"The Way Home",
+						"This Moment"
+					]
+				},
+				{
+					"title": "Tidal",
+					"artist": "The Islets",
+					"tracks": [
+						"Low Tide",
+						"Lighthouse",
+						"Salt",
+						"Second Swell"
+					]
+				},
+				{
+					"title": "Midnight Radio",
+					"artist": "Wren Hall",
+					"tracks": [
+						"89.7 FM",
+						"Sleepless",
+						"Late Caller",
+						"Before Dawn"
+					]
+				},
+				{
+					"title": "Summer Tram",
+					"artist": "Daydream Club",
+					"tracks": [
+						"End of the Line",
+						"Soda",
+						"July",
+						"See You Next Stop"
+					]
+				},
+				{
+					"title": "Room No. 7",
+					"artist": "Milo Chen",
+					"tracks": [
+						"Door Number",
+						"Old Turntable",
+						"Rain Outside",
+						"Room No. 7"
+					]
+				},
+				{
+					"title": "City in Fog",
+					"artist": "North Shore",
+					"tracks": [
+						"6 AM",
+						"Fog",
+						"Overpass",
+						"Echoes"
+					]
+				},
+				{
+					"title": "Slow Train",
+					"artist": "Juniper",
+					"tracks": [
+						"Slow Train",
+						"Wheat Fields",
+						"Small Station",
+						"Letters from Afar"
+					]
+				},
+				{
+					"title": "Vinyl Hours",
+					"artist": "Unknown Artist",
+					"tracks": [
+						"Side A",
+						"Side B",
+						"Interlude",
+						"Hidden Track"
+					]
+				}
+			]
+		}
 	},
 	"features": {
 		"title": "Features",
@@ -99,24 +176,24 @@
 		"pageTitle": "Features",
 		"library": {
 			"title": "Library",
-			"desc": "Songs, albums, artists, and playlists from every connected source, searchable in one place.",
-			"featureTitle": "One library for all your music",
-			"featureDesc": "Browse by song, album, artist, or playlist, or search the whole library. TuneSync starts playing as soon as folders are added, and artwork and metadata keep filling in while you listen.",
-			"featureB1": "Browse songs, albums, artists, and playlists",
-			"featureB2": "Search across every connected source",
-			"featureB3": "Play while indexing continues in the background",
-			"featureB4": "Artwork and metadata fill in gradually",
+			"desc": "Home gathers recent plays and new albums; flip through covers in Library or search everything.",
+			"featureTitle": "Flip through. Find that old record.",
+			"featureDesc": "Home brings recently played songs and new albums together. In Library, flip through album covers — open an album and close it, and the same cover is still centered. Or just search by song, album, or artist.",
+			"featureB1": "Recent plays and new albums on Home",
+			"featureB2": "Flip through album covers",
+			"featureB3": "Search by song, album, or artist",
+			"featureB4": "Smoother scrolling through long albums",
 			"screenshot": "Library screen"
 		},
 		"sources": {
 			"title": "Your sources",
-			"desc": "WebDAV, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, and local folders.",
+			"desc": "WebDAV, SMB, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, and local folders.",
 			"featureTitle": "Connect the music you already own",
-			"featureDesc": "Add a WebDAV server, pick a music server, or import local folders. TuneSync indexes only the folders you choose, and playback starts right away while artwork and metadata keep filling in.",
-			"featureB1": "WebDAV over HTTPS, plus local music folders",
-			"featureB2": "Plex, Subsonic, Navidrome, Jellyfin, Emby",
-			"featureB3": "Synology Audio Station and folder-level indexing",
-			"featureB4": "Play immediately while indexing continues",
+			"featureDesc": "Add a WebDAV server, find SMB shares on your network, pick a music server, or import local folders. TuneSync indexes only the folders you choose, and you can play what's already indexed while the rest scans.",
+			"featureB1": "WebDAV (with HTTPS) and local folders",
+			"featureB2": "Finds nearby SMB servers for you",
+			"featureB3": "Plex, Jellyfin, Emby, Navidrome, Subsonic, Audio Station",
+			"featureB4": "Play while the scan is still running",
 			"screenshot": "Add Server screen"
 		},
 		"player": {
@@ -134,9 +211,9 @@
 			"title": "Lyrics & karaoke",
 			"desc": "Synced or static lyrics with adjustable size and motion; one tap into sing mode.",
 			"featureTitle": "Follow every line, then switch to singing",
-			"featureDesc": "Lyrics scroll in time with the song with the current line highlighted, or stay still as plain text. Adjust text size and motion to suit you, then tap the mic to separate vocals and backing tracks — on device, or with an optional configured cloud service.",
+			"featureDesc": "Lyrics scroll in time with the song and highlight the current line — tap any line to jump to it. Adjust text size and motion to suit you, then tap the mic to separate vocals from the backing track on device, or with a cloud service you've configured.",
 			"featureB1": "Synced or static lyrics with adjustable text size",
-			"featureB2": "Optional motion that follows beats detected on device",
+			"featureB2": "Tap a line to jump to it",
 			"featureB3": "Vocal separation on device or via an optional cloud service",
 			"featureB4": "One tap from lyrics into sing mode",
 			"screenshot": "Synced lyrics screen"
@@ -235,7 +312,7 @@
 			},
 			"step2": {
 				"title": "Connect servers",
-				"body": "Connect WebDAV, Plex, Subsonic, Navidrome, Jellyfin, Emby, or Synology Audio Station — or import local folders. Add a source first, then choose which folders to index. Connection status and a connection test live in one place."
+				"body": "Connect WebDAV, SMB, Plex, Subsonic, Navidrome, Jellyfin, Emby, or Synology Audio Station — or import local folders. Add a source first, then choose which folders to index. Connection status and a connection test live in one place."
 			},
 			"step3": {
 				"title": "Add your library",
@@ -274,7 +351,8 @@
 				"mediaServers": "Plex, Jellyfin, Emby — connect to the media server you already run",
 				"subsonic": "Subsonic and Navidrome — lightweight self-hosted music servers",
 				"synology": "Synology Audio Station — sign in to your NAS and add its music folders",
-				"local": "Local folders — import music directly from Files, then browse it alongside your servers"
+				"local": "Local folders — import music directly from Files, then browse it alongside your servers",
+				"smb": "SMB — NAS and shared folders at home; TuneSync finds SMB servers on your network"
 			},
 			"connect": {
 				"title": "Connect a server",
@@ -799,7 +877,7 @@
 		"faq": {
 			"title": "Frequently Asked Questions",
 			"q1": "How do I add music to TuneSync?",
-			"a1": "TuneSync works with your own music library. Import local folders, or connect a WebDAV server or a music server such as Plex, Subsonic, Navidrome, Jellyfin, Emby, or Synology Audio Station. It plays FLAC, ALAC, M4A, and other common formats.",
+			"a1": "TuneSync works with your own music library. Import local folders, or connect a WebDAV or SMB server, or a music server such as Plex, Subsonic, Navidrome, Jellyfin, Emby, or Synology Audio Station. It plays FLAC, ALAC, M4A, and other common formats.",
 			"q2": "Does TuneSync require an internet connection?",
 			"a2": "Core playback works offline. An internet connection is needed for downloading album art, lyrics, and metadata, or when using optional AI features.",
 			"q3": "How does the karaoke/sing mode work?",

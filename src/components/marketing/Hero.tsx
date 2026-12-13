@@ -6,8 +6,9 @@ import { ArrowUpRight } from "lucide-react";
 import PhoneMockup from "./PhoneMockup";
 import AppStoreBadge from "../site/AppStoreBadge";
 import Reveal from "./Reveal";
+import Turntable from "./Turntable";
 
-const SOURCES = ["WEBDAV", "PLEX", "NAVIDROME", "JELLYFIN", "EMBY", "LOCAL FILES"];
+const SOURCES = ["WEBDAV", "SMB", "PLEX", "NAVIDROME", "JELLYFIN", "EMBY", "LOCAL FILES"];
 
 export default function Hero() {
   const t = useTranslations("home");
@@ -49,12 +50,12 @@ export default function Hero() {
 
         <Reveal variant="scale" delay={100} kinetic="hero" className="hero-art">
           <p className="hero-art-label">TUNESYNC®<br />SIDE A / 2026</p>
-          <div className="hero-disc" aria-hidden />
+          <Turntable />
           <div className="hero-phone-back" aria-hidden>
-            <PhoneMockup screenshot={`${locale}/player.png`} alt="" />
+            <PhoneMockup screenshot={`${locale}/player.png`} alt="" eager />
           </div>
           <div className="hero-phone">
-            <PhoneMockup screenshot={`${locale}/home.png`} alt={t("phoneLabel")} />
+            <PhoneMockup screenshot={`${locale}/home.png`} alt={t("phoneLabel")} eager />
           </div>
           <div className="hero-sticker" aria-hidden>YOUR MUSIC<br />YOUR WAY<br />↗</div>
         </Reveal>
