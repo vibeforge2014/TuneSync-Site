@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Info, Lightbulb, TriangleAlert, CheckCircle2 } from "lucide-react";
 import { asset } from "../../lib/assets";
+import StepsRail from "./StepsRail";
+import ZoomShot from "./ZoomShot";
 
 type CalloutVariant = "info" | "tip" | "warning" | "success";
 
@@ -35,7 +37,7 @@ export function Callout({
 }
 
 export function Steps({ children }: { children: ReactNode }) {
-  return <ol className="doc-steps">{children}</ol>;
+  return <StepsRail>{children}</StepsRail>;
 }
 
 export function Step({
@@ -74,12 +76,7 @@ export function ScreenshotPlaceholder({
     return (
       <figure className="doc-shot">
         <div className="doc-shot-frame">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={asset(`/screenshots/${screenshot}`)}
-            alt={label}
-            className="doc-shot-img"
-          />
+          <ZoomShot src={asset(`/screenshots/${screenshot}`)} alt={label} />
         </div>
         <figcaption className="doc-shot-caption">{label}</figcaption>
       </figure>

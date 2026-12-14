@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "../../../../i18n/routing";
 import DocsArticle from "../../../components/docs/DocsArticle";
+import GlideGrid from "../../../components/docs/GlideGrid";
 import { Rocket, Server, Music4, Mic, Sparkles, Wand2, TrendingUp, FileMusic, Settings, ArrowUpRight } from "lucide-react";
 
 const CARDS = [
@@ -28,15 +29,15 @@ export default async function DocsHomePage({ params }: { params: Promise<{ local
       <p className="text-lg text-[var(--fg-muted)]">{t("intro.lead")}</p>
       <p>{t("intro.body")}</p>
 
-      <div className="not-prose my-10 grid border-l border-t sm:grid-cols-2" style={{ borderColor: "var(--border)" }}>
+      <GlideGrid className="not-prose my-10 grid border-l border-t sm:grid-cols-2">
         {CARDS.map(({ href, icon: Icon, key }, i) => (
-          <Link key={href} href={href} className="group grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-r p-5 transition-colors hover:bg-[var(--lime)] hover:text-[#191916]" style={{ borderColor: "var(--border)" }}>
+          <Link key={href} href={href} className="glide-cell group grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-r p-5" style={{ borderColor: "var(--border)" }}>
             <span className="font-mono text-[10px] text-[var(--brand)]">{String(i + 1).padStart(2, "0")}</span>
             <span className="flex items-center gap-2 text-sm font-semibold"><Icon className="size-4" strokeWidth={1.6} />{tc(key)}</span>
             <ArrowUpRight className="size-4 text-[var(--fg-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         ))}
-      </div>
+      </GlideGrid>
     </DocsArticle>
   );
 }

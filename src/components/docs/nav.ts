@@ -44,3 +44,8 @@ export function findDocMeta(href: string) {
 		current: idx >= 0 ? flat[idx] : undefined,
 	}
 }
+
+/** `usePathname()` keeps the trailing slash (`trailingSlash: true`); nav hrefs don't. */
+export function docPath(pathname: string) {
+	return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+}

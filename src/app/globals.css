@@ -1031,6 +1031,43 @@ html[lang^="zh"] .crate-title { word-break: keep-all; overflow-wrap: anywhere; }
 /* Documentation */
 .docs-shell { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(5rem, 8vw, 8rem); }
 .docs-grid { display: grid; grid-template-columns: 13rem minmax(0, 50rem); gap: clamp(3rem, 7vw, 7rem); justify-content: center; }
+.docs-toc { display: none; }
+@media (min-width: 1280px) {
+  .docs-grid { grid-template-columns: 12.5rem minmax(0, 46rem) 11.5rem; gap: clamp(2.5rem, 4.5vw, 5.5rem); }
+  .docs-toc { position: sticky; top: 7rem; display: block; align-self: start; }
+}
+
+/* Sidebar: one bar marks the page and travels; one highlight follows the pointer. */
+.docs-nav { position: relative; }
+.docs-nav-bar, .docs-nav-ghost, .docs-toc-thumb, .glide-block { position: absolute; top: 0; left: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; }
+.docs-nav-bar { z-index: 2; background: var(--brand); }
+.docs-nav-ghost { z-index: 0; border-radius: 3px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.docs-nav-link { z-index: 1; transition: color var(--dur-2) var(--ease-out-soft); }
+.docs-mobile-label { animation: label-swap 420ms var(--ease-out-quint) both; }
+@keyframes label-swap { from { opacity: 0; translate: 0 0.4rem; } }
+
+/* On this page */
+.docs-toc-inner { font-size: 0.8rem; }
+.docs-toc-track { position: relative; margin-top: 0.8rem; border-left: 1px solid var(--border); }
+.docs-toc-thumb { z-index: 1; margin-left: -1px; background: var(--brand); }
+.docs-toc-list { margin: 0; padding: 0; list-style: none; }
+.docs-toc-list li { animation: toc-in 520ms var(--ease-out-quint) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes toc-in { from { opacity: 0; translate: -0.5rem 0; } }
+.docs-toc-list a { display: block; padding: 0.38rem 0 0.38rem 0.9rem; color: var(--fg-subtle); line-height: 1.45; text-decoration: none; transition: color var(--dur-2) var(--ease-out-soft), translate 420ms var(--ease-spring); }
+.docs-toc-list a:hover { color: var(--fg); }
+.docs-toc-list a[aria-current] { color: var(--fg); translate: 0.2rem 0; }
+
+/* Moving between pages: later pages wait to the right, earlier ones to the left. */
+.doc-enter { animation: doc-enter 620ms var(--ease-out-quint) both; }
+@keyframes doc-enter { from { opacity: 0; transform: translate3d(calc(var(--doc-dir, 1) * 2.75rem), 0, 0); } }
+.doc-enter .prose-doc h1 { animation: none; }
+
+/* Docs home: one block glides between cards. */
+.glide-grid { position: relative; border-color: var(--border); }
+.glide-block { z-index: 0; background: var(--lime); }
+.glide-cell { position: relative; z-index: 1; transition: color var(--dur-2) var(--ease-out-soft); }
+.glide-cell[data-glide] { color: #191916; }
+.glide-cell[data-glide] svg { color: #191916; }
 .docs-sidebar-label { font-family: var(--font-mono); font-size: 0.61rem; letter-spacing: 0.13em; }
 .scroll-progress-track { position: sticky; top: 4.75rem; z-index: 40; width: 100%; height: 2px; }
 .scroll-progress {
@@ -1066,6 +1103,13 @@ html[lang^="zh"] .crate-title { word-break: keep-all; overflow-wrap: anywhere; }
 .prose-doc img { border: 1px solid var(--border); }
 .doc-breadcrumb { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .doc-pager { border: 0 !important; background: var(--bg-elevated); }
+
+/* Screenshot lightbox: the thumbnail itself, lifted forward. */
+.zoom-layer { --bg: 0; position: fixed; inset: 0; z-index: 100; touch-action: none; }
+.zoom-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg-deep) 78%, transparent); opacity: var(--bg); backdrop-filter: blur(calc(var(--bg) * 14px)); -webkit-backdrop-filter: blur(calc(var(--bg) * 14px)); }
+.zoom-img { position: fixed; display: block; background: #000; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7); cursor: grab; transform-origin: 50% 50%; user-select: none; -webkit-user-drag: none; will-change: transform; }
+.zoom-img:active { cursor: grabbing; }
+.zoom-close { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(20,20,18,.55); color: #f3f1e9; cursor: pointer; opacity: var(--bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
 /* Support */
 .support-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: end; padding-block: clamp(4.5rem, 9vw, 8rem); border-bottom: 1px solid var(--border); }
@@ -1322,27 +1366,31 @@ html.theme-anim *::after {
 
 .doc-steps { margin: 1.75rem 0; padding: 0; list-style: none; }
 .doc-step { position: relative; display: flex; gap: 1rem; padding-bottom: 1.5rem; }
-.doc-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 0.84rem;
-  top: 2rem;
-  bottom: 0.25rem;
-  width: 1px;
-  background: var(--border);
-}
+/* One rail for the whole list: a track, and a fill that pours down as you read. */
+.doc-steps { position: relative; }
+.doc-steps::before, .doc-steps::after { content: ""; position: absolute; top: var(--rail-top, 1rem); left: 0.85rem; height: var(--rail-h, 0); pointer-events: none; }
+.doc-steps::before { width: 1px; background: var(--border); }
+.doc-steps::after { width: 2px; margin-left: -0.5px; background: var(--brand); transform: scaleY(var(--fill, 0)); transform-origin: 50% 0; }
 .doc-step-index {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 1.7rem;
   height: 1.7rem;
   flex-shrink: 0;
   place-items: center;
-  background: var(--brand);
-  color: #fffaf3;
+  border: 1px solid var(--brand);
+  background: var(--bg);
+  color: var(--brand);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.06em;
+  scale: 0.88;
+  transition: background 240ms var(--ease-out-soft), color 240ms var(--ease-out-soft), scale 560ms var(--ease-spring);
 }
+.doc-step[data-lit] .doc-step-index { background: var(--brand); color: #fffaf3; scale: 1; }
+/* Without JS (or before it runs) every step is simply shown as reached. */
+.doc-steps:not([style*="--fill"]) .doc-step-index { background: var(--brand); color: #fffaf3; scale: 1; }
 
 .doc-shot { margin: 2rem 0; }
 .doc-shot-frame {
@@ -1354,6 +1402,10 @@ html.theme-anim *::after {
   background-size: 28px 28px;
   background-position: center;
 }
+.doc-shot-zoom { display: block; padding: 0; border: 0; border-radius: 1.9rem; background: none; cursor: zoom-in; transition: scale 520ms var(--ease-spring); }
+.doc-shot-zoom:hover { scale: 1.02; }
+.doc-shot-zoom:active { scale: 0.98; transition-duration: 140ms; }
+.doc-shot-zoom:focus-visible { outline: 2px solid var(--brand); outline-offset: 6px; }
 .doc-shot-img {
   display: block;
   width: 100%;

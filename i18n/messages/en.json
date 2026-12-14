@@ -286,7 +286,10 @@
 		"settings": "Settings",
 		"plus": "TuneSync Plus",
 		"previous": "Previous",
-		"next": "Next"
+		"next": "Next",
+		"onThisPage": "On this page",
+		"zoomIn": "View larger",
+		"zoomClose": "Close image"
 	},
 	"docs": {
 		"intro": {

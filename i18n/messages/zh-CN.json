@@ -286,7 +286,10 @@
 		"settings": "设置",
 		"plus": "TuneSync Plus",
 		"previous": "上一篇",
-		"next": "下一篇"
+		"next": "下一篇",
+		"onThisPage": "本页内容",
+		"zoomIn": "查看大图",
+		"zoomClose": "关闭大图"
 	},
 	"docs": {
 		"intro": {
