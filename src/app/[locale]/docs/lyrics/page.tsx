@@ -26,8 +26,21 @@ export default async function LyricsPage({
       <p>{t("modes.body")}</p>
       <ul>
         <li>{t("modes.synced")}</li>
+        <li>{t("modes.line")}</li>
         <li>{t("modes.reading")}</li>
       </ul>
+
+      <h2>{t("extras.title")}</h2>
+      <ul>
+        <li>{t("extras.interlude")}</li>
+        <li>{t("extras.translation")}</li>
+      </ul>
+
+      <h2>{t("wordByWord.title")}</h2>
+      <p>{t("wordByWord.body")}</p>
+
+      <h2>{t("timing.title")}</h2>
+      <p>{t("timing.body")}</p>
 
       <h2>{t("sources.title")}</h2>
       <p>{t("sources.body")}</p>

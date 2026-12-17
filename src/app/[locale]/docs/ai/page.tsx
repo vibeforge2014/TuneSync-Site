@@ -70,9 +70,6 @@ export default async function AiPage({
       <Callout variant="tip" title={t("privacy.title")}>
         <p>{t("privacy.body")}</p>
       </Callout>
-
-      <h2>{t("trial.title")}</h2>
-      <p>{t("trial.body")}</p>
     </DocsArticle>
   );
 }

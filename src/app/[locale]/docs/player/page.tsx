@@ -46,6 +46,7 @@ export default async function PlayerPage({
         <li>{t("menu.importLrc")}</li>
         <li>{t("menu.searchLyrics")}</li>
         <li>{t("menu.generateLyrics")}</li>
+        <li>{t("menu.lyricsTiming")}</li>
         <li>{t("menu.searchMetadata")}</li>
         <li>{t("menu.aiDj")}</li>
         <li>{t("menu.sleep")}</li>

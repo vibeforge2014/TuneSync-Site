@@ -61,7 +61,7 @@
 		"storyKicker": "The tour",
 		"live": {
 			"kicker": "Live lyrics",
-			"title": "Every word lands on the beat.",
+			"title": "Lit up as it’s sung.",
 			"song": "Evening Drift",
 			"artist": "Arden Vale",
 			"play": "Play",
@@ -76,7 +76,32 @@
 				"Turn it up and close your eyes",
 				"Nothing left to chase tonight",
 				"This moment's yours, and that's enough"
-			]
+			],
+			"translations": [
+				"晚风轻轻吹过耳边",
+				"街灯照亮回家的路",
+				"脚步跟着旋律向前",
+				"熟悉的街道在心间",
+				"把喧闹留在门外",
+				"调大音量，闭上眼",
+				"今晚不必再追赶",
+				"这一刻，刚好属于自己"
+			],
+			"steps": [
+				"Preparing audio",
+				"Separating vocals",
+				"Transcribing and aligning"
+			],
+			"generate": "Generate Word-by-Word Lyrics",
+			"generated": "{count} lines timed word by word",
+			"modeLabel": "Lyric effect",
+			"modeLine": "Line",
+			"modeWord": "Word",
+			"translation": "Translation",
+			"timing": "Lyrics Timing",
+			"earlier": "0.1 s earlier",
+			"later": "0.1 s later",
+			"resetTiming": "Reset Lyrics Timing"
 		},
 		"crate": {
 			"label": "Album covers",
@@ -168,6 +193,41 @@
 					]
 				}
 			]
+		},
+		"deck": {
+			"kicker": "Player",
+			"title": "Flick to the next record.",
+			"label": "Album artwork",
+			"prev": "Previous",
+			"next": "Next",
+			"play": "Play",
+			"pause": "Pause",
+			"seek": "Playback position"
+		},
+		"studio": {
+			"kicker": "Recording studio",
+			"title": "Dial the vocal in by ear.",
+			"presets": "Vocal EQ presets",
+			"graph": "Vocal EQ frequency response",
+			"loudness": "Loudness",
+			"truePeak": "True peak",
+			"limiter": "Limiter",
+			"preset": {
+				"flat": "Flat",
+				"warm": "Warm",
+				"full": "Full",
+				"clear": "Clear",
+				"bright": "Bright",
+				"broadcast": "Broadcast",
+				"custom": "Custom"
+			},
+			"band": {
+				"highPass": "High-pass",
+				"low": "Low",
+				"body": "Body",
+				"presence": "Presence",
+				"air": "Air"
+			}
 		}
 	},
 	"features": {
@@ -198,24 +258,24 @@
 		},
 		"player": {
 			"title": "Playback",
-			"desc": "Lossless playback, infinite queue, smooth transitions, and a player that moves with the beat.",
+			"desc": "Lossless playback, endless queues, swipe the artwork to skip, and a backdrop that flows from the cover.",
 			"featureTitle": "Keep listening, without reaching for your phone",
-			"featureDesc": "Play FLAC, ALAC, and the rest of your library with background audio and a full queue. Infinite playback refills the queue with similar tracks as it runs low, and smooth transitions blend songs with a 1, 3, 5, or 8-second crossfade. The full-screen player takes its color from the artwork and can follow beats detected on device.",
+			"featureDesc": "Play FLAC, ALAC and the common formats in your library, in the background, with a full queue. When the queue runs low, Infinite Play adds similar songs; Smooth Transitions crossfade over 1, 3, 5 or 8 seconds. Swipe the artwork in the full-screen player to change songs; the backdrop takes its colours from the cover and flows slowly, and the progress bar springs back when you pull past the end.",
 			"featureB1": "FLAC, ALAC, and common formats with background playback",
 			"featureB2": "Infinite playback refills the queue automatically",
 			"featureB3": "1 / 3 / 5 / 8-second smooth transitions",
-			"featureB4": "Artwork-colored, beat-reactive player background",
+			"featureB4": "Swipe the artwork to skip; a backdrop that flows from the cover",
 			"screenshot": "Now Playing screen"
 		},
 		"lyrics": {
 			"title": "Lyrics & karaoke",
-			"desc": "Synced or static lyrics with adjustable size and motion; one tap into sing mode.",
-			"featureTitle": "Follow every line, then switch to singing",
-			"featureDesc": "Lyrics scroll in time with the song and highlight the current line — tap any line to jump to it. Adjust text size and motion to suit you, then tap the mic to separate vocals from the backing track on device, or with a cloud service you've configured.",
-			"featureB1": "Synced or static lyrics with adjustable text size",
-			"featureB2": "Tap a line to jump to it",
-			"featureB3": "Vocal separation on device or via an optional cloud service",
-			"featureB4": "One tap from lyrics into sing mode",
+			"desc": "A word-by-word sweep that follows the singer, bilingual lyrics, interlude count-ins and per-song timing.",
+			"featureTitle": "Each word lights up as it’s sung",
+			"featureDesc": "The lyric effect follows the lyrics: word timing sweeps word by word and stops when the singer does; line timing lights the whole line. Songs with line-synced lyrics can get word timing generated on device. Long interludes show three breathing dots that count you in. Bilingual lyrics show the original and translation together, and each song can be nudged earlier or later in 0.1 s steps.",
+			"featureB1": "Word sweep or line highlight, picked automatically",
+			"featureB2": "Generate word-by-word timing on device",
+			"featureB3": "Bilingual lyrics and interlude count-ins",
+			"featureB4": "Per-song lyrics timing, tuned by ear",
 			"screenshot": "Synced lyrics screen"
 		},
 		"karaoke": {
@@ -231,13 +291,13 @@
 		},
 		"audioStudio": {
 			"title": "Audio Studio",
-			"desc": "Mix, trim, and punch in on real waveforms; compare Edited with Original.",
+			"desc": "Mix, trim and punch in, with vocal EQ, loudness analysis and a limiter on export.",
 			"featureTitle": "Shape a take into the version worth keeping",
-			"featureDesc": "Open a saved recording in Audio Studio. Balance vocal and backing, trim the keep range, or punch in a section. Choose Vocal Forward, Natural Blend, or Stage Ambience, then adjust tone, space, and vocal alignment. Switch between Edited and Original at any time — the source take is never overwritten.",
+			"featureDesc": "Open a saved take in Audio Studio to balance vocal and backing, trim the keep range or punch in. Vocal EQ comes with Warm, Full, Clear, Bright and Broadcast presets, or drag the bands yourself; loudness analysis, vocal dynamics and a spectrum show what changed, and export is limited automatically. Switch between Edited and Original at any time; the source file is never overwritten.",
 			"featureB1": "Mix / Trim / Punch In on real waveforms",
 			"featureB2": "Vocal Forward, Natural Blend, Stage Ambience presets",
-			"featureB3": "Tone, space, and vocal alignment controls",
-			"featureB4": "Edited / Original A/B preview with non-destructive save",
+			"featureB3": "Vocal EQ presets and draggable bands",
+			"featureB4": "Loudness analysis, export limiter, non-destructive saves",
 			"screenshot": "Audio Studio screen"
 		},
 		"takePlayback": {
@@ -253,7 +313,7 @@
 		},
 		"metadata": {
 			"title": "Metadata",
-			"desc": "Compare file tags, MusicBrainz, and iTunes data, then choose which fields to apply."
+			"desc": "Compare file tags with MusicBrainz and iTunes; Library Doctor completes a whole category at once."
 		},
 		"recognition": {
 			"title": "Song recognition",
@@ -403,7 +463,7 @@
 			"modes": {
 				"title": "Three modes",
 				"body": "The full-screen player switches between three views at the bottom — tap to change:",
-				"normal": "Standard — big artwork, track title and artist, scrubber, playback controls. The background gradient is pulled from the artwork, so it's different for every track.",
+				"normal": "Standard — large artwork, title and artist, progress and playback controls. Swipe the artwork left or right to change songs; the backdrop takes its colours from the cover and flows slowly.",
 				"lyrics": "Lyrics — scroll line by line in time with the song, current line highlighted. Tracks without timing fall back to reading mode (plain text).",
 				"queue": "Queue — view and reorder upcoming tracks."
 			},
@@ -421,10 +481,11 @@
 				"body": "The full-screen player's top menu has:",
 				"importLrc": "Import LRC — pick a lyrics file, reads the timing and applies instantly",
 				"searchLyrics": "Search lyrics — from LRCLIB / Genius / Musixmatch",
-				"generateLyrics": "Generate synced lyrics — when you only have plain text, let AI figure out the timing on-device",
+				"generateLyrics": "Generate Word-by-Word Lyrics — adds word timing on device to line-synced lyrics; plain-text lyrics can get line sync instead",
 				"searchMetadata": "Search metadata — find artwork and release info for the current track",
 				"aiDj": "AI DJ — let AI queue songs based on your taste",
-				"sleep": "Sleep timer — auto-stops after 15 min to 1 hour"
+				"sleep": "Sleep timer — auto-stops after 15 min to 1 hour",
+				"lyricsTiming": "Lyrics Timing — shift this song’s lyrics earlier or later in 0.1 s steps"
 			},
 			"queue": {
 				"title": "Play queue",
@@ -437,14 +498,15 @@
 		},
 		"lyrics": {
 			"title": "Lyrics",
-			"lead": "Line-by-line synced lyrics, reading mode, and multi-source lyric retrieval.",
+			"lead": "Word- or line-synced lyrics, bilingual lyrics, manual timing, and lyrics from several sources.",
 			"shotLyrics": "Synced lyrics screen",
 			"shotHint": "Screenshot from the current version.",
 			"modes": {
-				"title": "Two modes",
-				"body": "The lyrics view switches automatically based on whether timing exists:",
-				"synced": "Synced: aligned to playback, current line highlighted, auto-scroll. Tap a line to jump there; drag up or down to browse (it resumes following the current position after a moment). Gradient masks fade the top and bottom edges. Animations are driven by a dedicated motion engine, with a fullscreen background that breathes through the artwork's color. Honors the system Reduce Motion setting.",
-				"reading": "Reading: just plain-text lyrics, no timing. Good when you want to read without the scroll."
+				"title": "Three effects",
+				"body": "The lyric effect follows the lyrics themselves; there is no switch:",
+				"synced": "Word: when lyrics carry word timing (enhanced LRC, or generated on device), the sweep follows the actual singing word by word and stops when the singer does.",
+				"reading": "Reading: plain-text lyrics with no timing, for when you just want to read.",
+				"line": "Line: with line timing only, the current line lights up as a whole and the view scrolls; finished lines scroll fully out of view. Tap a line to jump to it, or drag to browse; let go and it follows playback again."
 			},
 			"sources": {
 				"title": "Where lyrics come from",
@@ -467,7 +529,7 @@
 			},
 			"generate": {
 				"title": "Generate synced lyrics",
-				"body": "Only have plain text and want line sync? Pick Generate Synced Lyrics from the top menu. TuneSync listens on-device for when the vocal happens in the song, then aligns it with the text. It tells you its confidence along the way, and the result is stored on the track so it's not recomputed."
+				"body": "Only plain-text lyrics, but want line sync? Choose Generate Synced Lyrics from the More menu. TuneSync finds where the vocal sings on device and aligns the text to it. The result is stored with the track, so it is never computed twice."
 			},
 			"confidence": {
 				"title": "About “confidence”",
@@ -479,6 +541,19 @@
 				"size": "Font size — bigger to read easily, smaller to fit more lines on screen",
 				"spacing": "Line spacing — how much room between lines",
 				"motion": "Motion — honors the system Reduce Motion setting; on means less scrolling animation"
+			},
+			"extras": {
+				"title": "Interludes and translations",
+				"interlude": "Breaks of four seconds or more show three breathing dots that light one by one over the last three seconds before the next line.",
+				"translation": "Two lines sharing a timestamp become the original plus a translation, so bilingual LRC no longer skips the original; [offset:] tags are applied."
+			},
+			"wordByWord": {
+				"title": "Generate word-by-word lyrics",
+				"body": "When a song’s lyrics are synced line by line, choose Generate Word-by-Word Lyrics from the player’s More menu. TuneSync separates the vocal and transcribes it on device, then matches each line against the words it hears; Chinese matches by toneless pinyin. The progress capsule grows out of the More button, folds into a ring on it, and reports how many lines were timed. Lyrics update in place without losing your scroll position, and vocals already separated for karaoke are reused."
+			},
+			"timing": {
+				"title": "Adjust lyrics timing",
+				"body": "Lyrics running early or late? Open Lyrics Timing from the More menu and use − / + to shift them in 0.1 s steps (hold to repeat, up to ±10 s). The lyrics move as you change it, so you can tune by ear; tap the value to reset. The offset is saved per song, survives re-searching or importing lyrics, and is saved when the track changes."
 			}
 		},
 		"karaoke": {
@@ -544,7 +619,7 @@
 		},
 		"recordingStudio": {
 			"title": "Audio Studio",
-			"lead": "Mix vocal and backing, trim the keep range, or punch in — without touching the original take.",
+			"lead": "Balance vocal and backing, trim or punch in, shape the vocal with EQ and check loudness — the original take is never touched.",
 			"screenshot": "Audio Studio waveform and mixer screen",
 			"open": {
 				"title": "How to open it",
@@ -562,7 +637,7 @@
 				},
 				"step3": {
 					"title": "Fine-tune the sound",
-					"body": "Adjust Tone, Space, and Vocal Alignment so your voice sits where you want it against the backing track."
+					"body": "Turn on Vocal EQ and pick Warm, Full, Clear, Bright or Broadcast, or drag the bands yourself; it only affects your microphone vocal, never the backing. Then adjust Space and Vocal Alignment as needed."
 				},
 				"step4": {
 					"title": "Compare, save, share",
@@ -574,7 +649,9 @@
 				"timeline": "Real vocal and backing waveforms with the selected range and final duration",
 				"preview": "Edited / Original A/B preview with playback controls",
 				"history": "Undo and redo for mix and trim changes made in the current session",
-				"share": "Sharing uses the current effective version; save first to share the finished edit"
+				"share": "Sharing uses the current effective version; save first to share the finished edit",
+				"loudness": "Loudness analysis shows integrated loudness and true peak; export is limited automatically so it never clips",
+				"scope": "Vocal dynamics and a spectrum show what each change does"
 			},
 			"nondestructive": {
 				"title": "Non-destructive by design",
@@ -598,7 +675,7 @@
 				},
 				"step2": {
 					"title": "Pick a provider",
-					"body": "Under Connection choose one — OpenAI, Anthropic, Gemini, Zhipu, DeepSeek, Kimi, Qwen and others are preset, or enter a custom OpenAI-compatible endpoint or local Ollama. Then the Base URL (presets fill it in automatically)."
+					"body": "Pick a provider from the grid: Apple (the default, no key needed), DeepSeek, MiniMax, GLM, Qwen, or Custom. Presets use their official endpoint and only ask for an API key; Custom also asks for a base URL."
 				},
 				"step3": {
 					"title": "Enter key and model",
@@ -606,7 +683,7 @@
 				},
 				"step4": {
 					"title": "Test it",
-					"body": "Tap “Test Connection” to see if it works, or send a message in “AI Trial Chat” — if it replies, you're set."
+					"body": "Tap Test Connection; once it connects you’re ready."
 				}
 			},
 			"roles": {
@@ -643,10 +720,6 @@
 			"privacy": {
 				"title": "On privacy",
 				"body": "AI calls use your own key and go straight to your chosen provider — TuneSync's servers don't handle them. Turn on tool calling and smart tool selection as needed: keep the capability while controlling cost. Any AI feature can be switched off in settings at any time."
-			},
-			"trial": {
-				"title": "Trial chat",
-				"body": "A trial chat is available under AI Assistance — send a message without opening a specific feature to verify the connection works and the model responds. After configuring your key, it is recommended to test here first."
 			}
 		},
 		"metadata": {
@@ -686,7 +759,8 @@
 			},
 			"batch": {
 				"title": "Batch organize",
-				"body": "Whole-library batch refresh works too — fill in every track missing info in one go. The background task center tracks progress: how many done, how many failed. Apply strategies include standard, metadata only (skip artwork), and batch disk artwork (saves memory). You can also pick a scraping mode — fast, balanced, or precise; more precise means more sources checked and slower throughput, but better matches for tricky files."
+				"body": "Whole-library batch refresh works too — fill in every track missing info in one go. The background task center tracks progress: how many done, how many failed. Apply strategies include standard, metadata only (skip artwork), and batch disk artwork (saves memory). You can also pick a scraping mode — fast, balanced, or precise; more precise means more sources checked and slower throughput, but better matches for tricky files.",
+				"doctor": "Library Doctor lists songs missing a title, artist, album, artwork or track number by category, and completes a whole category with one action; duplicates show their source and audio quality, with the best copy marked."
 			},
 			"history": {
 				"title": "History and rollback",

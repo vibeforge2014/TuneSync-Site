@@ -52,6 +52,7 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 
 			<h2>{t('batch.title')}</h2>
 			<p>{t('batch.body')}</p>
+			<p>{t('batch.doctor')}</p>
 
 			<Callout variant="info" title={t('history.title')}>
 				<p>{t('history.body')}</p>

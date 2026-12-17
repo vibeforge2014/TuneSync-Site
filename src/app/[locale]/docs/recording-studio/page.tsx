@@ -50,6 +50,8 @@ export default async function RecordingStudioPage({
       <ul>
         <li>{t("controls.timeline")}</li>
         <li>{t("controls.preview")}</li>
+        <li>{t("controls.loudness")}</li>
+        <li>{t("controls.scope")}</li>
         <li>{t("controls.history")}</li>
         <li>{t("controls.share")}</li>
       </ul>

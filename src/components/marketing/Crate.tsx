@@ -3,19 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
-import CoverArt, { type Motif } from "./CoverArt";
+import CoverArt from "./CoverArt";
+import { SHELF } from "./albums";
 import Reveal from "./Reveal";
-
-const SHELF: { motif: Motif; year: number; accent: string; durations: string[] }[] = [
-  { motif: "sun", year: 2024, accent: "#d9805c", durations: ["3:42", "4:05", "3:18", "4:31"] },
-  { motif: "waves", year: 2019, accent: "#8fd3dc", durations: ["4:12", "3:36", "2:58", "5:04"] },
-  { motif: "rings", year: 2021, accent: "#b4a6f0", durations: ["3:27", "4:19", "3:51", "4:44"] },
-  { motif: "stripes", year: 2018, accent: "#d9ed83", durations: ["2:49", "3:11", "3:33", "3:02"] },
-  { motif: "number", year: 2016, accent: "#efe9dc", durations: ["3:58", "4:26", "3:40", "5:12"] },
-  { motif: "dots", year: 2022, accent: "#e7e3d6", durations: ["3:05", "4:48", "3:22", "4:01"] },
-  { motif: "blocks", year: 2015, accent: "#f0643c", durations: ["4:33", "3:14", "2:47", "3:56"] },
-  { motif: "vinyl", year: 2026, accent: "#e8875e", durations: ["18:20", "17:45", "1:12", "2:30"] },
-];
 
 type Spring = { x: number; v: number; target: number };
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
