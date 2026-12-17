@@ -228,6 +228,18 @@
 				"presence": "临场感",
 				"air": "空气感"
 			}
+		},
+		"reel": {
+			"kicker": "影片",
+			"title": "34 秒，看完 TuneSync。",
+			"label": "TuneSync 介绍影片",
+			"play": "播放影片",
+			"pause": "暂停",
+			"resume": "继续播放",
+			"close": "关闭影片",
+			"mute": "静音",
+			"unmute": "取消静音",
+			"seek": "影片进度"
 		}
 	},
 	"features": {

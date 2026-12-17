@@ -228,6 +228,18 @@
 				"presence": "Presence",
 				"air": "Air"
 			}
+		},
+		"reel": {
+			"kicker": "Film",
+			"title": "TuneSync in 34 seconds.",
+			"label": "TuneSync introduction film",
+			"play": "Play film",
+			"pause": "Pause",
+			"resume": "Resume",
+			"close": "Close film",
+			"mute": "Mute",
+			"unmute": "Unmute",
+			"seek": "Film position"
 		}
 	},
 	"features": {

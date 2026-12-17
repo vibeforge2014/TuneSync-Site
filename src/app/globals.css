@@ -941,6 +941,45 @@ html[lang^="zh"] .live-line { letter-spacing: 0.01em; line-height: 1.25; }
   .live-interlude[data-active] .live-dot { animation: none !important; opacity: 0.8; }
 }
 
+/* Reel — the showreel plays inline; pressing play lifts the same frame to fill the screen. */
+.reel { padding-block: clamp(2rem, 5vw, 5rem) clamp(5rem, 9vw, 9rem); }
+.reel-head { display: flex; flex-wrap: wrap; gap: 1.3rem 3rem; align-items: end; justify-content: space-between; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.reel-title { max-width: 14em; margin: 1.3rem 0 0; font-size: clamp(2.4rem, 4.4vw, 5rem); font-weight: 600; line-height: 1.02; }
+.reel-slot { position: relative; aspect-ratio: 16 / 9; }
+.reel-slot[data-vertical] { aspect-ratio: 9 / 16; max-height: 82svh; margin-inline: auto; }
+.reel-frame { position: absolute; inset: 0; overflow: hidden; border-radius: 22px; background: #0b0a09; box-shadow: 0 50px 100px -60px rgba(0,0,0,.6), 0 0 0 1px var(--border); transform-origin: 50% 50%; will-change: transform; }
+.reel-frame[data-raised] { box-shadow: 0 40px 120px -20px rgba(0,0,0,.7); }
+.reel-frame[data-open] { cursor: grab; touch-action: none; }
+.reel-frame[data-open]:active { cursor: grabbing; }
+.reel-video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.reel-open { position: absolute; left: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); display: inline-flex; gap: 0.7rem; align-items: center; height: 3.3rem; padding: 0 1.4rem 0 0.45rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(20,18,16,.42); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); color: #fff; font: inherit; font-size: 0.95rem; font-weight: 650; cursor: pointer; transition: opacity 260ms var(--ease-out-soft), scale 420ms var(--ease-spring), background 240ms var(--ease-out-soft); }
+.reel-open:hover { background: rgba(20,18,16,.6); }
+.reel-open:active { scale: 0.94; transition-duration: 110ms; }
+.reel-open:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.reel-open-icon { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: 50%; background: #fff; color: #191916; }
+.reel-frame[data-raised] .reel-open { opacity: 0; scale: 0.9; pointer-events: none; }
+.reel-chrome { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 320ms var(--ease-out-soft); }
+.reel-frame[data-open] .reel-chrome { opacity: 1; transition-delay: 160ms; }
+.reel-frame[data-open] .reel-chrome > * { pointer-events: auto; }
+.reel-btn { display: grid; width: 2.6rem; height: 2.6rem; flex: none; place-items: center; border: 0; border-radius: 50%; background: rgba(20,18,16,.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #fff; cursor: pointer; transition: scale 380ms var(--ease-spring), background 220ms var(--ease-out-soft); }
+.reel-btn:hover { background: rgba(20,18,16,.72); }
+.reel-btn:active { scale: 0.88; transition-duration: 100ms; }
+.reel-btn:focus-visible, .reel-scrub:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.reel-close { position: absolute; top: 1rem; right: 1rem; }
+.reel-bar { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; display: flex; gap: 0.8rem; align-items: center; padding: 0.35rem; border-radius: 999px; background: rgba(20,18,16,.42); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); }
+.reel-bar .reel-btn { background: none; }
+.reel-scrub { --h: 4px; position: relative; flex: 1; height: 1.6rem; cursor: pointer; touch-action: none; border-radius: 6px; }
+.reel-scrub:hover { --h: 8px; }
+.reel-scrub::before, .reel-progress { content: ""; position: absolute; top: 50%; left: 0; height: var(--h); border-radius: 999px; translate: 0 -50%; transition: height 320ms var(--ease-spring); }
+.reel-scrub::before { right: 0; background: rgba(255,255,255,.25); }
+.reel-progress { width: calc(var(--p, 0) * 100%); background: #fff; }
+.reel-elapsed { flex: none; color: rgba(255,255,255,.75); font-family: var(--font-mono); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.reel-backdrop { position: fixed; inset: 0; z-index: 999; visibility: hidden; opacity: 0; background: rgba(8,7,6,.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+@media (max-width: 700px) {
+  .reel-elapsed { display: none; }
+  .reel-open { height: 2.9rem; font-size: 0.88rem; }
+}
+
 /* Deck — the player's artwork, swipeable; the backdrop is poured from the sleeves. */
 .deck { --deck-c1: #d9805c; --deck-c2: #3a4a49; --deck-c3: #5a3a2a; position: relative; overflow: hidden; padding-block: clamp(5rem, 9vw, 9rem); background: #0e0d0c; color: #f3efe6; isolation: isolate; }
 .deck-flow { position: absolute; inset: -20%; z-index: -1; filter: blur(80px) saturate(140%); opacity: 0.85; pointer-events: none; }

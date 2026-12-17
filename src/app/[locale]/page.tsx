@@ -6,6 +6,7 @@ import LiveLyrics from "../../components/marketing/LiveLyrics";
 import PlayerDeck from "../../components/marketing/PlayerDeck";
 import StudioEQ from "../../components/marketing/StudioEQ";
 import Crate from "../../components/marketing/Crate";
+import Showreel from "../../components/marketing/Showreel";
 import IntroSection from "../../components/marketing/IntroSection";
 import FeatureRow from "../../components/marketing/FeatureRow";
 import FeatureGrid from "../../components/marketing/FeatureGrid";
@@ -39,6 +40,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero />
       <IntroSection />
+      <Showreel />
       <Crate />
       <ScrollStory chapters={chapters} kicker={h("storyKicker")} />
       {/* Narrow screens keep the stacked rows: a pinned stage needs room beside the copy. */}
