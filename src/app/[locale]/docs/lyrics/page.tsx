@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import DocsArticle from "../../../../components/docs/DocsArticle";
-import { Callout, KeyValueTable, ScreenshotPlaceholder, Step, Steps } from "../../../../components/docs/DocContent";
+import { Callout, DeepDive, KeyValueTable, ScreenshotPlaceholder, Step, Steps } from "../../../../components/docs/DocContent";
 import { enableStaticLocale } from "../../lib";
 
 export default async function LyricsPage({
@@ -11,6 +11,8 @@ export default async function LyricsPage({
   const { locale } = await params;
   enableStaticLocale(locale);
   const t = await getTranslations("docs.lyrics");
+  const tp = await getTranslations("docs.principles");
+  const tg = await getTranslations("docsNavGroups");
 
   return (
     <DocsArticle path="/docs/lyrics">
@@ -46,6 +48,7 @@ export default async function LyricsPage({
       <Callout variant="success" title={t("onDevice.noteTitle")}>
         <p>{t("onDevice.note")}</p>
       </Callout>
+      <DeepDive href="/docs/lyrics-timing" label={tg("principles")} title={tp("lyricsTiming.title")} />
 
       <h2>{t("wordByWord.title")}</h2>
       <p>{t("wordByWord.body")}</p>

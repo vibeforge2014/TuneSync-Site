@@ -1,5 +1,26 @@
 import { Callout } from "../../components/docs/DocContent";
-import MaskFigure from "../../components/articles/MaskFigure";
+import MaskFigure from "../../components/docs/explain/MaskFigure";
+import FlowDiagram, { type FlowRow } from "../../components/docs/explain/FlowDiagram";
+import ChunkDiagram from "../../components/docs/explain/ChunkDiagram";
+
+const FLOW_ZH: FlowRow[] = [
+  { kind: "input", title: "音频文件", detail: "边解码边读，统一成 44.1 kHz 立体声" },
+  { title: "切块", detail: "每块约 5.92 秒，两侧各多读约 70 毫秒" },
+  { title: "短时傅里叶变换", detail: "6144 点窗口、1024 点步长 → 4 × 2048 × 256 复数频谱" },
+  { kind: "model", title: "DTTNet · Core ML", detail: "神经网络引擎 · GPU · CPU，输出人声频谱", note: "全部在 iPhone 上" },
+  { title: "逆变换与拼接", detail: "每块只保留中间约 5.78 秒，首尾相接" },
+  { lanes: [[{ kind: "output", title: "人声" }], [{ kind: "output", title: "伴奏", detail: "原曲 − 人声" }]] },
+  { kind: "guard", title: "本地缓存", detail: "两个 AAC 文件，K 歌与歌词生成共用" },
+];
+const FLOW_EN: FlowRow[] = [
+  { kind: "input", title: "Audio file", detail: "Decoded as it’s read, to 44.1 kHz stereo" },
+  { title: "Chunk", detail: "About 5.92 s each, with ~70 ms extra on either side" },
+  { title: "Short-time Fourier transform", detail: "6144-sample window, 1024 hop → 4 × 2048 × 256 complex spectrogram" },
+  { kind: "model", title: "DTTNet · Core ML", detail: "Neural Engine · GPU · CPU, outputs the vocal spectrogram", note: "all on your iPhone" },
+  { title: "Inverse transform and stitch", detail: "Keep the middle ~5.78 s of each chunk, end to end" },
+  { lanes: [[{ kind: "output", title: "Vocal" }], [{ kind: "output", title: "Backing", detail: "original − vocal" }]] },
+  { kind: "guard", title: "Local cache", detail: "Two AAC files, shared by karaoke and lyrics generation" },
+];
 
 export default function SeparationBody({ zh }: { zh: boolean }) {
   return zh ? <Zh /> : <En />;
@@ -11,6 +32,7 @@ function Zh() {
       <p>
         一首歌混好之后，人声和伴奏就叠成了同一条波形，没有「撤销混音」这回事。可人声有很鲜明的样子：有清楚的音高，有一层层的泛音，会随着歌词起伏、在换气处停下。神经网络学会了这些样子，就能从混音里把它「描」出来。TuneSync 的 K 歌和歌词生成都建立在这一步上，而且全部在 iPhone 上完成。
       </p>
+      <FlowDiagram rows={FLOW_ZH} label="人声分离架构图" caption="从一首歌到两条音轨。伴奏不用另外计算，直接由原曲减去人声得到。" />
 
       <h2>先把声音变成一张图</h2>
       <p>
@@ -40,6 +62,10 @@ function Zh() {
 
       <h2>在 iPhone 上分块计算</h2>
       <p>一首四分钟的歌，整首一次算完既费内存又不划算。TuneSync 把它切成一块块来算：</p>
+      <ChunkDiagram
+        labels={{ chunk: "块", kept: "保留：中间约 5.78 秒", dropped: "丢弃：两侧各多读的约 70 毫秒", result: "拼接后的人声", replay: "重播" }}
+        caption="示意图，两侧多读的部分已放大。每块只保留结果稳定的中间部分，首尾相接，中间没有缝隙。"
+      />
       <ul>
         <li>每块 261,120 个采样，约 5.92 秒。</li>
         <li>相邻两块前后各多读 3072 个采样（约 70 毫秒）。块的边缘缺少上下文、结果不稳，只保留中间约 5.78 秒，边缘直接丢掉，再把这些中间段首尾相接。</li>
@@ -70,6 +96,7 @@ function En() {
       <p>
         Once a song is mixed, the vocal and the backing are one waveform; there’s no “unmix” button. But a voice has a very recognisable look: a clear pitch, a stack of harmonics, contours that follow the words and gaps where the singer breathes. A neural network that has learned that look can trace the voice back out of the mix. TuneSync’s karaoke and lyrics generation both start from this step, and all of it runs on your iPhone.
       </p>
+      <FlowDiagram rows={FLOW_EN} label="Vocal separation architecture" caption="From one song to two stems. The backing isn’t computed separately — it’s the original minus the vocal." />
 
       <h2>First, turn sound into a picture</h2>
       <p>
@@ -99,6 +126,10 @@ function En() {
 
       <h2>Chunk by chunk, on an iPhone</h2>
       <p>Running a four-minute song in one go would cost a lot of memory for nothing. TuneSync works through it in chunks:</p>
+      <ChunkDiagram
+        labels={{ chunk: "Chunk", kept: "Kept: the middle ~5.78 s", dropped: "Dropped: the ~70 ms read on either side", result: "Stitched vocal", replay: "Replay" }}
+        caption="Not to scale — the extra edges are exaggerated. Each chunk keeps only its reliable middle, and the middles join end to end with no gap."
+      />
       <ul>
         <li>Each chunk is 261,120 samples, about 5.92 seconds.</li>
         <li>Each chunk reads an extra 3072 samples (about 70 ms) on either side. Edges lack context and are less reliable, so only the middle 5.78 seconds or so is kept; the edges are dropped and the middles are joined end to end.</li>

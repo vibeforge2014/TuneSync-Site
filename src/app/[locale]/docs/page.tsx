@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "../../../../i18n/routing";
 import DocsArticle from "../../../components/docs/DocsArticle";
 import GlideGrid from "../../../components/docs/GlideGrid";
-import { Rocket, Server, Music4, Mic, Sparkles, Wand2, TrendingUp, FileMusic, Settings, ArrowUpRight } from "lucide-react";
+import { Rocket, Server, Music4, Mic, Sparkles, Wand2, TrendingUp, FileMusic, Settings, ArrowUpRight, Workflow, AudioWaveform, Type } from "lucide-react";
 
 const CARDS = [
   { href: "/docs/getting-started", icon: Rocket, key: "gettingStarted" },
@@ -14,6 +14,9 @@ const CARDS = [
   { href: "/docs/metadata", icon: Wand2, key: "metadata" },
   { href: "/docs/discovery", icon: TrendingUp, key: "discovery" },
   { href: "/docs/settings", icon: Settings, key: "settings" },
+  { href: "/docs/metadata-scraping", icon: Workflow, key: "metadataScraping" },
+  { href: "/docs/vocal-separation", icon: AudioWaveform, key: "vocalSeparation" },
+  { href: "/docs/lyrics-timing", icon: Type, key: "lyricsTiming" },
 ] as const;
 
 export default async function DocsHomePage({ params }: { params: Promise<{ locale: string }> }) {

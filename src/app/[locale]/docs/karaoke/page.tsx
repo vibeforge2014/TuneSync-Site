@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import DocsArticle from "../../../../components/docs/DocsArticle";
-import { Callout, ScreenshotPlaceholder, Steps, Step } from "../../../../components/docs/DocContent";
+import { Callout, DeepDive, ScreenshotPlaceholder, Steps, Step } from "../../../../components/docs/DocContent";
 import { enableStaticLocale } from "../../lib";
 
 export default async function KaraokePage({
@@ -11,6 +11,8 @@ export default async function KaraokePage({
   const { locale } = await params;
   enableStaticLocale(locale);
   const t = await getTranslations("docs.karaoke");
+  const tp = await getTranslations("docs.principles");
+  const tg = await getTranslations("docsNavGroups");
 
   return (
     <DocsArticle path="/docs/karaoke">
@@ -24,6 +26,7 @@ export default async function KaraokePage({
 
       <h2>{t("how.title")}</h2>
       <p>{t("how.body")}</p>
+      <DeepDive href="/docs/vocal-separation" label={tg("principles")} title={tp("vocalSeparation.title")} />
 
       <h2>{t("flow.title")}</h2>
       <Steps>

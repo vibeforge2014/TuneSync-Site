@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Info, Lightbulb, TriangleAlert, CheckCircle2 } from "lucide-react";
+import { Info, Lightbulb, TriangleAlert, CheckCircle2, ArrowRight } from "lucide-react";
+import { Link } from "../../../i18n/routing";
 import { asset } from "../../lib/assets";
 import StepsRail from "./StepsRail";
 import ZoomShot from "./ZoomShot";
@@ -127,5 +128,16 @@ export function KeyValueTable({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** A link from a how-to page to the explainer behind it. */
+export function DeepDive({ href, label, title }: { href: string; label: string; title: string }) {
+  return (
+    <Link href={href} className="deep-dive not-prose">
+      <span className="deep-dive-label">{label}</span>
+      <span className="deep-dive-title">{title}</span>
+      <ArrowRight className="deep-dive-arrow size-4" aria-hidden />
+    </Link>
   );
 }

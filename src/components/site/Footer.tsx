@@ -26,7 +26,6 @@ export default function Footer() {
             <p className="footer-label">{tNav("resources")}</p>
             <div className="footer-links">
               <Link href="/docs">{tNav("docs")}</Link>
-              <Link href="/articles">{tNav("articles")}</Link>
               <Link href="/support">{tNav("support")}</Link>
               <Link href="/privacy">{tNav("privacy")}</Link>
             </div>

@@ -31,6 +31,14 @@ export const DOC_NAV: DocNavGroup[] = [
 			{ href: '/docs/plus', labelKey: 'docsNav.plus' },
 		],
 	},
+	{
+		groupKey: 'principles',
+		items: [
+			{ href: '/docs/metadata-scraping', labelKey: 'docsNav.metadataScraping' },
+			{ href: '/docs/vocal-separation', labelKey: 'docsNav.vocalSeparation' },
+			{ href: '/docs/lyrics-timing', labelKey: 'docsNav.lyricsTiming' },
+		],
+	},
 ]
 
 export const DOC_NAV_FLAT: DocNavItem[] = DOC_NAV.flatMap((g) => g.items)

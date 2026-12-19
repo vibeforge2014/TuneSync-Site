@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { prefersReducedMotion } from "../../lib/spring";
+import { prefersReducedMotion } from "../../../lib/spring";
 
 type Format = "plain" | "line" | "word";
 const START = 12.3;

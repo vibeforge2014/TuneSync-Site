@@ -22,8 +22,7 @@
 		"menu": "Menu",
 		"download": "Download",
 		"support": "Support",
-		"privacy": "Privacy",
-		"articles": "Articles"
+		"privacy": "Privacy"
 	},
 	"home": {
 		"badge": "TuneSync 1.0.33 · iPhone, iPad & Mac",
@@ -232,7 +231,7 @@
 		},
 		"reel": {
 			"kicker": "Film",
-			"title": "TuneSync in 34 seconds.",
+			"title": "TuneSync in 42 seconds.",
 			"label": "TuneSync introduction film",
 			"play": "Play film",
 			"pause": "Pause",
@@ -368,7 +367,8 @@
 	},
 	"docsNavGroups": {
 		"gettingStarted": "Start",
-		"guide": "Guide"
+		"guide": "Guide",
+		"principles": "How it works"
 	},
 	"docsNav": {
 		"intro": "Overview",
@@ -387,7 +387,10 @@
 		"next": "Next",
 		"onThisPage": "On this page",
 		"zoomIn": "View larger",
-		"zoomClose": "Close image"
+		"zoomClose": "Close image",
+		"metadataScraping": "Metadata scraping",
+		"vocalSeparation": "Vocal separation",
+		"lyricsTiming": "Lyrics timing"
 	},
 	"docs": {
 		"intro": {
@@ -954,6 +957,20 @@
 				"title": "On privacy",
 				"body": "Subscriptions are processed entirely by Apple's StoreKit. We do not collect or store payment information, full receipt data, or your Apple ID. The only thing we read is a boolean entitlement state — whether Plus is currently active."
 			}
+		},
+		"principles": {
+			"metadataScraping": {
+				"title": "Scraping: finding the right album for every track",
+				"lead": "One song can appear on a dozen albums. How TuneSync compares sources, scores candidates, picks the original, and keeps its requests in check."
+			},
+			"vocalSeparation": {
+				"title": "Vocal separation: splitting a song into vocal and backing",
+				"lead": "If the sounds are mixed together, how can they come apart? From spectrograms and masks to chunked inference on an iPhone."
+			},
+			"lyricsTiming": {
+				"title": "Word-by-word lyrics: from text to the time of every word",
+				"lead": "How LRC stores time, how synced and word-by-word lyrics differ, and how TuneSync aligns lyrics to the singing on device."
+			}
 		}
 	},
 	"privacy": {
@@ -1040,33 +1057,6 @@
 			"title": "Documentation",
 			"body": "Browse our documentation for detailed guides on every feature.",
 			"button": "View Documentation"
-		}
-	},
-	"articles": {
-		"index": {
-			"kicker": "Articles",
-			"title": "How TuneSync works",
-			"lead": "How scraping finds the right album, how a vocal is pulled out of a song, and how lyrics are timed to every word — the core technology in the app, explained."
-		},
-		"minutes": "{n} min read",
-		"all": "All articles",
-		"next": "Next",
-		"items": {
-			"metadata-scraping": {
-				"kicker": "Metadata",
-				"title": "Scraping: finding the right album for every track",
-				"dek": "One song can appear on a dozen albums. How TuneSync compares sources, scores candidates, picks the original, and keeps its requests in check."
-			},
-			"vocal-separation": {
-				"kicker": "Vocal separation",
-				"title": "Vocal separation: splitting a song into vocal and backing",
-				"dek": "If the sounds are mixed together, how can they come apart? From spectrograms and masks to chunked inference on an iPhone."
-			},
-			"lyrics-timing": {
-				"kicker": "Lyrics",
-				"title": "Word-by-word lyrics: from text to the time of every word",
-				"dek": "How LRC stores time, how synced and word-by-word lyrics differ, and how TuneSync aligns lyrics to the singing on device."
-			}
 		}
 	}
 }

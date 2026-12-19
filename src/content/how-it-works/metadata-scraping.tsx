@@ -1,5 +1,29 @@
 import { Callout } from "../../components/docs/DocContent";
-import RankFigure, { type RankRelease, type RankRule } from "../../components/articles/RankFigure";
+import RankFigure, { type RankRelease, type RankRule } from "../../components/docs/explain/RankFigure";
+import FlowDiagram, { type FlowRow } from "../../components/docs/explain/FlowDiagram";
+
+const FLOW_ZH: FlowRow[] = [
+  { kind: "input", title: "一首歌", detail: "文件标签 · 文件名 · 文件夹" },
+  { title: "本地信息够用吗", detail: "自动刮削时，标签已有歌名、歌手和专辑就不联网" },
+  { title: "按专辑查询", detail: "同一文件夹、同一专辑的歌一起查，再逐首搜索" },
+  { lanes: [[{ title: "iTunes", detail: "令牌桶：20 个，每 3 秒补 1 个", note: "默认先查" }], [{ title: "MusicBrainz", detail: "自有镜像，出错转官方（≥1.1 秒一次）", note: "默认后查" }]] },
+  { title: "逐项打分", detail: "歌名 · 歌手 · 专辑 · 时长 · 音轨号 → 高 / 中 / 低把握" },
+  { title: "挑选发行版本", detail: "同名专辑 +1000 · 官方 · 专辑类型 · 合辑和现场扣分" },
+  { title: "按字段权重合并", detail: "基本信息信本地标签，封面信 iTunes，发行信息信 MusicBrainz" },
+  { kind: "guard", title: "写入保护", detail: "只填空字段 · 中把握不覆盖 · 手动修改不动" },
+  { kind: "output", title: "曲库", detail: "每个字段记下来源" },
+];
+const FLOW_EN: FlowRow[] = [
+  { kind: "input", title: "A track", detail: "File tags · file name · folder" },
+  { title: "Enough locally?", detail: "Automatic passes skip the lookup when tags already have title, artist and album" },
+  { title: "Album lookup", detail: "Tracks from one folder or album are looked up together, then one by one" },
+  { lanes: [[{ title: "iTunes", detail: "Token bucket: 20, one more every 3 s", note: "asked first by default" }], [{ title: "MusicBrainz", detail: "Own mirror, official server as fallback (≥1.1 s apart)", note: "asked second" }]] },
+  { title: "Score each result", detail: "Title · artist · album · duration · track number → high / medium / low" },
+  { title: "Pick the release", detail: "Same album name +1000 · official · release type · compilations and live lower" },
+  { title: "Merge by field weights", detail: "Basics trust local tags, artwork iTunes, release info MusicBrainz" },
+  { kind: "guard", title: "Write safeguards", detail: "Empty fields only · medium never overwrites · hand edits untouched" },
+  { kind: "output", title: "Your library", detail: "Every field remembers its source" },
+];
 
 const POINTS: Record<string, Record<RankRule, number>> = {
   single: { album: 0, status: 100, type: 20, secondary: 0, various: 0 },
@@ -56,6 +80,7 @@ function Zh() {
       <p>
         把一首歌的信息补全，听起来只是「搜一下」。难的地方在于：文件名可能是 <code>01 - track.flac</code>，标签可能是空的；就算知道了歌名和歌手，同一段录音也常常出现在单曲、专辑、精选集、现场专辑和各种合辑里。选错了，专辑名、年份、音轨号和封面就会一起错。这篇文章讲 TuneSync 怎样查、怎样打分、怎样挑版本，又怎样在不打扰服务器的前提下把整个曲库刮完。
       </p>
+      <FlowDiagram rows={FLOW_ZH} label="刮削流程架构图" caption="一首歌从查询到写入的完整流程。iTunes 和 MusicBrainz 按字段权重先后查询，拿到高把握的结果就停下。" />
 
       <h2>先查哪里</h2>
       <p>TuneSync 的信息有三个来源：文件自带的标签、iTunes 和 MusicBrainz。AI 不参与目录查询，只在「精准」模式下作为第二轮补充。</p>
@@ -159,6 +184,7 @@ function En() {
       <p>
         Filling in a song’s details sounds like “just search for it”. The hard part: the file name may be <code>01 - track.flac</code> and the tags may be empty — and even when the title and artist are known, the same recording often appears on a single, an album, a best-of, a live album and assorted compilations. Pick the wrong one and the album, year, track number and artwork are all wrong together. This article covers how TuneSync searches, scores, picks a release, and gets through a whole library without hammering anyone’s servers.
       </p>
+      <FlowDiagram rows={FLOW_EN} label="Scraping architecture" caption="A track from lookup to write-back. iTunes and MusicBrainz are asked in weight order, and the search stops at the first high-confidence match." />
 
       <h2>Where it looks first</h2>
       <p>TuneSync has three sources: the file’s own tags, iTunes and MusicBrainz. AI isn’t part of the catalogue lookup; it only fills gaps as a second pass in Precise mode.</p>

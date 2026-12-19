@@ -1,5 +1,23 @@
 import { Callout } from "../../components/docs/DocContent";
-import LrcFigure from "../../components/articles/LrcFigure";
+import LrcFigure from "../../components/docs/explain/LrcFigure";
+import FlowDiagram, { type FlowRow } from "../../components/docs/explain/FlowDiagram";
+import WindowDiagram from "../../components/docs/explain/WindowDiagram";
+
+const LINES_ZH = ["晚风轻轻吹过耳边", "街灯照亮回家的路", "脚步跟着旋律向前", "熟悉的街道在心间"];
+const LINES_EN = ["Evening wind, it hums to you", "Streetlights lead the way back home", "Every step becomes a song", "Let the quiet settle in"];
+
+const FLOW_ZH: FlowRow[] = [
+  { lanes: [[{ kind: "input", title: "歌曲音频" }, { title: "人声分离", detail: "复用 K 歌留下的人声" }, { kind: "model", title: "设备端语音识别", detail: "SpeechTranscriber → 带时间的字词", note: "全部在 iPhone 上" }], [{ kind: "input", title: "歌词", detail: "纯文本，或已有逐句时间的 LRC" }]] },
+  { title: "对齐", detail: "把听到的字和歌词按顺序比对" },
+  { lanes: [[{ kind: "guard", title: "生成同步歌词", detail: "平均把握 ≥ 0.62，且 ≥ 60% 的行对上" }], [{ kind: "guard", title: "生成逐字歌词", detail: "每行过半才算，至少 30% 的行获得逐字时间" }]] },
+  { kind: "output", title: "保存到这首歌", detail: "播放器按这些时间点亮、扫光" },
+];
+const FLOW_EN: FlowRow[] = [
+  { lanes: [[{ kind: "input", title: "Song audio" }, { title: "Vocal separation", detail: "Reuses the vocal karaoke left behind" }, { kind: "model", title: "On-device speech recognition", detail: "SpeechTranscriber → timed words", note: "all on your iPhone" }], [{ kind: "input", title: "Lyrics", detail: "Plain text, or line-synced LRC" }]] },
+  { title: "Align", detail: "Match heard words against the lyrics, in order" },
+  { lanes: [[{ kind: "guard", title: "Synced lyrics", detail: "Average confidence ≥ 0.62 and ≥ 60% of lines found" }], [{ kind: "guard", title: "Word-by-word", detail: "Half the words per line, and ≥ 30% of lines timed" }]] },
+  { kind: "output", title: "Saved with the song", detail: "The player lights and sweeps by these times" },
+];
 
 export default function LyricsBody({ zh }: { zh: boolean }) {
   return zh ? <Zh /> : <En />;
@@ -11,6 +29,7 @@ function Zh() {
       <p>
         歌词有三种：只有文字的纯文本歌词、每行带一个时间的同步歌词、每个字都有时间的逐字歌词。它们差的只是「时间」这一层信息，但看起来完全不一样：纯文本只能读，同步歌词会整行点亮，逐字歌词会跟着歌手一个字一个字地扫过去。这篇文章讲这些时间是怎样记录、怎样显示的，以及 TuneSync 怎样在 iPhone 上把时间补出来。
       </p>
+      <FlowDiagram rows={FLOW_ZH} label="歌词生成架构图" caption="音频一路经过人声分离和语音识别，在「对齐」这一步与歌词会合；两种生成各有自己的质量门槛，没过门槛就保留原歌词。" />
 
       <h2>LRC 怎样记录时间</h2>
       <p>最常见的歌词文件是 LRC。它就是纯文本，时间写在方括号或尖括号里：</p>
@@ -50,6 +69,12 @@ function Zh() {
 
       <h2>从逐句到逐字</h2>
       <p>已经有逐句时间的歌，可以选「生成逐字歌词」。它不改动每一行的开始时间，只给行里的每个字补上时间：</p>
+      <WindowDiagram
+        lines={LINES_ZH}
+        cjk
+        labels={{ line: "第 {n} 行", before: "−0.6 s", after: "+0.3 s" }}
+        caption="点不同的行，窗口随之移动。只有落在窗口里的字（橙色）会和这一行的歌词比对；每个听到的字只归一行。"
+      />
       <ul>
         <li><strong>时间窗口：</strong>每一行只和「本行开始前 0.6 秒」到「下一行开始后 0.3 秒」之间听到的字比对；每个听到的字只归一行。</li>
         <li><strong>按读音比对：</strong>中文转成不带声调的拼音再比，识别把「轻」听成「清」也能对上。</li>
@@ -76,6 +101,7 @@ function En() {
       <p>
         Lyrics come in three kinds: plain text, synced lyrics with a time on each line, and word-by-word lyrics with a time on every word. The only difference is a layer of timing, yet they look nothing alike: plain text is for reading, synced lyrics light up a line at a time, and word-by-word lyrics sweep along with the singer. This article explains how that timing is written down and shown, and how TuneSync fills it in on your iPhone.
       </p>
+      <FlowDiagram rows={FLOW_EN} label="Lyrics generation architecture" caption="Audio goes through separation and speech recognition and meets the lyrics at alignment. Each kind of generation has its own quality bar; below it, the original lyrics stay." />
 
       <h2>How LRC stores time</h2>
       <p>The most common lyrics file is LRC. It’s plain text, with times in square or angle brackets:</p>
@@ -115,6 +141,12 @@ function En() {
 
       <h2>From lines to words</h2>
       <p>Songs that already have line timing can use Generate Word-by-Word Lyrics. It never moves a line’s start time; it only adds a time for each word inside it:</p>
+      <WindowDiagram
+        lines={LINES_EN}
+        cjk={false}
+        labels={{ line: "Line {n}", before: "−0.6 s", after: "+0.3 s" }}
+        caption="Pick a line and the window moves with it. Only heard words inside the window (orange) are compared with that line’s lyrics, and each heard word belongs to one line."
+      />
       <ul>
         <li><strong>A window:</strong> each line is compared only with words heard from 0.6 seconds before it starts to 0.3 seconds after the next line starts, and each heard word belongs to one line only.</li>
         <li><strong>By sound:</strong> Chinese is compared as toneless pinyin, so a homophone the recogniser picked by mistake still matches.</li>

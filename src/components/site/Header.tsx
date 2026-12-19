@@ -37,10 +37,9 @@ export default function Header() {
     };
   }, [open]);
 
-  const links: { href: "/features" | "/docs" | "/articles"; label: string }[] = [
+  const links: { href: "/features" | "/docs"; label: string }[] = [
     { href: "/features", label: t("features") },
     { href: "/docs", label: t("docs") },
-    { href: "/articles", label: t("articles") },
   ];
 
   function isActive(href: string) {

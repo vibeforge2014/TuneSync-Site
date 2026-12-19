@@ -4,6 +4,7 @@ import {
 	Callout,
 	KeyValueTable,
 	ScreenshotPlaceholder,
+	DeepDive,
 } from '../../../../components/docs/DocContent'
 import { enableStaticLocale } from '../../lib'
 
@@ -11,6 +12,8 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 	const { locale } = await params
 	enableStaticLocale(locale)
 	const t = await getTranslations('docs.metadata')
+	const tp = await getTranslations('docs.principles')
+	const tg = await getTranslations('docsNavGroups')
 
 	return (
 		<DocsArticle path="/docs/metadata">
@@ -41,6 +44,7 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 				<li>{t('release.genre')}</li>
 				<li>{t('release.cover')}</li>
 			</ul>
+			<DeepDive href="/docs/metadata-scraping" label={tg('principles')} title={tp('metadataScraping.title')} />
 
 			<h2>{t('single.title')}</h2>
 			<p>{t('single.body')}</p>

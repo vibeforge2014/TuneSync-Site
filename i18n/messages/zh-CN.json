@@ -22,8 +22,7 @@
 		"menu": "菜单",
 		"download": "下载",
 		"support": "技术支持",
-		"privacy": "隐私政策",
-		"articles": "文章"
+		"privacy": "隐私政策"
 	},
 	"home": {
 		"badge": "TuneSync 1.0.33 · iPhone、iPad 与 Mac",
@@ -232,7 +231,7 @@
 		},
 		"reel": {
 			"kicker": "影片",
-			"title": "34 秒，看完 TuneSync。",
+			"title": "42 秒，看完 TuneSync。",
 			"label": "TuneSync 介绍影片",
 			"play": "播放影片",
 			"pause": "暂停",
@@ -368,7 +367,8 @@
 	},
 	"docsNavGroups": {
 		"gettingStarted": "开始",
-		"guide": "使用指南"
+		"guide": "使用指南",
+		"principles": "原理"
 	},
 	"docsNav": {
 		"intro": "文档总览",
@@ -387,7 +387,10 @@
 		"next": "下一篇",
 		"onThisPage": "本页内容",
 		"zoomIn": "查看大图",
-		"zoomClose": "关闭大图"
+		"zoomClose": "关闭大图",
+		"metadataScraping": "刮削策略",
+		"vocalSeparation": "人声分离原理",
+		"lyricsTiming": "逐字歌词原理"
 	},
 	"docs": {
 		"intro": {
@@ -954,6 +957,20 @@
 				"title": "关于隐私",
 				"body": "订阅全程由 Apple StoreKit 处理。我们不收集或保存支付信息、完整票据数据或你的 Apple ID。App 唯一读取的是一个布尔值——当前 Plus 是否处于有效状态。"
 			}
+		},
+		"principles": {
+			"metadataScraping": {
+				"title": "刮削：怎样为每首歌找到对的那张专辑",
+				"lead": "同一首歌可能出现在十几张专辑里。TuneSync 怎样比对来源、给候选打分、挑出原版，又怎样克制地发请求。"
+			},
+			"vocalSeparation": {
+				"title": "人声分离：把一首歌拆成人声和伴奏",
+				"lead": "混在一起的声音为什么还能分开？从频谱、掩码讲到 iPhone 上的分块推理。"
+			},
+			"lyricsTiming": {
+				"title": "逐字歌词：从一段文字到每个字的时间",
+				"lead": "LRC 怎样记录时间，同步歌词和逐字歌词有什么不同，TuneSync 又是怎样在设备上把歌词对上演唱的。"
+			}
 		}
 	},
 	"privacy": {
@@ -1040,33 +1057,6 @@
 			"title": "使用文档",
 			"body": "浏览我们的文档，获取每个功能的详细指南。",
 			"button": "查看文档"
-		}
-	},
-	"articles": {
-		"index": {
-			"kicker": "文章",
-			"title": "TuneSync 是怎么做到的",
-			"lead": "刮削怎样找对专辑、人声怎样从歌里分出来、歌词怎样对上每一个字——把 App 里的几项核心技术讲清楚。"
-		},
-		"minutes": "{n} 分钟阅读",
-		"all": "全部文章",
-		"next": "下一篇",
-		"items": {
-			"metadata-scraping": {
-				"kicker": "元数据",
-				"title": "刮削：怎样为每首歌找到对的那张专辑",
-				"dek": "同一首歌可能出现在十几张专辑里。TuneSync 怎样比对来源、给候选打分、挑出原版，又怎样克制地发请求。"
-			},
-			"vocal-separation": {
-				"kicker": "人声分离",
-				"title": "人声分离：把一首歌拆成人声和伴奏",
-				"dek": "混在一起的声音为什么还能分开？从频谱、掩码讲到 iPhone 上的分块推理。"
-			},
-			"lyrics-timing": {
-				"kicker": "歌词",
-				"title": "逐字歌词：从一段文字到每个字的时间",
-				"dek": "LRC 怎样记录时间，同步歌词和逐字歌词有什么不同，TuneSync 又是怎样在设备上把歌词对上演唱的。"
-			}
 		}
 	}
 }

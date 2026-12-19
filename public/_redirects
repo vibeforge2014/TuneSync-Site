@@ -1,0 +1,5 @@
+# The explainers moved from /articles into the docs (same slugs).
+/:locale/articles/:slug/  /:locale/docs/:slug/  301
+/:locale/articles/:slug   /:locale/docs/:slug/  301
+/:locale/articles/        /:locale/docs/metadata-scraping/  301
+/:locale/articles         /:locale/docs/metadata-scraping/  301
