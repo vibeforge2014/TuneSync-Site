@@ -6,9 +6,45 @@ import { Library } from "./scenes/Library";
 import { Listening } from "./scenes/Listening";
 import { Opening } from "./scenes/Opening";
 import { Sources } from "./scenes/Sources";
+import { Showreel } from "./showreel/Showreel";
+import { DURATION, FPS } from "./showreel/timeline";
 
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="TuneSync-Showreel"
+      component={Showreel}
+      durationInFrames={DURATION}
+      fps={FPS}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="TuneSync-Showreel-EN"
+      component={Showreel}
+      durationInFrames={DURATION}
+      fps={FPS}
+      width={1920}
+      height={1080}
+      defaultProps={{ lang: "en" as const }}
+    />
+    <Composition
+      id="TuneSync-Showreel-Vertical"
+      component={Showreel}
+      durationInFrames={DURATION}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="TuneSync-Showreel-EN-Vertical"
+      component={Showreel}
+      durationInFrames={DURATION}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ lang: "en" as const }}
+    />
     <Composition
       id="TuneSync-Intro"
       component={ProductIntro}

@@ -12,7 +12,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /**
- * The 34-second showreel. Inline it plays silently, and scrolling it into
+ * The 42-second showreel. Inline it plays silently, and scrolling it into
  * view brings it forward. Pressing play doesn't open a separate player: the
  * same frame lifts out of the page and grows to fill the screen with sound,
  * and closing — button, Esc, backdrop, or dragging it down — drops it back

@@ -8,3 +8,8 @@ out/*
 !out/TuneSync-Intro.mp4
 !out/TuneSync-cover.png
 !out/TuneSync-ending.png
+!out/TuneSync-Showreel.mp4
+!out/TuneSync-Showreel-EN.mp4
+!out/TuneSync-Showreel-Vertical.mp4
+!out/TuneSync-Showreel-EN-Vertical.mp4
+build

@@ -63,3 +63,50 @@ npx remotion still TuneSync-Intro out/TuneSync-cover.png --frame=75
 npx remotion still TuneSync-Intro out/TuneSync-ending.png --frame=668
 npx remotion render TuneSync-Intro out/TuneSync-Intro.mp4 --codec=h264 --crf=12 --audio-bitrate=320k
 ```
+
+## TuneSync Showreel（炫技版，2026-12-13 首版，2026-12-19 v2）
+
+42 秒 · 1920×1080 · 60fps · 120 BPM，合成 ID `TuneSync-Showreel`，源码在 `src/showreel/`，成片 `out/TuneSync-Showreel.mp4`（约 -14 LUFS）。
+
+- 全片只有一个主体：App 图标 ⇄ iPhone。`pose.ts` 用弹簧叠加关键帧驱动它的位置、旋转、形变、分层爆炸、手机墙与退景，任意时刻连续。
+- 分镜（小节）：0–1 信号线卷成图标 + 字标 · 2–3 点开图标展开成 App，首页按界面层级分层爆炸 · 4–5 来源滚筒（WebDAV…本地文件夹）+ 光迹 · 6–7 拉远成滚动手机墙 · 8–9 播放器（封面卡组划到下一首）+ 真实音频频谱环 · 10–11 整屏歌词按词扫光（每个词按演唱时长推进，`copy.ts` 的 `weights`），唱完后间奏三点呼吸 · 12–13 时间冻结，人声 / 伴奏分身 · 14–15 录音棚：手机播双轨工作台 → EQ，左侧 EQ 曲线在录屏点下「温暖」预设的同一拍弹到预设形状，四个处理模块每两拍点亮 · 16–17 听歌识曲：标签卡从手机屏幕里浮出，10 秒识别窗口扫过波形，两声声呐后标题 / 艺人 / 专辑 / 流派逐个八分音符补全、封面翻出 · 18 八分音符快剪 · 19 收回成图标，字标与下载徽章。
+- 录音棚与识曲两段在 `src/showreel/Features.tsx`。识曲在模拟器里跑不了（ShazamKit 需要真机），所以这段是动效示意，手机里播的是整理好的唱片架；卡片数据是演示曲库里的《晚风 · 顾遥》/ Evening Drift · Arden Vale。
+- 画面全部来自 `../native-tour/footage` 的真机录屏（演示数据）；`public/showreel/wall/` 是从录屏抽的缩略图，`cover.png` 是播放器里的封面。
+- 配乐是原创程序合成：`swiftc -O scripts/showreel-music.swift -o /tmp/showreel-music && /tmp/showreel-music public/showreel/score.wav`（之后转 16-bit：`ffmpeg -i score.wav -c:a pcm_s16le …`）。冲击点、冻结、滚奏与 `timeline.ts` 的 `S` 段落一一对齐，改分镜时两边一起改。
+
+- 英文版合成 `TuneSync-Showreel-EN`，成片 `out/TuneSync-Showreel-EN.mp4`。文案集中在 `src/showreel/copy.ts`；英文录屏在 `public/showreel/en/`（界面与演示数据均为英文）。英文片尾用与官网一致的文字按钮，不用 Apple 官方徽章。
+
+### 重录素材
+
+取景脚本是 iOS 工程的 `TuneSyncUITests/PromoTourUITests.swift`（`test1Browse` / `test2Sing` / `test3Studio`，录音棚用 `-e2e-recording-studio` 演示录音）。
+
+```bash
+cd ../native-tour
+python3 record.py && PROMO_LANG=en python3 record.py   # 各约 6–10 分钟，需 iPhone 17 模拟器
+python3 cut_showreel.py --sheet 270 330               # 按画面内容核对每个镜头的起点
+python3 cut_showreel.py && PROMO_LANG=en python3 cut_showreel.py
+```
+
+- **不要直接用 ffmpeg `-ss` 切 `raw.mp4`**：simctl 录屏的解码时间戳比显示时间戳落后一百多秒，ffmpeg 会切到别的镜头。`cut_showreel.py` 先用 macOS 自带的 `avconvert` 转出时间正确的 `clean.mov`，再按显示时间 `trim`。
+- `PROMO_MARK` 打点只是参考：XCUITest 发出操作到界面响应有几秒不定的延迟，每次重录都要看联系表重新定 `CLIPS` 起点。`eq` 片段的起点要让「温暖」预设落在片段 3.6 秒处（`Hero.tsx` 里 eq 从 3.3 秒播，`Features.tsx` 的 `WARM_AT` 在第 15 小节 +18 帧）。
+- 首页布局没变时 `home-still.png`（分层爆炸切片）和 `wall/` 缩略图不用重抽；布局变了要同步改 `Hero.tsx` 的 `SLICES`。
+
+### 官网用的压缩版
+
+官网首页（`src/components/marketing/Showreel.tsx`）播放 `public/video/showreel-{zh-CN,en}[-vertical].{mp4,jpg}`，每个 10–12 MB。改片后重新压一遍，海报取 8.75 秒（来源滚筒停在 Plex）；片长变了同时改 `i18n/messages/*.json` 里 `home.reel.title` 的秒数。
+
+```bash
+# 在 TuneSync-Site 根目录；竖屏用 1800k 码率、海报 720:1280
+ffmpeg -i video/remotion-intro/out/TuneSync-Showreel.mp4 -c:v libx264 -preset slow -b:v 2200k -maxrate 3000k -bufsize 6000k \
+  -profile:v high -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart public/video/showreel-zh-CN.mp4
+ffmpeg -ss 8.75 -i video/remotion-intro/out/TuneSync-Showreel.mp4 -frames:v 1 -vf scale=1600:900 -q:v 4 public/video/showreel-zh-CN.jpg
+```
+
+```bash
+npx remotion render TuneSync-Showreel out/TuneSync-Showreel.mp4 --codec=h264 --crf=16 --audio-bitrate=320k
+npx remotion render TuneSync-Showreel-EN out/TuneSync-Showreel-EN.mp4 --codec=h264 --crf=16 --audio-bitrate=320k
+npx remotion render TuneSync-Showreel-Vertical out/TuneSync-Showreel-Vertical.mp4 --codec=h264 --crf=16 --audio-bitrate=320k
+npx remotion render TuneSync-Showreel-EN-Vertical out/TuneSync-Showreel-EN-Vertical.mp4 --codec=h264 --crf=16 --audio-bitrate=320k
+```
+
+- 9:16 竖屏（1080×1920）与横屏共用同一套镜头和配乐，只是构图不同：文字放在上方、手机居中偏下并整体放大 1.3 倍（`pose.ts` 的 `buildKeys(P)` 与 `PORTRAIT_SCALE`）；人声分离段三台手机并排，声波移到手机下方；英文歌词在竖屏里每句折成两行。舞台尺寸统一从 `useStage()` 读取。
