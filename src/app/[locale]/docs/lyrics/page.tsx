@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import DocsArticle from "../../../../components/docs/DocsArticle";
-import { Callout, KeyValueTable, ScreenshotPlaceholder } from "../../../../components/docs/DocContent";
+import { Callout, KeyValueTable, ScreenshotPlaceholder, Step, Steps } from "../../../../components/docs/DocContent";
 import { enableStaticLocale } from "../../lib";
 
 export default async function LyricsPage({
@@ -30,14 +30,37 @@ export default async function LyricsPage({
         <li>{t("modes.reading")}</li>
       </ul>
 
+      <h2>{t("onDevice.title")}</h2>
+      <p>{t("onDevice.body")}</p>
+      <Steps>
+        <Step index={1} title={t("onDevice.step1.title")}>
+          <p>{t("onDevice.step1.body")}</p>
+        </Step>
+        <Step index={2} title={t("onDevice.step2.title")}>
+          <p>{t("onDevice.step2.body")}</p>
+        </Step>
+        <Step index={3} title={t("onDevice.step3.title")}>
+          <p>{t("onDevice.step3.body")}</p>
+        </Step>
+      </Steps>
+      <Callout variant="success" title={t("onDevice.noteTitle")}>
+        <p>{t("onDevice.note")}</p>
+      </Callout>
+
+      <h2>{t("wordByWord.title")}</h2>
+      <p>{t("wordByWord.body")}</p>
+
+      <h2>{t("generate.title")}</h2>
+      <p>{t("generate.body")}</p>
+      <Callout variant="info" title={t("confidence.title")}>
+        <p>{t("confidence.body")}</p>
+      </Callout>
+
       <h2>{t("extras.title")}</h2>
       <ul>
         <li>{t("extras.interlude")}</li>
         <li>{t("extras.translation")}</li>
       </ul>
-
-      <h2>{t("wordByWord.title")}</h2>
-      <p>{t("wordByWord.body")}</p>
 
       <h2>{t("timing.title")}</h2>
       <p>{t("timing.body")}</p>
@@ -56,13 +79,6 @@ export default async function LyricsPage({
 
       <h2>{t("import.title")}</h2>
       <p>{t("import.body")}</p>
-
-      <h2>{t("generate.title")}</h2>
-      <p>{t("generate.body")}</p>
-
-      <Callout variant="info" title={t("confidence.title")}>
-        <p>{t("confidence.body")}</p>
-      </Callout>
 
       <h2>{t("tuning.title")}</h2>
       <p>{t("tuning.body")}</p>

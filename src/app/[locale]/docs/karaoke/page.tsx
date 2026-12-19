@@ -53,7 +53,7 @@ export default async function KaraokePage({
         <li>{t("record.save")}</li>
       </ul>
 
-      <Callout variant="warning" title={t("model.title")}>
+      <Callout variant="info" title={t("model.title")}>
         <p>{t("model.body")}</p>
       </Callout>
 

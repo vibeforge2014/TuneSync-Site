@@ -3,6 +3,7 @@ import { Server, Music4, ListMusic, Mic, AudioWaveform, PlayCircle } from "lucid
 import Hero from "../../components/marketing/Hero";
 import ScrollStory, { type StoryChapter } from "../../components/marketing/ScrollStory";
 import LiveLyrics from "../../components/marketing/LiveLyrics";
+import LyricsLab from "../../components/marketing/LyricsLab";
 import PlayerDeck from "../../components/marketing/PlayerDeck";
 import StudioEQ from "../../components/marketing/StudioEQ";
 import Crate from "../../components/marketing/Crate";
@@ -111,6 +112,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </div>
       <PlayerDeck />
       <LiveLyrics />
+      <LyricsLab />
       <StudioEQ />
       <FeatureGrid />
       <CTASection />

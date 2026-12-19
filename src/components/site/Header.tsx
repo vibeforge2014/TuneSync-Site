@@ -37,13 +37,14 @@ export default function Header() {
     };
   }, [open]);
 
-  const links: { href: "/features" | "/docs"; label: string }[] = [
+  const links: { href: "/features" | "/docs" | "/articles"; label: string }[] = [
     { href: "/features", label: t("features") },
     { href: "/docs", label: t("docs") },
+    { href: "/articles", label: t("articles") },
   ];
 
   function isActive(href: string) {
-    return href === "/docs" ? pathname.startsWith("/docs") : pathname === href;
+    return href === "/features" ? pathname.replace(/\/$/, "") === href : pathname.startsWith(href);
   }
 
   return (

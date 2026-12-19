@@ -33,6 +33,15 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 				]}
 			/>
 
+			<h2>{t('release.title')}</h2>
+			<p>{t('release.body')}</p>
+			<ul>
+				<li>{t('release.credit')}</li>
+				<li>{t('release.year')}</li>
+				<li>{t('release.genre')}</li>
+				<li>{t('release.cover')}</li>
+			</ul>
+
 			<h2>{t('single.title')}</h2>
 			<p>{t('single.body')}</p>
 
@@ -53,6 +62,9 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 			<h2>{t('batch.title')}</h2>
 			<p>{t('batch.body')}</p>
 			<p>{t('batch.doctor')}</p>
+
+			<h2>{t('reliability.title')}</h2>
+			<p>{t('reliability.body')}</p>
 
 			<Callout variant="info" title={t('history.title')}>
 				<p>{t('history.body')}</p>

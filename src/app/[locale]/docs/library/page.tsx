@@ -67,6 +67,9 @@ export default async function LibraryPage({
         <li>{t("playlists.add")}</li>
         <li>{t("playlists.favorite")}</li>
       </ul>
+
+      <h2>{t("artist.title")}</h2>
+      <p>{t("artist.body")}</p>
     </DocsArticle>
   );
 }

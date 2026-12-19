@@ -15,7 +15,7 @@ export default async function FeaturesPage({ params }: { params: Promise<{ local
           <div>
             <span className="section-kicker">The complete player / 07 chapters</span>
             <h1 className="page-title">{t("pageTitle")}</h1>
-            <p className="page-hero-index">IPHONE · IPAD · MAC / TUNESYNC 1.0.32</p>
+            <p className="page-hero-index">IPHONE · IPAD · MAC / TUNESYNC 1.0.33</p>
           </div>
           <p className="page-lead">{t("subtitle")}</p>
         </div>

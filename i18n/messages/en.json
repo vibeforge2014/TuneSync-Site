@@ -22,10 +22,11 @@
 		"menu": "Menu",
 		"download": "Download",
 		"support": "Support",
-		"privacy": "Privacy"
+		"privacy": "Privacy",
+		"articles": "Articles"
 	},
 	"home": {
-		"badge": "TuneSync 1.0.32 · iPhone, iPad & Mac",
+		"badge": "TuneSync 1.0.33 · iPhone, iPad & Mac",
 		"headline": "<lead>Your music,</lead><accent>all in one place</accent>",
 		"subhead": "Connect WebDAV, SMB, Plex, Subsonic, Navidrome, Jellyfin, Emby, Synology Audio Station, or local folders. TuneSync turns them into one library: flip through covers to find an album, keep listening with infinite playback, tap a lyric to sing along, then record and mix your own take.",
 		"introTitle": "Music shouldn't be spread across half a dozen apps.",
@@ -240,6 +241,31 @@
 			"mute": "Mute",
 			"unmute": "Unmute",
 			"seek": "Film position"
+		},
+		"lab": {
+			"kicker": "On-device AI",
+			"title": "Lyrics, timed right on your iPhone.",
+			"modeLabel": "What to generate",
+			"mode": {
+				"word": "Word by word",
+				"line": "Synced lines"
+			},
+			"generate": {
+				"word": "Time each word",
+				"line": "Time each line"
+			},
+			"step": {
+				"separating": "Separating vocals",
+				"hearing": "Transcribing",
+				"aligning": "Aligning"
+			},
+			"done": {
+				"word": "Timed word by word",
+				"line": "Timed line by line"
+			},
+			"replay": "Replay",
+			"vocal": "Vocal",
+			"backing": "Backing"
 		}
 	},
 	"features": {
@@ -281,12 +307,12 @@
 		},
 		"lyrics": {
 			"title": "Lyrics & karaoke",
-			"desc": "A word-by-word sweep that follows the singer, bilingual lyrics, interlude count-ins and per-song timing.",
-			"featureTitle": "Each word lights up as it’s sung",
-			"featureDesc": "The lyric effect follows the lyrics: word timing sweeps word by word and stops when the singer does; line timing lights the whole line. Songs with line-synced lyrics can get word timing generated on device. Long interludes show three breathing dots that count you in. Bilingual lyrics show the original and translation together, and each song can be nudged earlier or later in 0.1 s steps.",
-			"featureB1": "Word sweep or line highlight, picked automatically",
-			"featureB2": "Generate word-by-word timing on device",
-			"featureB3": "Bilingual lyrics and interlude count-ins",
+			"desc": "Word-by-word and synced lyrics generated on your iPhone, a sweep that follows the singer, bilingual lyrics and interlude count-ins.",
+			"featureTitle": "Lyrics, timed right on your iPhone",
+			"featureDesc": "Only plain text or line-synced lyrics? TuneSync times them on your iPhone: it separates the vocal, transcribes the singing and aligns the lyrics line by line or word by word, without uploading the audio. Word timing sweeps word by word and stops when the singer does; line timing lights the whole line. Long interludes show three breathing dots that count you in, and each song can be nudged earlier or later in 0.1 s steps.",
+			"featureB1": "Generate word-by-word and synced lyrics on device",
+			"featureB2": "On-device vocal separation and transcription, nothing uploaded",
+			"featureB3": "Word sweep, bilingual lyrics and interlude count-ins",
 			"featureB4": "Per-song lyrics timing, tuned by ear",
 			"screenshot": "Synced lyrics screen"
 		},
@@ -294,10 +320,10 @@
 			"title": "Sing & record",
 			"desc": "Lower the original vocal, sing with the accompaniment, and record your take in sync.",
 			"featureTitle": "Your take, recorded in time with the song",
-			"featureDesc": "Once the split is ready, lower the original vocal and keep the accompaniment. Sing along with the lyrics while the microphone records your voice, mixed with input/output latency compensation so everything stays aligned. A failed cloud separation can be cancelled and retried without leaving the player.",
+			"featureDesc": "Once the split is ready, lower the original vocal and keep the accompaniment. Sing along with the lyrics while the microphone records your voice, mixed with input/output latency compensation so everything stays aligned. Separation runs on your iPhone, and split songs are cached for reuse.",
 			"featureB1": "Independent vocal and backing levels",
 			"featureB2": "Mic recording with latency compensation",
-			"featureB3": "On-device or optional cloud separation",
+			"featureB3": "On-device vocal separation, cached for reuse",
 			"featureB4": "Cancel and retry a failed separation in place",
 			"screenshot": "Recording in progress screen"
 		},
@@ -325,7 +351,7 @@
 		},
 		"metadata": {
 			"title": "Metadata",
-			"desc": "Compare file tags with MusicBrainz and iTunes; Library Doctor completes a whole category at once."
+			"desc": "Compare file tags with MusicBrainz and iTunes and match each track to the right release; Library Doctor completes a whole category at once."
 		},
 		"recognition": {
 			"title": "Song recognition",
@@ -465,6 +491,10 @@
 				"create": "Make your own playlist",
 				"add": "Add any track to it",
 				"favorite": "Favorite a track — favorites show up on Home and in the favorites list"
+			},
+			"artist": {
+				"title": "Artist pages",
+				"body": "Long discographies scroll smoothly, and as you scroll up the large title folds into the top bar, so you always know whose page you’re on."
 			}
 		},
 		"player": {
@@ -510,7 +540,7 @@
 		},
 		"lyrics": {
 			"title": "Lyrics",
-			"lead": "Word- or line-synced lyrics, bilingual lyrics, manual timing, and lyrics from several sources.",
+			"lead": "Word-by-word and synced lyrics generated on your iPhone, plus bilingual lyrics, manual timing and lyrics from several sources.",
 			"shotLyrics": "Synced lyrics screen",
 			"shotHint": "Screenshot from the current version.",
 			"modes": {
@@ -566,6 +596,24 @@
 			"timing": {
 				"title": "Adjust lyrics timing",
 				"body": "Lyrics running early or late? Open Lyrics Timing from the More menu and use − / + to shift them in 0.1 s steps (hold to repeat, up to ±10 s). The lyrics move as you change it, so you can tune by ear; tap the value to reset. The offset is saved per song, survives re-searching or importing lyrics, and is saved when the track changes."
+			},
+			"onDevice": {
+				"title": "Timing lyrics on your device",
+				"body": "Generate Word-by-Word Lyrics and Generate Synced Lyrics both run on your iPhone, in three steps:",
+				"step1": {
+					"title": "Separate the vocal",
+					"body": "An on-device model pulls the vocal out of the backing. Songs already split for karaoke are reused instead of split again."
+				},
+				"step2": {
+					"title": "Transcribe the singing",
+					"body": "The system’s on-device speech recognition transcribes the vocal, giving the time each word is sung."
+				},
+				"step3": {
+					"title": "Align the lyrics",
+					"body": "The heard words are matched against the lyrics line by line: plain-text lyrics gain a time for each line, line-synced lyrics a time for each word. For word-by-word timing, Chinese matches by toneless pinyin; if too few lines match, the lyrics are left unchanged."
+				},
+				"note": "The audio isn’t uploaded, and the result is saved with the song, so it’s never generated twice.",
+				"noteTitle": "Nothing uploaded"
 			}
 		},
 		"karaoke": {
@@ -575,7 +623,7 @@
 			"shotHint": "Screenshot from the current version.",
 			"how": {
 				"title": "How it works",
-				"body": "In karaoke mode, TuneSync splits the song into vocal and accompaniment stems on your device, and the two volumes are independent: drop the original vocal, keep the accompaniment, and sing along. On-device separation keeps your songs on the phone; an optional configured cloud service is available when you need it."
+				"body": "In karaoke mode, TuneSync splits the song into vocal and accompaniment stems on your device, and the two volumes are independent: drop the original vocal, keep the accompaniment, and sing along. Separation runs on the phone; your songs aren’t uploaded."
 			},
 			"flow": {
 				"title": "The karaoke flow",
@@ -609,8 +657,8 @@
 				"save": "On stop: Save and Stop, Discard Recording, or Keep going — no accidental deletes"
 			},
 			"model": {
-				"title": "First time needs a model",
-				"body": "Vocal separation uses an on-device model (MDX-light, running via Core ML). First use means getting it ready under Settings → Vocal Separation — just download it. Separation works in chunks stitched together and the result is cached for reuse. If a device can't prepare a split locally, you can configure an optional cloud separation service instead."
+				"title": "The separation model",
+				"body": "Vocal separation uses the DTTNet model built into the app, running on device through Core ML — nothing to download. Songs are processed in chunks of about 6 seconds and stitched together; the result is cached for reuse, and lyrics generation uses it too."
 			},
 			"recordings": {
 				"title": "My Recordings",
@@ -622,7 +670,7 @@
 			},
 			"compatibility": {
 				"title": "Karaoke device compatibility",
-				"body": "Vocal separation runs on-device on supported iPhones. If a device can't prepare a split locally, an optional configured cloud separation service can handle it instead. A failed cloud preparation can be cancelled and retried from the player without blocking playback."
+				"body": "Vocal separation runs on-device on supported iPhones. A separation in progress can be cancelled from the player at any time without blocking playback."
 			},
 			"live": {
 				"title": "Live Activity",
@@ -687,7 +735,7 @@
 				},
 				"step2": {
 					"title": "Pick a provider",
-					"body": "Pick a provider from the grid: Apple (the default, no key needed), DeepSeek, MiniMax, GLM, Qwen, or Custom. Presets use their official endpoint and only ask for an API key; Custom also asks for a base URL."
+					"body": "Pick a provider from the grid: Apple (the default, no key needed), DeepSeek, MiniMax, GLM, Qwen, or Custom. Every provider shows its server address: presets start with the official endpoint and can point at your own proxy instead; Custom asks for the full base URL."
 				},
 				"step3": {
 					"title": "Enter key and model",
@@ -736,7 +784,7 @@
 		},
 		"metadata": {
 			"title": "Metadata",
-			"lead": "Compare across sources to fill in artwork, lyrics, and track information, keeping the library organized.",
+			"lead": "Compare several sources, match each track to the right release, and fill in artwork, lyrics and track details to keep your library tidy.",
 			"shotMetadata": "Library and tracks",
 			"shotHint": "Screenshot from the current version.",
 			"sources": {
@@ -775,8 +823,20 @@
 				"doctor": "Library Doctor lists songs missing a title, artist, album, artwork or track number by category, and completes a whole category with one action; duplicates show their source and audio quality, with the best copy marked."
 			},
 			"history": {
-				"title": "History and rollback",
-				"body": "Every refresh records who provided each field, what the value was before, and what it became. You can review it in Metadata History and revert if you don't like it."
+				"title": "Sources and history",
+				"body": "Every field records where it came from: local tags, the file name, iTunes, MusicBrainz, AI or your own edit. Metadata History lists each song as succeeded, failed, pending or no data, and failed ones can be retried; fields you edited by hand are never touched by automatic scraping again."
+			},
+			"release": {
+				"title": "Matching the right release",
+				"body": "The same song often appears on several albums. TuneSync takes your local album name into account and prefers the official studio album, ranking compilations, live recordings, bootlegs and Various Artists releases lower, instead of taking whatever the catalogue lists first. Album-level fields (track and disc numbers, year, artwork, label, tracklist) always come from one album and are never mixed.",
+				"credit": "Full artist credit — \"A feat. B\" and \"A & B\" are kept as written, not cut to the first artist",
+				"year": "Original release year — reissues show the year the album first came out",
+				"genre": "Genre — the most-voted genre",
+				"cover": "Artwork — when a release has none, the release group’s cover is used, checked before it’s applied"
+			},
+			"reliability": {
+				"title": "Steadier, leaner scraping",
+				"body": "Background scraping paces its requests and pauses for a while when a service starts throttling. Being offline, throttled or out of budget never uses up a track’s retries. Songs that weren’t found get another try each week, and results are cached for 7 days. Well-organized WebDAV folders aren’t read again; loose files only have their header tags read."
 			}
 		},
 		"discovery": {
@@ -873,7 +933,7 @@
 			},
 			"features": {
 				"title": "Included with Plus",
-				"separation": "Vocal separation (Karaoke) — split a track into vocal and accompaniment on device, or with an optional cloud service",
+				"separation": "Vocal separation (Karaoke) — split a track into vocal and accompaniment on device",
 				"lyrics": "Synced lyrics generation — let the app add timing to plain-text lyrics on-device",
 				"scraping": "Precise metadata scraping — compare file tags, MusicBrainz, and iTunes data before applying",
 				"trends": "Discovery and analysis — recommendations and audio-feature analysis"
@@ -980,6 +1040,33 @@
 			"title": "Documentation",
 			"body": "Browse our documentation for detailed guides on every feature.",
 			"button": "View Documentation"
+		}
+	},
+	"articles": {
+		"index": {
+			"kicker": "Articles",
+			"title": "How TuneSync works",
+			"lead": "How scraping finds the right album, how a vocal is pulled out of a song, and how lyrics are timed to every word — the core technology in the app, explained."
+		},
+		"minutes": "{n} min read",
+		"all": "All articles",
+		"next": "Next",
+		"items": {
+			"metadata-scraping": {
+				"kicker": "Metadata",
+				"title": "Scraping: finding the right album for every track",
+				"dek": "One song can appear on a dozen albums. How TuneSync compares sources, scores candidates, picks the original, and keeps its requests in check."
+			},
+			"vocal-separation": {
+				"kicker": "Vocal separation",
+				"title": "Vocal separation: splitting a song into vocal and backing",
+				"dek": "If the sounds are mixed together, how can they come apart? From spectrograms and masks to chunked inference on an iPhone."
+			},
+			"lyrics-timing": {
+				"kicker": "Lyrics",
+				"title": "Word-by-word lyrics: from text to the time of every word",
+				"dek": "How LRC stores time, how synced and word-by-word lyrics differ, and how TuneSync aligns lyrics to the singing on device."
+			}
 		}
 	}
 }
