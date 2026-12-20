@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { useSpectrum } from "./Backdrop";
+import { CoverConverge, ICON_AT } from "./Covers";
 import { shared, useCopy, useLang, useStage } from "./copy";
 import { poseAt } from "./pose";
 import {
@@ -8,7 +9,6 @@ import {
   clamp01,
   ease,
   easeIn,
-  easeInOut,
   kick,
   lerp,
   rand,
@@ -30,76 +30,20 @@ export const abs = (style: CSSProperties): CSSProperties => ({
   ...style,
 });
 
-// ───────────────────────── 片头：信号线 → 圆 → 图标 + 字标 ─────────────────────────
+// ───────────────────────── 片头：封面汇聚 → 图标 + 字标 ─────────────────────────
 export const Opening = () => {
   const f = useCurrentFrame();
-  const spectrum = useSpectrum(32);
   const { W, H, P } = useStage();
   if (f > S.explode + 10) return null;
   const MX = W / 2;
   const MY = H / 2;
-  const width = ease(f, 6, 80) * Math.min(1500, W * 0.86);
-  const curl = easeInOut(f, 100, 168);
-  const fade = 1 - ease(f, 166, 186);
-  const energy = spectrum.slice(4, 20).reduce((a, b) => a + b, 0) / 16;
-  const N = 220;
-  const R = 112;
-  const pts: string[] = [];
-  for (let i = 0; i <= N; i++) {
-    const u = i / N;
-    const env = Math.sin(Math.PI * u);
-    const wave =
-      (Math.sin(u * 38 + f * 0.21) * 0.6 +
-        Math.sin(u * 91 - f * 0.33) * 0.3 +
-        Math.sin(u * 17 + f * 0.08) * 0.5) *
-      env *
-      (14 + 90 * energy + 30 * ease(f, 20, 100));
-    const lx = MX + (u - 0.5) * width;
-    const ly = MY + wave * (1 - curl * 0.85);
-    const a = -Math.PI / 2 + u * Math.PI * 2 + (1 - curl) * 0.6;
-    const cr = R + wave * 0.15;
-    const cx = MX + Math.cos(a) * cr;
-    const cy = MY + Math.sin(a) * cr;
-    pts.push(
-      `${lerp(lx, cx, curl).toFixed(1)},${lerp(ly, cy, curl).toFixed(1)}`,
-    );
-  }
   const word = "TuneSync";
   const exit = ease(f, 224, 242);
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      {fade > 0 && (
-        <svg
-          width={W}
-          height={H}
-          style={{ position: "absolute", inset: 0, opacity: fade }}
-        >
-          <defs>
-            <linearGradient id="sr-line" x1="0" x2="1">
-              <stop offset="0" stopColor="#ff6a45" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#ffd2c2" />
-              <stop offset="1" stopColor="#ff6a45" stopOpacity="0" />
-            </linearGradient>
-            <filter id="sr-glow" x="-20%" y="-50%" width="140%" height="200%">
-              <feGaussianBlur stdDeviation="6" result="b" />
-              <feMerge>
-                <feMergeNode in="b" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          <polyline
-            points={pts.join(" ")}
-            fill="none"
-            stroke={curl > 0.5 ? "#ff8a66" : "url(#sr-line)"}
-            strokeWidth={3 + 2 * curl}
-            strokeLinejoin="round"
-            filter="url(#sr-glow)"
-          />
-        </svg>
-      )}
+      <CoverConverge />
       {/* 字标：从图标背后向两侧展开 */}
-      {f >= 184 &&
+      {f >= ICON_AT &&
         [word.slice(0, 4), word.slice(4)].map((half, side) => (
           <div
             key={half}
@@ -121,7 +65,7 @@ export const Opening = () => {
             {half.split("").map((ch, i) => {
               // 离图标越近的字母越先出来
               const order = side === 0 ? 3 - i : i;
-              const p = on(f, 186 + order * 3, SNAP);
+              const p = on(f, ICON_AT + 2 + order * 3, SNAP);
               const travel = (side === 0 ? 1 : -1) * (180 + order * 85);
               return (
                 <span

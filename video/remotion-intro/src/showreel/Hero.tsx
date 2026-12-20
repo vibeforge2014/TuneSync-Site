@@ -2,6 +2,7 @@ import { Video } from "@remotion/media";
 import type { CSSProperties, ReactNode } from "react";
 import { Img, interpolate, Sequence, useCurrentFrame } from "remotion";
 import { media, shared, useCopy, useLang, useStage } from "./copy";
+import { ICON_AT } from "./Covers";
 import { deviceSize, poseAt, PORTRAIT_SCALE, type Pose } from "./pose";
 import { kick, S, sp, SNAP, rand } from "./timeline";
 
@@ -66,6 +67,7 @@ const CLIPS: Clip[] = [
   })),
 ];
 const SWITCHES = [
+  ICON_AT,
   S.sources,
   S.lyrics,
   S.stems,
@@ -474,7 +476,7 @@ export const Hero = () => {
   const { W, H, P } = useStage();
   const pose = poseAt(f, P);
   const { sw, sh, sr } = deviceSize(pose.m);
-  const visible = interpolate(f, [168, 186], [0, 1], {
+  const visible = interpolate(f, [ICON_AT, ICON_AT + 4], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
