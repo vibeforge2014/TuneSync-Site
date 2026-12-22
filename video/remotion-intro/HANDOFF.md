@@ -110,3 +110,20 @@ npx remotion render TuneSync-Showreel-EN-Vertical out/TuneSync-Showreel-EN-Verti
 ```
 
 - 9:16 竖屏（1080×1920）与横屏共用同一套镜头和配乐，只是构图不同：文字放在上方、手机居中偏下并整体放大 1.3 倍（`pose.ts` 的 `buildKeys(P)` 与 `PORTRAIT_SCALE`）；人声分离段三台手机并排，声波移到手机下方；英文歌词在竖屏里每句折成两行。舞台尺寸统一从 `useStage()` 读取。
+
+## TuneSync 1.0.33 新版本宣传片（2026-12-22）
+
+58.8 秒 · 60fps · 100 BPM，合成 ID `TuneSync-WhatsNew`（1920×1080）与 `TuneSync-WhatsNew-Vertical`（1080×1920），源码在 `src/whatsnew/`，只有中文版。
+
+- 先讲核心功能，1.0.33 的新功能穿插其中，副标题前带「新」标（`score.json` 的 `isNew`）。片头和片尾都不放版本号。背景是 App 的主题极光：`Aurora.tsx` 按 `MusicAuroraBackground.swift` 浅色模式的 3×3 MeshGradient 重绘，配色、漂移公式和淡出遮罩一致，只把漂移调快 3 倍、高度放到 0.95 屏。不要拿演示歌曲的封面做背景，它只出现在播放器和封面位置。
+- 分镜（小节）：0 片头 · 2 直连 WebDAV · 4 第三方媒体服务器 · 6 刮削整理 · 8 识别没匹配到的音频 · 10 匹配原版专辑 · 12 逐字歌词 · 14 时间偏移 · 16 端侧人声分离 · 18 歌手页 · 19 手机 → Duo 横 → Duo 竖 → iPad · 22 片尾。核心功能的四段在 `Core.tsx`。
+- 人声分离一段，人声音量拧到 0 时配乐的主旋律同步淡出（`gains`，音高 0 = 不发声）。媒体服务器只写名字，不用第三方商标图形。
+- `src/whatsnew/score.json` 是唯一的节拍表：文案每个字的点亮时刻和旋律音高都在里面，画面和配乐共用。「歌词慢了半拍」一句，画面和旋律都真的晚 0.4 秒。
+- 界面不是录屏：制作时本机没有 iOS 模拟器运行时，而且演示歌词只有逐行时间轴，拍不出逐字扫光。播放器四种布局的坐标按实机截图量取（`Player.tsx` 的 `LAYOUTS`），歌手页和歌词时间胶囊按 SwiftUI 源码复刻，内容都是演示数据。
+
+```bash
+node scripts/whatsnew-music.mjs build/whatsnew-raw.wav
+ffmpeg -y -i build/whatsnew-raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9 -ar 48000 -c:a pcm_s16le public/whatsnew/score.wav
+npx remotion render TuneSync-WhatsNew out/TuneSync-WhatsNew.mp4 --codec=h264 --crf=15 --audio-bitrate=320k
+npx remotion render TuneSync-WhatsNew-Vertical out/TuneSync-WhatsNew-Vertical.mp4 --codec=h264 --crf=15 --audio-bitrate=320k
+```
