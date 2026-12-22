@@ -5,29 +5,26 @@ import { createProgram, grooveTexture, rgb, watchTheme } from "../../lib/gl";
 import { project, viewProjection, type Vec3 } from "../../lib/mat4";
 import { record } from "../../lib/record";
 import { prefersReducedMotion } from "../../lib/spring";
+import { MARK_INKS, markSamplers } from "./sourceMarks";
 import { SOURCES } from "./sources";
 
 const COUNT = SOURCES.length;
 const RADIUS = 2.6;
-const HOME_SIZE = 0.52;
+const HOME_SIZE = 0.56;
 const FOCAL = 1 / Math.tan((40 * Math.PI) / 360);
 
 /** Where each library floats, in fractions of the opening view. */
 const WIDE: [number, number][] = [[-0.74, 0.5], [-0.38, 0.55], [0, 0.32], [0.37, 0.55], [0.75, 0.47], [0.38, -0.06], [0.76, -0.34]];
 const TALL: [number, number][] = [[-0.56, 0.66], [0.08, 0.62], [0.66, 0.67], [-0.6, 0.34], [0.02, 0.27], [0.62, 0.36], [0.42, -0.02]];
-/** One colour per library; it becomes that library's track on the record. */
-const DARK_INKS = ["#f0643c", "#8fd3dc", "#b4a6f0", "#d9ed83", "#f3efe6", "#f2a27c", "#7fbfa8"];
-/** How far below its centre each shape ends, in shape sizes, so labels sit snug. */
-const DROP = [1.35, 1.35, 0.8, 1.35, 1.45, 1.35, 1.2];
-const LIGHT_INKS = ["#d94f28", "#1f6f86", "#6b5bbd", "#7d8c22", "#1b1b18", "#b9381d", "#2f5d50"];
 
 const VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec4 aDisc;  /* radius, angle, source, random */
-layout(location = 1) in vec4 aHome;  /* local shape xyz, random */
+layout(location = 1) in vec4 aHome;  /* mark xyz, random */
 uniform mat4 uView;
 uniform vec3 uHomes[${COUNT}];
 uniform vec3 uInks[${COUNT}];
+uniform vec3 uTips[${COUNT}];
 uniform vec3 uLabel;
 uniform vec2 uPointer;
 uniform float uGather, uRelief, uAngle, uTime, uSize, uBirth, uFocus, uBeat, uHomeSize, uAspect, uAdd, uMaxPoint;
@@ -42,12 +39,11 @@ void main() {
   int source = int(aDisc.z + 0.5);
   float r = aDisc.x, seed = aDisc.w;
 
-  /* At home: seven libraries, seven shapes, each turning on its own. */
+  /* At home: seven libraries, each its own mark. They sway but never turn their back. */
   vec3 local = aHome.xyz;
-  float spin = uTime * (0.22 + 0.05 * aDisc.z) + aDisc.z * 1.3;
-  local.xz = turn(spin) * local.xz;
-  local.yz = turn(0.42 + 0.12 * sin(uTime * 0.4 + aDisc.z)) * local.yz;
-  local *= 1.0 + 0.05 * sin(uTime * 1.3 + aHome.w * TAU);
+  local.xz = turn(0.36 * sin(uTime * 0.55 + aDisc.z * 1.3)) * local.xz;
+  local.yz = turn(0.12 * sin(uTime * 0.4 + aDisc.z)) * local.yz;
+  local *= 1.0 + 0.012 * sin(uTime * 1.3 + aHome.w * TAU);
   vec3 home = uHomes[source] * mix(0.35, 1.0, uBirth) + local * uHomeSize * mix(2.6, 1.0, uBirth);
   home.y += sin(uTime * 0.6 + aDisc.z * 2.1) * 0.05;
 
@@ -89,7 +85,9 @@ void main() {
   float alpha = clamp(base * base / (size * size), 0.05, 1.0) * 0.92 * uBirth * mix(0.6, 1.0, e);
   alpha *= mix(1.0, 0.62 + 0.38 * smoothstep(0.02, 0.3, lift), uRelief);
 
-  vec3 ink = r < 0.38 ? mix(uInks[source], uLabel, e) : uInks[source];
+  /* A gradient mark settles into one colour on the record. */
+  vec3 own = mix(uInks[source], uTips[source], smoothstep(-0.7, 0.7, aHome.x - aHome.y) * (1.0 - e));
+  vec3 ink = r < 0.38 ? mix(own, uLabel, e) : own;
   ink = mix(ink, mix(ink, vec3(1.0), 0.3), smoothstep(0.35, 0.95, lift) * uAdd);
   vInk = vec4(ink * alpha, alpha * (1.0 - uAdd * 0.42));
 }`;
@@ -112,50 +110,8 @@ const smooth = (a: number, b: number, v: number) => {
 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** Seven unit-sized solids: cloud, server cube, ring, helix, crystal, disk stack, folders. */
-function homeShape(source: number, u: number, v: number, w: number): Vec3 {
-  const a = u * Math.PI * 2;
-  switch (source) {
-    case 0: {
-      const y = v * 2 - 1;
-      const s = Math.sqrt(1 - y * y);
-      return [Math.cos(a) * s, y, Math.sin(a) * s];
-    }
-    case 1: {
-      const face = Math.floor(w * 6);
-      const p = [u * 1.5 - 0.75, v * 1.5 - 0.75];
-      const side = face % 2 ? 0.75 : -0.75;
-      return face < 2 ? [side, p[0], p[1]] : face < 4 ? [p[0], side, p[1]] : [p[0], p[1], side];
-    }
-    case 2: {
-      const b = v * Math.PI * 2;
-      const q = 0.76 + Math.cos(b) * 0.24;
-      return [Math.cos(a) * q, Math.sin(b) * 0.24, Math.sin(a) * q];
-    }
-    case 3: {
-      const t = u * Math.PI * 5 + (w > 0.5 ? Math.PI : 0);
-      const s = 0.56 + (v - 0.5) * 0.16;
-      return [Math.cos(t) * s, u * 2 - 1, Math.sin(t) * s];
-    }
-    case 4: {
-      // Octahedron: fold a random direction onto |x|+|y|+|z| = 1.
-      const y = v * 2 - 1;
-      const s = Math.sqrt(1 - y * y);
-      const d: Vec3 = [Math.cos(a) * s, y, Math.sin(a) * s];
-      const l = Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(d[2]);
-      return [(d[0] / l) * 1.15, (d[1] / l) * 1.15, (d[2] / l) * 1.15];
-    }
-    case 5: {
-      const s = 0.3 + Math.sqrt(v) * 0.55;
-      return [Math.cos(a) * s, (Math.floor(w * 4) - 1.5) * 0.4, Math.sin(a) * s];
-    }
-    default:
-      return [u * 1.6 - 0.8, v * 1.2 - 0.6, (Math.floor(w * 3) - 1) * 0.55];
-  }
-}
-
 /** Interleaved points: disc position first, home position second. */
-function points(total: number) {
+function points(total: number, marks: ReturnType<typeof markSamplers>) {
   const data = new Float32Array(total * 8);
   let s = 7;
   const rand = () => {
@@ -177,7 +133,8 @@ function points(total: number) {
       r = 0.96 - ((source + (ring + 0.5) / (RINGS + 1.6)) / COUNT) * 0.53 + (rand() - 0.5) * 0.001;
     }
     data.set([r, rand() * Math.PI * 2, source, rand()], i * 8);
-    data.set([...homeShape(source, rand(), rand(), rand()), rand()], i * 8 + 4);
+    const [x, y] = marks[source].sample(rand);
+    data.set([x, y, (rand() - 0.5) * 0.07, rand()], i * 8 + 4);
   }
   return data;
 }
@@ -211,11 +168,12 @@ export default function GatherScene({ children }: { children: ReactNode }) {
 
     const small = window.innerWidth < 768;
     const total = small ? 38000 : 96000;
+    const marks = markSamplers();
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, points(total), gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, points(total, marks), gl.STATIC_DRAW);
     for (const i of [0, 1]) {
       gl.enableVertexAttribArray(i);
       gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16);
@@ -224,14 +182,16 @@ export default function GatherScene({ children }: { children: ReactNode }) {
     const grooves = grooveTexture(gl);
 
     let inks = new Float32Array(COUNT * 3);
+    let tips = inks;
     let label = rgb("#d9ed83");
     let glow = 1;
     const unwatch = watchTheme((dark, token) => {
-      const set = dark ? DARK_INKS : LIGHT_INKS;
-      inks = new Float32Array(set.flatMap((c) => rgb(c)));
+      const mode = dark ? "dark" : "light";
+      inks = new Float32Array(MARK_INKS.flatMap((ink) => rgb(ink[mode])));
+      tips = new Float32Array(MARK_INKS.flatMap((ink) => rgb((ink.tip ?? ink)[mode])));
       label = dark ? token("--lime") : token("--brand");
       glow = dark ? 1 : 0;
-      set.forEach((c, i) => (labels.children[i] as HTMLElement).style.setProperty("--ink", c));
+      MARK_INKS.forEach((ink, i) => (labels.children[i] as HTMLElement).style.setProperty("--ink", ink[mode]));
     });
 
     let width = 0;
@@ -298,6 +258,7 @@ export default function GatherScene({ children }: { children: ReactNode }) {
       gl.uniformMatrix4fv(uniform("uView"), false, view);
       gl.uniform3fv(uniform("uHomes"), homes.flat());
       gl.uniform3fv(uniform("uInks"), inks);
+      gl.uniform3fv(uniform("uTips"), tips);
       gl.uniform3fv(uniform("uLabel"), label);
       gl.uniform2f(uniform("uPointer"), pointer[0], pointer[1]);
       gl.uniform1f(uniform("uGather"), gather);
@@ -318,7 +279,7 @@ export default function GatherScene({ children }: { children: ReactNode }) {
       labels.style.opacity = named.toFixed(3);
       if (named > 0)
         homes.forEach((home, i) => {
-          const [x, y] = project(view, [home[0], home[1] - homeSize * DROP[i], home[2]]);
+          const [x, y] = project(view, [home[0], home[1] - homeSize * (marks[i].half + 0.32), home[2]]);
           (labels.children[i] as HTMLElement).style.transform =
             `translate3d(${((x + 1) / 2) * width}px, ${((1 - y) / 2) * height}px, 0) translateX(-50%)`;
         });
