@@ -3,8 +3,8 @@ import LrcFigure from "../../components/docs/explain/LrcFigure";
 import FlowDiagram, { type FlowRow } from "../../components/docs/explain/FlowDiagram";
 import WindowDiagram from "../../components/docs/explain/WindowDiagram";
 
-const LINES_ZH = ["晚风轻轻吹过耳边", "街灯照亮回家的路", "脚步跟着旋律向前", "熟悉的街道在心间"];
-const LINES_EN = ["Evening wind, it hums to you", "Streetlights lead the way back home", "Every step becomes a song", "Let the quiet settle in"];
+const LINES_ZH = ["长亭外，古道边", "芳草碧连天", "晚风拂柳笛声残", "夕阳山外山"];
+const LINES_EN = ["Oh, Danny Boy, the pipes, the pipes are calling", "From glen to glen, and down the mountain side", "The summer’s gone, and all the roses falling", "It’s you, it’s you must go and I must bide"];
 
 const FLOW_ZH: FlowRow[] = [
   { lanes: [[{ kind: "input", title: "歌曲音频" }, { title: "人声分离", detail: "复用 K 歌留下的人声" }, { kind: "model", title: "设备端语音识别", detail: "SpeechTranscriber → 带时间的字词", note: "全部在 iPhone 上" }], [{ kind: "input", title: "歌词", detail: "纯文本，或已有逐句时间的 LRC" }]] },
@@ -34,7 +34,7 @@ function Zh() {
       <h2>LRC 怎样记录时间</h2>
       <p>最常见的歌词文件是 LRC。它就是纯文本，时间写在方括号或尖括号里：</p>
       <LrcFigure
-        line="晚风轻轻吹过耳边"
+        line="芳草碧连天"
         cjk
         labels={{ plain: "纯文本", line: "逐句", word: "逐字" }}
         caption="同一行歌词的三种写法。逐句歌词只在行首有一个时间；逐字歌词在每个字前面再加一个尖括号时间，最后一个时间是这一句唱完的时刻。"
@@ -106,7 +106,7 @@ function En() {
       <h2>How LRC stores time</h2>
       <p>The most common lyrics file is LRC. It’s plain text, with times in square or angle brackets:</p>
       <LrcFigure
-        line="Evening wind, it hums to you"
+        line="From glen to glen, and down the mountain side"
         cjk={false}
         labels={{ plain: "Plain", line: "Line", word: "Word" }}
         caption="One lyric line written three ways. Line-synced lyrics have one time at the start; word-by-word lyrics add an angle-bracket time before each word, and the last one marks when the line is finished."

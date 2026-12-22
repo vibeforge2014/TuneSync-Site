@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import CoverArt from "./CoverArt";
 import Reveal from "./Reveal";
-import { SHELF, seconds } from "./albums";
+import { SLEEVES, seconds, type Album } from "./albums";
 import { prefersReducedMotion, spring, stepSpring } from "../../lib/spring";
 
-const N = SHELF.length;
+const N = 8; // albums in home.crate.albums, both locales
 const wrap = (i: number) => ((i % N) + N) % N;
 /** Signed distance from the playhead to card i on the loop, in [-N/2, N/2). */
 const rel = (i: number, p: number) => {
@@ -36,7 +36,11 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).p
 export default function PlayerDeck() {
   const t = useTranslations("home.deck");
   const c = useTranslations("home.crate");
-  const albums = c.raw("albums") as { title: string; artist: string; tracks: string[] }[];
+  const albums = c.raw("albums") as Album[];
+  // Read through a ref: t.raw hands back a fresh array on every render.
+  const shelf = useRef(albums);
+  shelf.current = albums;
+  const sleeve = (i: number) => SLEEVES[shelf.current[i].cover];
 
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -68,7 +72,7 @@ export default function PlayerDeck() {
     let drag: { id: number; x0: number; p0: number; samples: [number, number][] } | null = null;
     let scrub: { id: number } | null = null;
 
-    const length = () => seconds(SHELF[wrap(Math.round(pos.target))].durations[0]);
+    const length = () => seconds(sleeve(wrap(Math.round(pos.target))).durations[0]);
 
     const paint = () => {
       const p = pos.x;
@@ -100,8 +104,8 @@ export default function PlayerDeck() {
       // Backdrop: mix the palettes of the two sleeves the playhead sits between.
       const a = Math.floor(p);
       const f = p - a;
-      const pa = SHELF[wrap(a)].palette;
-      const pb = SHELF[wrap(a + 1)].palette;
+      const pa = sleeve(wrap(a)).palette;
+      const pb = sleeve(wrap(a + 1)).palette;
       pa.forEach((col, k) => sec.style.setProperty(`--deck-c${k + 1}`, mix(col, pb[k], f)));
 
       const r = Math.round(p);
@@ -318,16 +322,16 @@ export default function PlayerDeck() {
             aria-label={t("label")}
             tabIndex={0}
           >
-            {SHELF.map((s, i) => (
+            {albums.map((a, i) => (
               <div
-                key={s.motif}
+                key={a.cover}
                 className="deck-card"
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${albums[i].title} · ${albums[i].artist}`}
+                aria-label={`${a.title} · ${a.artist}`}
                 aria-hidden={i !== current}
               >
-                <CoverArt motif={s.motif} />
+                <CoverArt cover={a.cover} />
               </div>
             ))}
           </div>

@@ -66,30 +66,30 @@
 		"live": {
 			"kicker": "实时歌词",
 			"title": "唱到哪，亮到哪。",
-			"song": "晚风",
-			"artist": "顾遥",
+			"song": "送别",
+			"artist": "李叔同",
 			"play": "播放",
 			"pause": "暂停",
 			"seek": "播放进度",
 			"lines": [
-				"晚风轻轻吹过耳边",
-				"街灯照亮回家的路",
-				"脚步跟着旋律向前",
-				"熟悉的街道在心间",
-				"把喧闹留在门外",
-				"调大音量，闭上眼",
-				"今晚不必再追赶",
-				"这一刻，刚好属于自己"
+				"长亭外，古道边",
+				"芳草碧连天",
+				"晚风拂柳笛声残",
+				"夕阳山外山",
+				"天之涯，地之角",
+				"知交半零落",
+				"一瓢浊酒尽余欢",
+				"今宵别梦寒"
 			],
 			"translations": [
-				"Evening wind, it hums to you",
-				"Streetlights lead the way back home",
-				"Every step becomes a song",
-				"Let the quiet settle in",
-				"Leave the noise outside the door",
-				"Turn it up and close your eyes",
-				"Nothing left to chase tonight",
-				"This moment's yours, and that's enough"
+				"Beyond the pavilion, by the old road",
+				"Green grass runs on to the sky",
+				"Wind in the willows, the flute fading out",
+				"The sun sets past hill after hill",
+				"To the edge of the sky, the ends of the earth",
+				"Half of my friends are scattered and gone",
+				"One ladle of wine for the last of our joy",
+				"Tonight even parting dreams are cold"
 			],
 			"steps": [
 				"准备音频",
@@ -117,83 +117,90 @@
 			"songs": "{count} 首歌曲",
 			"albums": [
 				{
-					"title": "晚风",
-					"artist": "顾遥",
+					"cover": "farewell",
+					"title": "送别",
+					"artist": "李叔同",
 					"tracks": [
-						"晚风",
-						"街灯",
-						"回家的路",
-						"这一刻"
+						"送别",
+						"春游",
+						"早秋",
+						"忆儿时"
 					]
 				},
 				{
-					"title": "潮汐",
-					"artist": "海屿乐队",
+					"cover": "moonlight",
+					"title": "月光奏鸣曲",
+					"artist": "贝多芬",
 					"tracks": [
-						"退潮",
-						"灯塔",
-						"盐",
-						"第二次涨潮"
+						"月光奏鸣曲：第一乐章",
+						"第二乐章",
+						"第三乐章",
+						"致爱丽丝"
 					]
 				},
 				{
-					"title": "午夜电台",
-					"artist": "林间",
+					"cover": "seasons",
+					"title": "四季",
+					"artist": "维瓦尔第",
 					"tracks": [
-						"调频 89.7",
-						"失眠的人",
-						"午夜来电",
-						"天亮以前"
+						"春",
+						"夏",
+						"秋",
+						"冬"
 					]
 				},
 				{
-					"title": "夏日电车",
-					"artist": "白日梦俱乐部",
+					"cover": "guqin",
+					"title": "高山流水",
+					"artist": "古琴曲",
 					"tracks": [
-						"终点站",
-						"汽水",
-						"七月",
-						"下一站见"
+						"流水",
+						"阳关三叠",
+						"平沙落雁",
+						"梅花三弄"
 					]
 				},
 				{
-					"title": "第七号房间",
-					"artist": "陈默",
+					"cover": "swan-lake",
+					"title": "天鹅湖",
+					"artist": "柴可夫斯基",
 					"tracks": [
-						"门牌",
-						"旧唱机",
-						"窗外的雨",
-						"第七号房间"
+						"天鹅湖：场景",
+						"四小天鹅之舞",
+						"圆舞曲",
+						"那不勒斯舞曲"
 					]
 				},
 				{
-					"title": "雾中城市",
-					"artist": "北岸",
+					"cover": "nocturnes",
+					"title": "夜曲集",
+					"artist": "肖邦",
 					"tracks": [
-						"清晨六点",
-						"雾",
-						"高架桥",
-						"回声"
+						"降 E 大调夜曲",
+						"降 b 小调夜曲",
+						"升 c 小调夜曲",
+						"降 D 大调夜曲"
 					]
 				},
 				{
-					"title": "慢火车",
-					"artist": "青禾",
+					"cover": "danube",
+					"title": "蓝色多瑙河",
+					"artist": "约翰·施特劳斯",
 					"tracks": [
-						"慢火车",
-						"麦田",
-						"小站",
-						"远方来信"
+						"蓝色多瑙河",
+						"维也纳森林的故事",
+						"春之声",
+						"皇帝圆舞曲"
 					]
 				},
 				{
-					"title": "黑胶时光",
-					"artist": "未知艺人",
+					"cover": "la-mer",
+					"title": "大海",
+					"artist": "德彪西",
 					"tracks": [
-						"A 面",
-						"B 面",
-						"间奏",
-						"彩蛋"
+						"海上的黎明到中午",
+						"波浪的游戏",
+						"风与海的对话"
 					]
 				}
 			]

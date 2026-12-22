@@ -21,7 +21,7 @@ export default async function LyricsPage({
       <ScreenshotPlaceholder
         label={t("shotLyrics")}
         hint={t("shotHint")}
-        screenshot={`${locale}/lyrics.png`}
+        screenshot={`${locale}/lyrics.webp`}
       />
 
       <h2>{t("modes.title")}</h2>

@@ -54,10 +54,10 @@ export default function Hero() {
           <p className="hero-art-label">TUNESYNC®<br />SIDE A / 2026</p>
           <Turntable />
           <div className="hero-phone-back" aria-hidden>
-            <PhoneMockup screenshot={`${locale}/player.png`} alt="" eager />
+            <PhoneMockup screenshot={`${locale}/player.webp`} alt="" eager />
           </div>
           <div className="hero-phone">
-            <PhoneMockup screenshot={`${locale}/home.png`} alt={t("phoneLabel")} eager />
+            <PhoneMockup screenshot={`${locale}/home.webp`} alt={t("phoneLabel")} eager />
           </div>
           <NeedleSticker />
         </Reveal>

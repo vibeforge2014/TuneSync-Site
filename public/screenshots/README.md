@@ -1,41 +1,42 @@
 # Screenshots
 
 This folder holds the iOS screenshots referenced by the site, captured on the
-iPhone 17 simulator at 1206 × 2622 (dark appearance, 9:41 status bar).
+iPhone 17 simulator (iOS 27.3) at 1206 × 2622 (dark appearance, 9:41 status bar),
+December 2026.
 
-Most locale shots now come from a **real library** — a WebDAV NAS already
-indexed in the persistent Simulator (≈2,900 tracks) — via the opt-in
-`RealLibraryCaptureUITests` in `ios-native/TuneSync/TuneSyncUITests/`. Lyrics on
-those shots are fetched live by the app. Audio Studio and take playback still use
-the earlier demo-library capture: a Simulator microphone only records silence,
-so a real take has to be sung on a device first.
+`en/` holds the English UI and `zh-CN/` the Simplified Chinese UI. They are WebP
+(quality 90): the painted covers make PNGs of 2–3 MB each.
 
-`en/` holds the English UI and `zh-CN/` the Simplified Chinese UI.
+The UI is the real app. The library in it is a demo catalog of public-domain
+works with public-domain paintings as covers — the same songs as the homepage
+(see "Demo album covers" in `IMAGES.md`). The take and its waveform are generated.
 
 ## Scene → filename mapping
 
-| Capture (test method)                 | `en/` and `zh-CN/` filename             | Where it appears                        | Source       |
-| ------------------------------------- | --------------------------------------- | --------------------------------------- | ------------ |
-| Home tab (`testCaptureBrowse`)        | `home.png`                              | Hero                                    | Real library |
-| Library overview (`testCaptureBrowse`)| `library.png`, `search.png`             | `/docs/library`, `/docs/discovery`      | Real library |
-| Add server (`testCaptureSources`)     | `sources.png`, `settings.png`           | Sources chapter, `/docs/settings`       | Real app UI  |
-| Player (`testCapturePlayerAndLyrics`) | `player.png`                            | Hero (back phone), playback chapter     | Real library |
-| Lyrics (`testCapturePlayerAndLyrics`) | `lyrics.png`                            | Lyrics & karaoke chapter                | Real library |
-| Sing mode (`testCaptureKaraoke`)      | `recording.png`                         | Sing & record chapter                   | Real library |
-| Audio Studio                          | `recording-studio.png`                  | Audio Studio chapter                    | Demo library |
-| Take playback                         | `take-playback.png`                     | Play-it-back chapter                    | Demo library |
+| Capture                | `en/` and `zh-CN/` filename      | Where it appears                             |
+| ---------------------- | -------------------------------- | -------------------------------------------- |
+| `08Home`               | `home.webp`                      | Hero                                         |
+| `09Shelf`              | `library.webp`                   | `/features`, `/docs/library`, `/docs/discovery`, `/docs/metadata` |
+| `01Library`            | `search.webp`                    | Spare                                        |
+| `02Sources`            | `sources.webp`, `settings.webp`  | Sources chapter, `/docs/getting-started`, `/docs/settings` |
+| `03Player`             | `player.webp`                    | Hero (back phone), playback chapter, `/docs/player` |
+| `04Lyrics`             | `lyrics.webp`                    | Lyrics chapter, `/docs/lyrics`               |
+| `06Recording`          | `recording.webp`                 | Sing & record chapter, `/docs/karaoke`       |
+| `05Studio`             | `recording-studio.webp`          | Audio Studio chapter, `/docs/recording-studio` |
+| `07RecordingPlayback`  | `take-playback.webp`             | Play-it-back chapter                         |
 
-Re-capture (Simulator must already have the library indexed):
+Re-capture with `StoreScreenshotCaptureUITests` (`testCaptureChinese`,
+`testCaptureEnglish`) in `ios-native/TuneSync`. Before the run, write
+the demo catalog with `python3 scripts/store-catalog.py <folder>` and copy
+`store-catalog-zh.json` / `store-catalog-en.json` into the app container's `tmp/`;
+the format is `TuneSync/App/StoreCaptureCatalog.swift`. Without that file the app
+falls back to its built-in demo songs. Then convert each capture:
 
 ```bash
-TEST_RUNNER_REAL_CAPTURE=1 TEST_RUNNER_REAL_CAPTURE_LANG=zh-Hans \
-TEST_RUNNER_REAL_CAPTURE_SONG="唯一" TEST_RUNNER_REAL_CAPTURE_DIR=/path/to/out \
-xcodebuild test-without-building -xctestrun <…>.xctestrun \
-  -destination 'platform=iOS Simulator,name=iPhone 17' -parallel-testing-enabled NO \
-  -only-testing:TuneSyncUITests/RealLibraryCaptureUITests
+cwebp -q 90 -sharp_yuv 08Home.png -o home.webp
 ```
 
-Shared top-level shots used by the docs:
+Older top-level shots, no longer referenced by any page:
 
 | File                        | Source scene (zh-Hans)        | Where it appears       |
 | --------------------------- | ----------------------------- | ---------------------- |
@@ -51,9 +52,9 @@ when fresh captures of those exact screens are available.
 
 ## Capture tips
 
-- Capture on the **iPhone 17** simulator in persistent mode.
+- Capture on the **iPhone 17** simulator.
 - Keep the native portrait aspect ratio; the source shots are `1206 × 2622`.
-- Export as PNG with the status bar visible for authenticity. The phone frame
+- Keep the status bar visible for authenticity. The phone frame
   draws its own bezel, so don't pre-mask the notch.
 - Use the uncomposed `_source/.../phone/` captures, **not** the composed
   `fastlane/screenshots-v2/` posters: the latter already contain marketing

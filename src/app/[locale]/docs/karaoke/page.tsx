@@ -21,7 +21,7 @@ export default async function KaraokePage({
       <ScreenshotPlaceholder
         label={t("shotKaraoke")}
         hint={t("shotHint")}
-        screenshot={`${locale}/recording.png`}
+        screenshot={`${locale}/recording.webp`}
       />
 
       <h2>{t("how.title")}</h2>

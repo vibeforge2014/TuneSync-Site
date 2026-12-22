@@ -66,30 +66,30 @@
 		"live": {
 			"kicker": "Live lyrics",
 			"title": "Lit up as it’s sung.",
-			"song": "Evening Drift",
-			"artist": "Arden Vale",
+			"song": "Danny Boy",
+			"artist": "Frederic Weatherly",
 			"play": "Play",
 			"pause": "Pause",
 			"seek": "Playback position",
 			"lines": [
-				"Evening wind, it hums to you",
-				"Streetlights lead the way back home",
-				"Every step becomes a song",
-				"Let the quiet settle in",
-				"Leave the noise outside the door",
-				"Turn it up and close your eyes",
-				"Nothing left to chase tonight",
-				"This moment's yours, and that's enough"
+				"Oh, Danny Boy, the pipes, the pipes are calling",
+				"From glen to glen, and down the mountain side",
+				"The summer’s gone, and all the roses falling",
+				"It’s you, it’s you must go and I must bide",
+				"But come ye back when summer’s in the meadow",
+				"Or when the valley’s hushed and white with snow",
+				"It’s I’ll be here in sunshine or in shadow",
+				"Oh, Danny Boy, oh Danny Boy, I love you so!"
 			],
 			"translations": [
-				"晚风轻轻吹过耳边",
-				"街灯照亮回家的路",
-				"脚步跟着旋律向前",
-				"熟悉的街道在心间",
-				"把喧闹留在门外",
-				"调大音量，闭上眼",
-				"今晚不必再追赶",
-				"这一刻，刚好属于自己"
+				"噢，丹尼男孩，风笛声声在召唤",
+				"从山谷到山谷，沿着山坡回荡",
+				"夏天已经远去，玫瑰纷纷凋落",
+				"你啊，你要远行，我只能留在这里",
+				"等草地又是夏天，请你归来",
+				"或是山谷静默，白雪皑皑",
+				"无论晴天阴天，我都会在这里",
+				"噢，丹尼男孩，我多么爱你"
 			],
 			"steps": [
 				"Preparing audio",
@@ -117,83 +117,90 @@
 			"songs": "{count} songs",
 			"albums": [
 				{
-					"title": "Evening Drift",
-					"artist": "Arden Vale",
+					"cover": "danny-boy",
+					"title": "Danny Boy",
+					"artist": "Frederic Weatherly",
 					"tracks": [
-						"Evening Drift",
-						"Streetlights",
-						"The Way Home",
-						"This Moment"
+						"Danny Boy",
+						"Roses of Picardy",
+						"The Holy City",
+						"The Old Brigade"
 					]
 				},
 				{
-					"title": "Tidal",
-					"artist": "The Islets",
+					"cover": "moonlight",
+					"title": "Moonlight Sonata",
+					"artist": "Ludwig van Beethoven",
 					"tracks": [
-						"Low Tide",
-						"Lighthouse",
-						"Salt",
-						"Second Swell"
+						"Moonlight Sonata: I. Adagio",
+						"II. Allegretto",
+						"III. Presto agitato",
+						"Für Elise"
 					]
 				},
 				{
-					"title": "Midnight Radio",
-					"artist": "Wren Hall",
+					"cover": "seasons",
+					"title": "The Four Seasons",
+					"artist": "Antonio Vivaldi",
 					"tracks": [
-						"89.7 FM",
-						"Sleepless",
-						"Late Caller",
-						"Before Dawn"
+						"Spring",
+						"Summer",
+						"Autumn",
+						"Winter"
 					]
 				},
 				{
-					"title": "Summer Tram",
-					"artist": "Daydream Club",
+					"cover": "greensleeves",
+					"title": "Greensleeves",
+					"artist": "Traditional",
 					"tracks": [
-						"End of the Line",
-						"Soda",
-						"July",
-						"See You Next Stop"
+						"Greensleeves",
+						"Scarborough Fair",
+						"Loch Lomond",
+						"Auld Lang Syne"
 					]
 				},
 				{
-					"title": "Room No. 7",
-					"artist": "Milo Chen",
+					"cover": "swan-lake",
+					"title": "Swan Lake",
+					"artist": "Pyotr Ilyich Tchaikovsky",
 					"tracks": [
-						"Door Number",
-						"Old Turntable",
-						"Rain Outside",
-						"Room No. 7"
+						"Swan Lake: Scene",
+						"Dance of the Little Swans",
+						"Waltz",
+						"Neapolitan Dance"
 					]
 				},
 				{
-					"title": "City in Fog",
-					"artist": "North Shore",
+					"cover": "nocturnes",
+					"title": "Nocturnes",
+					"artist": "Frédéric Chopin",
 					"tracks": [
-						"6 AM",
-						"Fog",
-						"Overpass",
-						"Echoes"
+						"Nocturne in E-flat major",
+						"Nocturne in B-flat minor",
+						"Nocturne in C-sharp minor",
+						"Nocturne in D-flat major"
 					]
 				},
 				{
-					"title": "Slow Train",
-					"artist": "Juniper",
+					"cover": "danube",
+					"title": "The Blue Danube",
+					"artist": "Johann Strauss II",
 					"tracks": [
-						"Slow Train",
-						"Wheat Fields",
-						"Small Station",
-						"Letters from Afar"
+						"The Blue Danube",
+						"Tales from the Vienna Woods",
+						"Voices of Spring",
+						"Emperor Waltz"
 					]
 				},
 				{
-					"title": "Vinyl Hours",
-					"artist": "Unknown Artist",
+					"cover": "la-mer",
+					"title": "La mer",
+					"artist": "Claude Debussy",
 					"tracks": [
-						"Side A",
-						"Side B",
-						"Interlude",
-						"Hidden Track"
+						"From Dawn to Noon on the Sea",
+						"Play of the Waves",
+						"Dialogue of the Wind and the Sea"
 					]
 				}
 			]

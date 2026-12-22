@@ -1,20 +1,26 @@
-import type { Motif } from "./CoverArt";
+/** One record in `home.crate.albums`, localized. `cover` picks its sleeve below. */
+export type Album = { cover: Cover; title: string; artist: string; tracks: string[] };
+
+export type Cover = keyof typeof SLEEVES;
 
 /**
- * The demo library shared by the Library cover flow and the player deck.
- * Titles, artists and track names are localized in `home.crate.albums`;
- * `palette` is the colour the player backdrop takes from each sleeve.
+ * The demo library shared by the Library cover flow, the player deck and the
+ * live lyrics: real, public-domain works behind public-domain paintings
+ * (sources in IMAGES.md). `year` is the year of the work; `palette` is the
+ * colour the player backdrop takes from the sleeve.
  */
-export const SHELF: { motif: Motif; year: number; accent: string; palette: [string, string, string]; durations: string[] }[] = [
-  { motif: "sun", year: 2024, accent: "#d9805c", palette: ["#d9805c", "#3a4a49", "#5a3a2a"], durations: ["3:42", "4:05", "3:18", "4:31"] },
-  { motif: "waves", year: 2019, accent: "#8fd3dc", palette: ["#1f6f86", "#8fd3dc", "#123543"], durations: ["4:12", "3:36", "2:58", "5:04"] },
-  { motif: "rings", year: 2021, accent: "#b4a6f0", palette: ["#6b5bbd", "#f0643c", "#251f3b"], durations: ["3:27", "4:19", "3:51", "4:44"] },
-  { motif: "stripes", year: 2018, accent: "#d9ed83", palette: ["#f0643c", "#b9ce4f", "#3a3a16"], durations: ["2:49", "3:11", "3:33", "3:02"] },
-  { motif: "number", year: 2016, accent: "#efe9dc", palette: ["#8f8778", "#f0643c", "#2a2723"], durations: ["3:58", "4:26", "3:40", "5:12"] },
-  { motif: "dots", year: 2022, accent: "#e7e3d6", palette: ["#5f6670", "#a9a28f", "#24272a"], durations: ["3:05", "4:48", "3:22", "4:01"] },
-  { motif: "blocks", year: 2015, accent: "#f0643c", palette: ["#2f5d50", "#f0643c", "#c9b98f"], durations: ["4:33", "3:14", "2:47", "3:56"] },
-  { motif: "vinyl", year: 2026, accent: "#e8875e", palette: ["#e8875e", "#4a3226", "#24170f"], durations: ["18:20", "17:45", "1:12", "2:30"] },
-];
+export const SLEEVES = {
+  farewell: { year: 1915, accent: "#d9877c", palette: ["#c9766c", "#bfa394", "#6d5a50"], durations: ["2:46", "1:58", "2:14", "2:37"] },
+  "danny-boy": { year: 1913, accent: "#8fb0dc", palette: ["#4f78b0", "#7f9a5a", "#8d8372"], durations: ["3:24", "3:41", "4:52", "3:05"] },
+  moonlight: { year: 1802, accent: "#d3a050", palette: ["#59604f", "#a87f3e", "#343a35"], durations: ["5:24", "2:10", "7:05", "2:55"] },
+  seasons: { year: 1725, accent: "#e59a63", palette: ["#6c6aa3", "#d98352", "#4d4468"], durations: ["3:32", "2:48", "5:05", "3:19"] },
+  guqin: { year: 1425, accent: "#d2b49f", palette: ["#a38672", "#c46a52", "#4b423b"], durations: ["7:36", "4:52", "6:30", "8:08"] },
+  greensleeves: { year: 1580, accent: "#c5c268", palette: ["#878244", "#4d6b2f", "#2c3320"], durations: ["3:12", "3:28", "4:01", "2:56"] },
+  "swan-lake": { year: 1877, accent: "#d2c04c", palette: ["#97892f", "#a65c33", "#2f2b20"], durations: ["2:58", "1:34", "7:05", "2:02"] },
+  nocturnes: { year: 1832, accent: "#8fc3dc", palette: ["#2f7490", "#7fb0c6", "#1c2a35"], durations: ["4:31", "5:28", "4:10", "5:52"] },
+  danube: { year: 1867, accent: "#a5cfae", palette: ["#4f8a80", "#a9a14a", "#2c4a46"], durations: ["10:12", "11:45", "6:02", "10:55"] },
+  "la-mer": { year: 1905, accent: "#d8c39e", palette: ["#2b4c80", "#c9b48c", "#17243f"], durations: ["8:52", "6:48", "7:55"] },
+} as const;
 
 /** "3:42" → 222 */
 export const seconds = (mmss: string) => {

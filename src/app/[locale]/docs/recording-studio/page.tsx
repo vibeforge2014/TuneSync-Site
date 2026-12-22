@@ -23,7 +23,7 @@ export default async function RecordingStudioPage({
       <p className="text-lg text-[var(--fg-muted)]">{t("lead")}</p>
       <ScreenshotPlaceholder
         label={t("screenshot")}
-        screenshot={`${locale}/recording-studio.png`}
+        screenshot={`${locale}/recording-studio.webp`}
         tint="#f75e3c"
       />
 

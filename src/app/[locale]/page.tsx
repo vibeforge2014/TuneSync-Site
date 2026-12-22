@@ -20,12 +20,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const h = await getTranslations("home");
 
   const STORY: [string, string][] = [
-    ["sources", "sources.png"],
-    ["player", "player.png"],
-    ["lyrics", "lyrics.png"],
-    ["karaoke", "recording.png"],
-    ["audioStudio", "recording-studio.png"],
-    ["takePlayback", "take-playback.png"],
+    ["sources", "sources.webp"],
+    ["player", "player.webp"],
+    ["lyrics", "lyrics.webp"],
+    ["karaoke", "recording.webp"],
+    ["audioStudio", "recording-studio.webp"],
+    ["takePlayback", "take-playback.webp"],
   ];
   const chapters: StoryChapter[] = STORY.map(([key, shot]) => ({
     key,
@@ -52,7 +52,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("sources.featureTitle")}
         description={f("sources.featureDesc")}
         bullets={[f("sources.featureB1"), f("sources.featureB2"), f("sources.featureB3"), f("sources.featureB4")]}
-        screenshot={`${locale}/sources.png`}
+        screenshot={`${locale}/sources.webp`}
         screenshotLabel={f("sources.screenshot")}
         icon={Server}
       />
@@ -62,7 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("player.featureTitle")}
         description={f("player.featureDesc")}
         bullets={[f("player.featureB1"), f("player.featureB2"), f("player.featureB3"), f("player.featureB4")]}
-        screenshot={`${locale}/player.png`}
+        screenshot={`${locale}/player.webp`}
         screenshotLabel={f("player.screenshot")}
         icon={Music4}
         reverse
@@ -73,7 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("lyrics.featureTitle")}
         description={f("lyrics.featureDesc")}
         bullets={[f("lyrics.featureB1"), f("lyrics.featureB2"), f("lyrics.featureB3"), f("lyrics.featureB4")]}
-        screenshot={`${locale}/lyrics.png`}
+        screenshot={`${locale}/lyrics.webp`}
         screenshotLabel={f("lyrics.screenshot")}
         icon={ListMusic}
       />
@@ -83,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("karaoke.featureTitle")}
         description={f("karaoke.featureDesc")}
         bullets={[f("karaoke.featureB1"), f("karaoke.featureB2"), f("karaoke.featureB3"), f("karaoke.featureB4")]}
-        screenshot={`${locale}/recording.png`}
+        screenshot={`${locale}/recording.webp`}
         screenshotLabel={f("karaoke.screenshot")}
         icon={Mic}
         reverse
@@ -94,7 +94,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("audioStudio.featureTitle")}
         description={f("audioStudio.featureDesc")}
         bullets={[f("audioStudio.featureB1"), f("audioStudio.featureB2"), f("audioStudio.featureB3"), f("audioStudio.featureB4")]}
-        screenshot={`${locale}/recording-studio.png`}
+        screenshot={`${locale}/recording-studio.webp`}
         screenshotLabel={f("audioStudio.screenshot")}
         icon={AudioWaveform}
       />
@@ -104,7 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         title={f("takePlayback.featureTitle")}
         description={f("takePlayback.featureDesc")}
         bullets={[f("takePlayback.featureB1"), f("takePlayback.featureB2"), f("takePlayback.featureB3"), f("takePlayback.featureB4")]}
-        screenshot={`${locale}/take-playback.png`}
+        screenshot={`${locale}/take-playback.webp`}
         screenshotLabel={f("takePlayback.screenshot")}
         icon={PlayCircle}
         reverse

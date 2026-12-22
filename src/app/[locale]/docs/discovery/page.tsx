@@ -19,7 +19,7 @@ export default async function DiscoveryPage({
       <ScreenshotPlaceholder
         label={t("shotDiscovery")}
         hint={t("shotHint")}
-        screenshot={`${locale}/library.png`}
+        screenshot={`${locale}/library.webp`}
       />
 
       <h2>{t("home.title")}</h2>

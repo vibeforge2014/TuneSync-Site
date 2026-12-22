@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Languages, Minus, Pause, Play, Plus, Sparkles } from "lucide-react";
+import CoverArt from "./CoverArt";
 import Reveal from "./Reveal";
 
 const BPM = 84;
@@ -399,14 +400,7 @@ export default function LiveLyrics() {
           </Reveal>
 
           <Reveal variant="lift" delay={160} className="live-player">
-            <svg className="live-cover" viewBox="0 0 120 120" aria-hidden>
-              <rect width="120" height="120" fill="#33403f" />
-              <circle cx="62" cy="46" r="24" fill="#cd825f" />
-              <path d="M0 70 C30 60 50 78 80 66 S110 52 120 56 V120 H0Z" fill="#273130" />
-              <path d="M0 82 C28 74 56 90 86 80 S112 70 120 74 V120 H0Z" fill="#1e2625" />
-              <path d="M0 96 C34 88 60 100 92 94 S114 88 120 90 V120 H0Z" fill="#141a19" />
-              <path d="M0 108 C40 102 76 112 120 104 V120 H0Z" fill="#0a0d0d" />
-            </svg>
+            <CoverArt cover={locale.startsWith("zh") ? "farewell" : "danny-boy"} className="live-cover" />
             <div className="live-meta">
               <p className="live-song">{t("song")}</p>
               <p className="live-artist">{t("artist")}</p>
