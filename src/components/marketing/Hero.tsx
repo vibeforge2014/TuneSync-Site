@@ -7,8 +7,9 @@ import PhoneMockup from "./PhoneMockup";
 import AppStoreBadge from "../site/AppStoreBadge";
 import Reveal from "./Reveal";
 import Turntable from "./Turntable";
-
-const SOURCES = ["WEBDAV", "SMB", "PLEX", "NAVIDROME", "JELLYFIN", "EMBY", "LOCAL FILES"];
+import HeroStage from "./HeroStage";
+import { NeedleSticker, NowPlaying } from "./NeedleButton";
+import { SOURCES } from "./sources";
 
 export default function Hero() {
   const t = useTranslations("home");
@@ -49,6 +50,7 @@ export default function Hero() {
         </div>
 
         <Reveal variant="scale" delay={100} kinetic="hero" className="hero-art">
+          <HeroStage />
           <p className="hero-art-label">TUNESYNC®<br />SIDE A / 2026</p>
           <Turntable />
           <div className="hero-phone-back" aria-hidden>
@@ -57,7 +59,7 @@ export default function Hero() {
           <div className="hero-phone">
             <PhoneMockup screenshot={`${locale}/home.png`} alt={t("phoneLabel")} eager />
           </div>
-          <div className="hero-sticker" aria-hidden>YOUR MUSIC<br />YOUR WAY<br />↗</div>
+          <NeedleSticker />
         </Reveal>
       </div>
 
@@ -68,6 +70,7 @@ export default function Hero() {
           ))}
         </div>
       </div>
+      <NowPlaying />
     </section>
   );
 }

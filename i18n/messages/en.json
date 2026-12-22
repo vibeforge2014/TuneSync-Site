@@ -59,6 +59,10 @@
 		"ctaTitle": "Connect your music and start listening.",
 		"ctaBody": "Add a server or a local folder and press play — artwork and metadata fill in while you listen.",
 		"storyKicker": "The tour",
+		"record": {
+			"drop": "Drop needle",
+			"lift": "Lift needle"
+		},
 		"live": {
 			"kicker": "Live lyrics",
 			"title": "Lit up as it’s sung.",

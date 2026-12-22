@@ -1,115 +1,87 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-/** One revolution every 34s at rest — the old CSS spin speed, in deg/ms. */
-const IDLE_SPEED = 360 / 34000;
-/** How hard the "motor" pulls the platter back to idle speed (per second). */
-const MOTOR = 1.6;
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { record } from "../../lib/record";
 
 const angleAt = (el: HTMLElement, x: number, y: number) => {
   const r = el.getBoundingClientRect();
   return (Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2)) * 180) / Math.PI;
 };
 
+export const usePlaying = () => useSyncExternalStore(record.subscribe, record.isPlaying, () => false);
+
 /**
- * The hero record. It idles at a constant speed, but it is a physical object:
- * grab it and it follows your hand exactly (scratching), let go and it keeps
- * the speed you gave it, then the motor eases it back to idle. Scrolling the
- * page nudges it too, so the record answers every input on the page.
+ * The hero record. It idles slowly, but it is a physical object: grab it and it
+ * follows your hand exactly, let go and it keeps the speed you gave it before the
+ * motor takes over again. With the needle down the same motion drives the sound,
+ * so dragging is scratching. A tap drops or lifts the needle.
  */
 export default function Turntable({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const playing = usePlaying();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let angle = 0;
-    let speed = reduced ? 0 : IDLE_SPEED; // deg per ms
-    let dragging = false;
-    let grabOffset = 0;
-    let lastPointerAngle = 0;
-    let lastPointerTime = 0;
-    let frame = 0;
-    let last = performance.now();
-    let visible = true;
+    let grabbed = false;
+    let pointerAngle = 0;
+    let travel = 0;
+    let downAt = 0;
+    let movedAt = 0;
     let lastScroll = window.scrollY;
+    let release: (() => void) | null = null;
 
-    const write = () => el.style.setProperty("--disc-angle", `${angle}deg`);
-
-    const tick = (now: number) => {
-      frame = 0;
-      const dt = Math.min(48, now - last);
-      last = now;
-      if (!dragging) {
-        // First-order motor: frame-rate independent pull toward idle speed.
-        const target = reduced ? 0 : IDLE_SPEED;
-        speed += (target - speed) * (1 - Math.exp((-dt / 1000) * MOTOR));
-        angle += speed * dt;
-      }
-      write();
-      const settled = reduced && Math.abs(speed) < 0.0005 && !dragging;
-      if (visible && !settled) frame = requestAnimationFrame(tick);
+    const draw = () => {
+      el.style.setProperty("--disc-angle", `${record.angle % 360}deg`);
+      el.style.setProperty("--beat", record.beat.toFixed(3));
     };
-    const wake = () => {
-      if (!frame && visible) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       e.preventDefault(); // no text selection while scratching
-      dragging = true;
+      grabbed = true;
+      travel = 0;
+      downAt = movedAt = performance.now();
       el.setPointerCapture(e.pointerId);
       el.dataset.dragging = "true";
-      const a = angleAt(el, e.clientX, e.clientY);
-      grabOffset = angle - a;
-      lastPointerAngle = a;
-      lastPointerTime = performance.now();
-      speed = 0;
-      wake();
+      pointerAngle = angleAt(el, e.clientX, e.clientY);
+      void record.prepare();
+      record.grab();
     };
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const now = performance.now();
+      if (!grabbed) return;
       const a = angleAt(el, e.clientX, e.clientY);
       // Unwrap across the ±180° seam so the record never jumps a full turn.
-      let delta = a - lastPointerAngle;
+      let delta = a - pointerAngle;
       if (delta > 180) delta -= 360;
       if (delta < -180) delta += 360;
-      grabOffset -= a - lastPointerAngle - delta;
-      angle = a + grabOffset;
-      const dt = Math.max(1, now - lastPointerTime);
-      // Smooth the release velocity so one jittery sample can't fling it.
-      speed = speed * 0.6 + (delta / dt) * 0.4;
-      lastPointerAngle = a;
-      lastPointerTime = now;
+      pointerAngle = a;
+      travel += Math.abs(delta);
+      movedAt = performance.now();
+      record.drag(delta);
     };
     const onUp = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
+      if (!grabbed) return;
+      grabbed = false;
       delete el.dataset.dragging;
       if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+      const now = performance.now();
       // A hand that stopped before letting go leaves the record still.
-      if (performance.now() - lastPointerTime > 90) speed = 0;
-      speed = Math.max(-2.4, Math.min(2.4, speed));
-      wake();
+      if (now - movedAt > 90) record.speed = 0;
+      record.release();
+      if (e.type === "pointerup" && travel < 2 && now - downAt < 300) record.toggle();
     };
     const onScroll = () => {
       const dy = window.scrollY - lastScroll;
       lastScroll = window.scrollY;
-      if (reduced || dragging) return;
-      speed += Math.max(-0.08, Math.min(0.08, dy * 0.0016));
-      wake();
+      record.nudge(Math.max(-0.08, Math.min(0.08, dy * 0.0016)));
     };
 
     const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) wake();
+      if (entry.isIntersecting) release ??= record.onFrame(draw);
+      else {
+        release?.();
+        release = null;
+      }
     });
     io.observe(el);
     el.addEventListener("pointerdown", onDown);
@@ -117,12 +89,13 @@ export default function Turntable({ className = "" }: { className?: string }) {
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onUp);
     window.addEventListener("scroll", onScroll, { passive: true });
-    write();
-    wake();
 
     return () => {
-      cancelAnimationFrame(frame);
+      release?.();
       io.disconnect();
+      if (grabbed) record.release();
+      // Leaving the home page lifts the needle: no other page has a way to stop it.
+      record.stop();
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
@@ -132,7 +105,7 @@ export default function Turntable({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={ref} className={`hero-disc ${className}`} aria-hidden>
+    <div ref={ref} className={`hero-disc ${className}`} data-playing={playing || undefined} aria-hidden>
       <div className="hero-disc-platter">
         <svg className="hero-disc-label" viewBox="0 0 200 200">
           <defs>
@@ -146,6 +119,17 @@ export default function Turntable({ className = "" }: { className?: string }) {
           <circle cx="100" cy="100" r="13" className="hero-disc-label-hole" />
         </svg>
       </div>
+      {/* Units are percent of the disc. The needle tip lands at (23, 21) — NEEDLE_DEG in record.ts. */}
+      <svg className="hero-arm" viewBox="0 0 100 100">
+        <g className="hero-arm-swing">
+          <path className="hero-arm-weight" d="M-20.6 -9.6 L-16.9 -7" />
+          <path className="hero-arm-tube" d="M-18 -7.8 L10 11.9 Q14.5 15 17.4 16.8" />
+          <path className="hero-arm-shell" d="M16.2 15.6 L22.4 20.5" />
+          <circle className="hero-arm-stylus" cx="23" cy="21" r="0.75" />
+        </g>
+        <circle className="hero-arm-base" cx="-14" cy="-5" r="4.1" />
+        <circle className="hero-arm-cap" cx="-14" cy="-5" r="1.7" />
+      </svg>
     </div>
   );
 }
