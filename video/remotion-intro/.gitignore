@@ -12,4 +12,6 @@ out/*
 !out/TuneSync-Showreel-EN.mp4
 !out/TuneSync-Showreel-Vertical.mp4
 !out/TuneSync-Showreel-EN-Vertical.mp4
+!out/TuneSync-WhatsNew.mp4
+!out/TuneSync-WhatsNew-Vertical.mp4
 build

@@ -8,9 +8,27 @@ import { Opening } from "./scenes/Opening";
 import { Sources } from "./scenes/Sources";
 import { Showreel } from "./showreel/Showreel";
 import { DURATION, FPS } from "./showreel/timeline";
+import { DURATION as WHATSNEW_DURATION } from "./whatsnew/timeline";
+import { WhatsNew } from "./whatsnew/WhatsNew";
 
 export const RemotionRoot = () => (
   <>
+    <Composition
+      id="TuneSync-WhatsNew"
+      component={WhatsNew}
+      durationInFrames={WHATSNEW_DURATION}
+      fps={FPS}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="TuneSync-WhatsNew-Vertical"
+      component={WhatsNew}
+      durationInFrames={WHATSNEW_DURATION}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
     <Composition
       id="TuneSync-Showreel"
       component={Showreel}
