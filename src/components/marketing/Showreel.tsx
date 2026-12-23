@@ -11,23 +11,20 @@ const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-const FILMS = {
-  "zh-CN": { file: "film-zh-CN", seconds: 49 },
-  en: { file: "showreel-en", seconds: 42 },
-};
+const SECONDS = 49;
 
 /**
- * The film: 49 seconds in Chinese, the 42-second showreel in English.
- * Inline it plays silently, and scrolling it into view brings it forward. Pressing play doesn't open a separate player: the
- * same frame lifts out of the page and grows to fill the screen with sound,
- * and closing — button, Esc, backdrop, or dragging it down — drops it back
+ * The film, 49 seconds, cut separately in Chinese and English. Inline it plays
+ * silently, and scrolling it into view brings it forward. Pressing play doesn't
+ * open a separate player: the same frame lifts out of the page and grows to fill
+ * the screen with sound, and closing — button, Esc, backdrop, or dragging it down — drops it back
  * into its slot. Dragging follows the finger; letting go decides by distance
  * and speed whether it closes or springs back.
  */
 export default function Showreel() {
   const t = useTranslations("home.reel");
   const locale = useLocale();
-  const film = FILMS[locale.startsWith("zh") ? "zh-CN" : "en"];
+  const film = locale.startsWith("zh") ? "film-zh-CN" : "film-en";
   const slot = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -49,7 +46,7 @@ export default function Showreel() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const name = `${film.file}${vertical ? "-vertical" : ""}`;
+  const name = `${film}${vertical ? "-vertical" : ""}`;
 
   useEffect(() => {
     const sl = slot.current;
@@ -236,7 +233,7 @@ export default function Showreel() {
       v.currentTime = clamp(v.currentTime + step, 0, v.duration || 0);
     };
     const onTime = () => {
-      const d = v.duration || film.seconds;
+      const d = v.duration || SECONDS;
       progress.style.setProperty("--p", (v.currentTime / d).toFixed(4));
       scrub.setAttribute("aria-valuenow", String(Math.floor(v.currentTime)));
       scrub.setAttribute("aria-valuetext", fmt(v.currentTime));
@@ -323,7 +320,7 @@ export default function Showreel() {
       window.removeEventListener("resize", onResize);
       document.documentElement.style.overflow = "";
     };
-  }, [name, film.seconds]);
+  }, [name]);
 
   const togglePlay = () => {
     const v = video.current;
@@ -380,10 +377,10 @@ export default function Showreel() {
                 <button type="button" data-reel-control className="reel-btn" aria-label={paused ? t("resume") : t("pause")} tabIndex={open ? 0 : -1} onClick={togglePlay}>
                   {paused ? <Play className="size-4" fill="currentColor" /> : <Pause className="size-4" fill="currentColor" />}
                 </button>
-                <div className="reel-scrub" data-reel-control role="slider" tabIndex={open ? 0 : -1} aria-label={t("seek")} aria-valuemin={0} aria-valuemax={film.seconds}>
+                <div className="reel-scrub" data-reel-control role="slider" tabIndex={open ? 0 : -1} aria-label={t("seek")} aria-valuemin={0} aria-valuemax={SECONDS}>
                   <span className="reel-progress" />
                 </div>
-                <span className="reel-elapsed">{`0:00 / ${fmt(film.seconds)}`}</span>
+                <span className="reel-elapsed">{`0:00 / ${fmt(SECONDS)}`}</span>
                 <button
                   type="button"
                   data-reel-control
