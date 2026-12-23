@@ -331,7 +331,7 @@ export default function PlayerDeck() {
                 aria-label={`${a.title} · ${a.artist}`}
                 aria-hidden={i !== current}
               >
-                <CoverArt cover={a.cover} />
+                <CoverArt cover={a.cover} sizes="(max-width: 900px) 350px, 480px" />
               </div>
             ))}
           </div>

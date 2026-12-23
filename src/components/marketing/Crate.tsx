@@ -403,7 +403,7 @@ export default function Crate() {
                 <span className="crate-vinyl-disc" />
               </span>
               <span className="crate-sleeve">
-                <CoverArt cover={a.cover} />
+                <CoverArt cover={a.cover} sizes="(max-width: 760px) 160px, 20vw" />
               </span>
             </button>
           ))}

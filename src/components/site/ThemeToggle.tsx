@@ -60,7 +60,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
   if (!mounted) {
     return (
       <span
-        className={`inline-flex size-9 items-center justify-center rounded-full ${className ?? ""}`}
+        className={`inline-flex size-11 md:size-9 items-center justify-center rounded-full ${className ?? ""}`}
         aria-hidden
       />
     );
@@ -71,7 +71,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label="Toggle theme"
-      className={`icon-button relative inline-flex size-9 items-center justify-center rounded-full border text-[var(--fg)] transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${className ?? ""}`}
+      className={`icon-button relative inline-flex size-11 md:size-9 items-center justify-center rounded-full border text-[var(--fg)] transition-colors hover:bg-black/5 dark:hover:bg-white/10 ${className ?? ""}`}
       style={{ borderColor: "var(--border)" }}
     >
       <Moon className="glyph-swap size-4" data-hidden={dark} aria-hidden />

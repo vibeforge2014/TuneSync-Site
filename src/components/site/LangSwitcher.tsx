@@ -40,7 +40,7 @@ export default function LangSwitcher({ className }: { className?: string }) {
             disabled={isPending}
             aria-pressed={active}
             aria-label={t("switchLanguage")}
-            className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`rounded-full px-2.5 py-1 text-xs max-md:min-h-9 max-md:min-w-11 max-md:text-sm font-medium transition-colors ${
               active
                 ? "bg-[var(--fg)] text-[var(--bg)]"
                 : "text-[var(--fg-muted)] hover:text-[var(--fg)]"

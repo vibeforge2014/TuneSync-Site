@@ -24,7 +24,7 @@ export default function DocsArticle({ path, children }: { path: string; children
           <Link href={prev.href} className="doc-pager group flex items-center gap-3 border p-5 transition-colors hover:bg-[var(--lime)] hover:text-[#191916]" style={{ borderColor: "var(--border)" }}>
             <ArrowLeft className="size-4 text-[var(--fg-muted)] transition-transform group-hover:-translate-x-1" />
             <div>
-              <p className="mb-1 font-mono text-[9px] uppercase tracking-wider text-[var(--fg-subtle)]">{t("previous")}</p>
+              <p className="mb-1 font-mono text-xs md:text-[9px] uppercase tracking-wider text-[var(--fg-subtle)]">{t("previous")}</p>
               <p className="m-0 text-sm font-semibold">{t(prev.labelKey.replace("docsNav.", ""))}</p>
             </div>
           </Link>
@@ -32,7 +32,7 @@ export default function DocsArticle({ path, children }: { path: string; children
         {next ? (
           <Link href={next.href} className="doc-pager group flex items-center justify-end gap-3 border p-5 text-right transition-colors hover:bg-[var(--lime)] hover:text-[#191916]" style={{ borderColor: "var(--border)" }}>
             <div>
-              <p className="mb-1 font-mono text-[9px] uppercase tracking-wider text-[var(--fg-subtle)]">{t("next")}</p>
+              <p className="mb-1 font-mono text-xs md:text-[9px] uppercase tracking-wider text-[var(--fg-subtle)]">{t("next")}</p>
               <p className="m-0 text-sm font-semibold">{t(next.labelKey.replace("docsNav.", ""))}</p>
             </div>
             <ArrowRight className="size-4 text-[var(--fg-muted)] transition-transform group-hover:translate-x-1" />

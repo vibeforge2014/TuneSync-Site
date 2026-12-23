@@ -400,7 +400,7 @@ export default function LiveLyrics() {
           </Reveal>
 
           <Reveal variant="lift" delay={160} className="live-player">
-            <CoverArt cover={locale.startsWith("zh") ? "farewell" : "danny-boy"} className="live-cover" />
+            <CoverArt cover={locale.startsWith("zh") ? "farewell" : "danny-boy"} sizes="68px" className="live-cover" />
             <div className="live-meta">
               <p className="live-song">{t("song")}</p>
               <p className="live-artist">{t("artist")}</p>

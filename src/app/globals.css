@@ -2002,3 +2002,156 @@ html.theme-anim *::after {
 .deep-dive-title { grid-column: 1; font-size: 0.98rem; font-weight: 650; }
 .deep-dive-arrow { grid-row: 1 / 3; grid-column: 2; color: var(--fg-subtle); transition: translate 420ms var(--ease-spring), color 220ms var(--ease-out-soft); }
 .deep-dive:hover .deep-dive-arrow { translate: 4px 0; color: var(--brand); }
+
+/* Story carousel — the header and the position bar only exist on phones. */
+.story-swipe-head, .story-dots { display: none; }
+
+/* ------------------------------------------------------------------ Phones
+   Everything below re-fits the page to a hand: one screen per idea, targets a
+   thumb can hit (44px), nothing smaller than 11px, headlines that break where
+   a reader would. Kept last so it wins over the component rules above. */
+@media (max-width: 767px) {
+  /* Type: Chinese headlines break at punctuation, never inside a word. */
+  :is(.reel-title, .crate-title, .deck-title, .live-title, .lab-title, .eq-title, .feature-title) { font-size: clamp(1.95rem, 9.2vw, 3.2rem); line-height: 1.08; }
+  html[lang^="zh"] :is(.reel-title, .crate-title, .deck-title, .live-title, .lab-title, .eq-title, .feature-title, .cta-title, .prose-doc h1) { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.16; }
+  .prose-doc h1 { font-size: clamp(2.1rem, 9.4vw, 3.4rem); line-height: 1.1; }
+  .cta-title { font-size: clamp(2.7rem, 12.4vw, 4.6rem); line-height: 0.98; }
+  html[lang^="zh"] .cta-title { line-height: 1.1; }
+  .page-title, .support-title { font-size: clamp(3rem, 15vw, 5rem); }
+
+  /* The small print. Mono labels keep their voice with less tracking. */
+  .eyebrow, .section-kicker, .hero-badge, .hero-art-label, .source-rail-inner, .feature-number, .stage-caption, .capability-card-top,
+  .page-hero-index, .doc-breadcrumb, .docs-sidebar-label, .faq-number, .footer-label, .footer-bottom, .mobile-menu-label, .mobile-menu-index,
+  .deep-dive-label, .live-times, .deck-times, .lab-time, .lab-lane-label, .lab-token, .eq-readouts dt,
+  .flow-note, .flow-detail, .chunks-name, .fig-axis, .fig-cutoff span, .doc-shot-caption { font-size: 0.75rem; }
+  .eyebrow, .section-kicker, .feature-number, .footer-label, .mobile-menu-label { letter-spacing: 0.08em; }
+  .hero-badge { letter-spacing: 0.02em; }
+  .page-hero-index, .doc-breadcrumb { letter-spacing: 0.04em; }
+  .gather-labels span { font-size: 0.69rem; letter-spacing: 0; }
+  .feature-bullets li > span { font-size: 0.72rem; }
+  .capability-card p { font-size: 0.9rem; line-height: 1.65; opacity: 0.74; }
+
+  /* Rhythm. Entrances settle quicker: a flick should not outrun them. */
+  .reveal, .reveal[data-reveal="scale"], .reveal[data-reveal="clip"] { transition-duration: 340ms, 700ms; transition-delay: calc(var(--reveal-delay, 0ms) * 0.4); }
+  :is(.crate, .deck, .live, .lab, .eq, .capability-section) { padding-block: 3.75rem; }
+  .reel { padding-block: 3.25rem 3.75rem; }
+  .cta-inner { padding-block: 4rem 4.5rem; }
+  .cta-bottom { margin-top: 1.75rem; }
+  .deck-grid, .live-grid, .lab-grid, .eq-grid { gap: 1.75rem; }
+  .page-hero-inner, .support-hero { gap: 1.25rem; padding-block: 3rem 2.5rem; }
+
+  /* Hero: the poster starts on the first screen. */
+  .hero-copy { padding: 2.25rem 1.25rem 2rem; }
+  .hero-badge { margin-bottom: 1.1rem; }
+  .hero-subhead { margin-top: 1.1rem; line-height: 1.7; }
+  .hero-actions { gap: 0.6rem; margin-top: 1.5rem; }
+  .hero-actions > a { gap: 0.5rem; padding-inline: 1.1rem; }
+  .hero-micro, .hero-art-label { display: none; }
+  .hero-art { min-height: 35rem; }
+  .hero-disc { top: 9%; }
+  /* All eight sources, on a rail that swipes. */
+  .source-rail-inner { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); padding-right: 3.5rem; }
+  .source-rail-inner::-webkit-scrollbar { display: none; }
+  .source-rail-inner span:nth-child(n+5) { display: inline-flex; }
+  .gather { height: 270vh; }
+
+  /* Film: the portrait slot is known before the script runs. */
+  .reel-head { margin-bottom: 1.5rem; }
+
+  /* Feature rows, compact when stacked (features page)… */
+  .feature-story-grid { gap: 1.75rem; padding-block: 3rem; }
+  .feature-number { margin-bottom: 1.25rem; }
+  .feature-description { margin-top: 1rem; font-size: 0.95rem; line-height: 1.75; }
+  .feature-bullets { grid-template-columns: 1fr; margin-top: 1.25rem; }
+  .feature-bullets li { grid-template-columns: 1.75rem 1fr; padding-block: 0.7rem; font-size: 0.88rem; }
+  .feature-stage { min-height: 25rem; }
+  .stage-phone { width: 14.5rem; }
+  .stage-ghost-number { font-size: 9rem; }
+
+  /* …and one swipeable row on the home page. */
+  .story-fallback { padding-block: 3.75rem; border-top: 1px solid var(--border); }
+  .story-swipe-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+  .story-track { display: flex; gap: 0.75rem; overflow-x: auto; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .story-track::-webkit-scrollbar { display: none; }
+  .story-track .feature-story { flex: 0 0 min(84vw, 23rem); overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elevated); scroll-snap-align: start; scroll-snap-stop: always; }
+  .story-track .feature-story-grid { height: 100%; flex-direction: column-reverse; justify-content: flex-end; gap: 0; padding: 0; }
+  .story-track .feature-stage { min-height: 21rem; flex: none; border: 0; border-bottom: 1px solid var(--border); }
+  .story-track .stage-phone { bottom: -8.5rem; width: 13rem; }
+  .story-track .stage-caption, .story-track .feature-description { display: none; }
+  /* The swipe is the entrance: a card must never arrive empty. */
+  .story-track .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .story-track .feature-bullets li { transform: none; }
+  .story-track .stage-phone, .story-track .feature-stage:hover .stage-phone { opacity: 1; transform: translateX(-50%) rotate(var(--stage-rot)); }
+  .story-track .feature-copy { padding: 1.1rem 1.1rem 0.6rem; }
+  .story-track .feature-number { margin-bottom: 0.9rem; padding-bottom: 0.7rem; }
+  .story-track .feature-title { font-size: clamp(1.45rem, 6.6vw, 1.9rem); }
+  .story-track .feature-bullets { margin-top: 0.9rem; }
+  .story-dots { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+  .story-dots button { position: relative; flex: 1; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .story-dots button::before { content: ""; position: absolute; top: 50%; right: 0; left: 0; height: 3px; border-radius: 3px; background: var(--border-strong); opacity: 0.55; translate: 0 -50%; transition: background var(--dur-2) var(--ease-out-soft), opacity var(--dur-2) var(--ease-out-soft); }
+  .story-dots button[aria-current]::before { background: var(--brand); opacity: 1; }
+  .story-dots button:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; }
+
+  /* Capability index: a track list, not eight posters. */
+  .capability-title { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+  .capability-head { gap: 0.9rem; }
+  .capability-grid { margin-top: 1.75rem; border-left: 0; }
+  .capability-card { display: grid; min-height: 0; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 1rem; padding: 1.1rem 0; border-right: 0; }
+  .capability-card-top { grid-row: 1 / span 2; align-items: flex-start; justify-content: flex-start; padding-top: 0.1rem; }
+  .capability-card-top span { display: none; }
+  .capability-card h3 { margin: 0; font-size: 1.1rem; }
+  .capability-card p { margin-top: 0.3rem; transform: none; }
+  .capability-card.is-plus { margin-top: 1rem; padding: 1.1rem; }
+
+  /* Working demos */
+  .live-player { margin-top: 1.75rem; }
+  .live-viewport { height: 21rem; }
+  .deck-meta { margin-top: 1.4rem; }
+  .eq-presets { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .eq-preset { justify-content: center; padding: 0 0.2rem; font-size: 0.8rem; letter-spacing: -0.02em; }
+  .eq-gridlines text, .eq-node-label { font-size: 19px; }
+
+  /* Thumbs */
+  .brand-link { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .text-link { min-height: 2.75rem; padding-bottom: 0; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+  .live-gen, .live-chip, .live-timing { height: 3.1rem; }
+  .live-timing > button { min-width: 2.75rem; }
+  .live-track, .deck-track, .reel-scrub { height: 2.75rem; }
+  .live-track, .deck-track { margin-block: -0.5rem; }
+  .eq-preset, .lab-go { height: 2.75rem; }
+  .lab-seg, .fig-seg { height: 3rem; }
+  .fig-rule, .crate-arrow, .reel-btn { min-height: 2.75rem; }
+  .crate-arrow, .reel-btn { min-width: 2.75rem; }
+  .crate-foot { padding-inline: 1.25rem; }
+  .crate-play { min-height: 2.75rem; }
+  .docs-mobile-panel .docs-nav-link { padding-block: 0.7rem; }
+  .crate-tracks button { min-height: 2.75rem; }
+  .doc-breadcrumb { margin-bottom: 1.25rem; }
+  .doc-breadcrumb a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .win-edge { font-size: 0.66rem; letter-spacing: -0.03em; }
+  .win-line { padding-block: 0.55rem; }
+  .win-track { height: 7.2rem; }
+  .win-axis, .win-band { bottom: 2.9rem; }
+  .win-word { bottom: 3.8rem; }
+  .support-email { min-height: 2.75rem; }
+  .footer-links { gap: 0; }
+  .footer-links a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: 0.92rem; }
+  .footer-label { margin-bottom: 0.4rem; }
+  .footer-top { gap: 2rem; padding-block: 3rem; }
+  .footer-tagline { margin-top: 1rem; }
+  .footer-wordmark { font-size: 20.5vw; }
+  .footer-bottom { gap: 0.35rem; margin-top: 2rem; padding-bottom: calc(1.3rem + env(safe-area-inset-bottom)); }
+  .now-playing { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .mobile-menu-link { min-height: 3.5rem; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .reel-slot[data-pending] { aspect-ratio: 9 / 16; max-height: 82svh; margin-inline: auto; }
+}
+/* A tap leaves :hover stuck on touch screens; these fills are for pointers only. */
+@media (hover: none) {
+  .capability-card:hover { color: inherit; }
+  .capability-card.is-plus:hover { color: #191916; }
+  .capability-card:hover::before { transform: scaleY(0); }
+  .capability-card:hover h3, .capability-card:hover .capability-card-top svg { transform: none; }
+  .btn-primary:hover, .btn-ghost:hover { transform: none; box-shadow: none; }
+}

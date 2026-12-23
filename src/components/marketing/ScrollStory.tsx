@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Server, Music4, ListMusic, Mic, AudioWaveform, PlayCircle, type LucideIcon } from "lucide-react";
-import { asset } from "../../lib/assets";
+import { asset, shotSrcSet } from "../../lib/assets";
 
 const ICONS: Record<string, LucideIcon> = {
   sources: Server,
@@ -230,6 +230,8 @@ export default function ScrollStory({ chapters, kicker }: { chapters: StoryChapt
                       key={c.key}
                       className="story-screen"
                       src={asset(`/screenshots/${c.screenshot}`)}
+                      srcSet={shotSrcSet(c.screenshot)}
+                      sizes="(max-width: 1023px) 234px, 304px"
                       alt={c.label}
                       loading={i < 2 ? "eager" : "lazy"}
                       decoding="async"

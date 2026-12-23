@@ -71,7 +71,8 @@ export default function Reveal({
           if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) markVisible();
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+      // A flick scrolls a phone faster than an entrance plays, so there it starts just below the fold.
+      { rootMargin: window.matchMedia("(max-width: 767px)").matches ? "0px 0px 18% 0px" : "0px 0px -8% 0px", threshold: 0 },
     );
 
     obs.observe(el);

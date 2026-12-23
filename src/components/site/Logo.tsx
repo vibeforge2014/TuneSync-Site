@@ -9,7 +9,7 @@ type Props = {
 };
 
 /**
- * Theme-aware TuneSync mark using the real iOS app icon assets.
+ * The TuneSync mark: the iOS app icon, the same in both themes.
  */
 export default function Logo({
   size = 32,
@@ -23,23 +23,7 @@ export default function Logo({
         style={{ width: size, height: size, borderRadius: Math.round(size * 0.22) }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset("/logo-light.png")}
-          alt=""
-          width={size}
-          height={size}
-          className="absolute inset-0 h-full w-full object-cover dark:hidden"
-          decoding="async"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset("/logo-dark.png")}
-          alt=""
-          width={size}
-          height={size}
-          className="absolute inset-0 hidden h-full w-full object-cover dark:block"
-          decoding="async"
-        />
+        <img src={asset("/logo-96.webp")} alt="" width={size} height={size} className="absolute inset-0 h-full w-full object-cover" decoding="async" />
       </span>
       {withWordmark && (
         <span className="text-base font-semibold tracking-tight">TuneSync</span>

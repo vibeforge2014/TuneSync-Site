@@ -16,7 +16,8 @@ const SECONDS = 49;
 /**
  * The film, 49 seconds, cut separately in Chinese and English. Inline it plays
  * silently, and scrolling it into view brings it forward. Pressing play doesn't
- * open a separate player: the same frame lifts out of the page and grows to fill
+ * open a separate player (on phones it only swaps the light silent preview for
+ * the full film): the same frame lifts out of the page and grows to fill
  * the screen with sound, and closing — button, Esc, backdrop, or dragging it down — drops it back
  * into its slot. Dragging follows the finger; letting go decides by distance
  * and speed whether it closes or springs back.
@@ -31,7 +32,8 @@ export default function Showreel() {
   const backdrop = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
-  const [vertical, setVertical] = useState(false);
+  // Unknown until mounted, so a phone never starts on the landscape file.
+  const [vertical, setVertical] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -55,6 +57,9 @@ export default function Showreel() {
     const bd = backdrop.current;
     if (!sl || !fr || !v || !bd) return;
     const reduced = prefersReducedMotion();
+    // On a metered connection the film waits to be asked for.
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const autoplay = !reduced && !saveData;
     const progress = fr.querySelector<HTMLElement>(".reel-progress")!;
     const elapsed = fr.querySelector<HTMLElement>(".reel-elapsed")!;
 
@@ -136,6 +141,9 @@ export default function Showreel() {
       fr.style.zIndex = "1000";
       o.target = 1;
       document.documentElement.style.overflow = "hidden";
+      // Phones preview a light silent cut; the full film loads once it's asked for.
+      const full = v.dataset.full;
+      if (full && !v.src.endsWith(full)) v.src = full;
       v.currentTime = 0;
       v.muted = false;
       setMuted(false);
@@ -158,7 +166,7 @@ export default function Showreel() {
       document.documentElement.style.overflow = "";
       v.muted = true;
       setMuted(true);
-      if (inView && !reduced) v.play().catch(() => {});
+      if (inView && autoplay) v.play().catch(() => {});
       else v.pause();
       setOpen(false);
       wake();
@@ -271,7 +279,7 @@ export default function Showreel() {
       ([entry]) => {
         inView = entry.isIntersecting;
         if (isOpen) return;
-        if (inView && !reduced) v.play().catch(() => {});
+        if (inView && autoplay) v.play().catch(() => {});
         else v.pause();
       },
       { threshold: 0.35 },
@@ -344,7 +352,7 @@ export default function Showreel() {
           </Reveal>
         </div>
 
-        <div ref={slot} className="reel-slot" data-vertical={vertical ? "" : undefined}>
+        <div ref={slot} className="reel-slot" data-vertical={vertical ? "" : undefined} data-pending={vertical === null ? "" : undefined}>
           <div
             ref={frame}
             className="reel-frame"
@@ -357,12 +365,13 @@ export default function Showreel() {
               key={name}
               ref={video}
               className="reel-video"
-              src={asset(`/video/${name}.mp4`)}
-              poster={asset(`/video/${name}.jpg`)}
+              src={vertical === null ? undefined : asset(`/video/${name}${vertical ? "-preview" : ""}.mp4`)}
+              data-full={vertical ? asset(`/video/${name}.mp4`) : undefined}
+              poster={vertical === null ? undefined : asset(`/video/${name}.jpg`)}
               muted
               loop={!open}
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label={t("label")}
             />
             <button ref={opener} type="button" className="reel-open" onClick={() => api.current.open()} tabIndex={open ? -1 : 0} aria-hidden={open}>

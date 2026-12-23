@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { asset } from "../../lib/assets";
+import { asset, shotSrcSet } from "../../lib/assets";
 
 type Props = {
   screenshot?: string;
@@ -19,7 +19,7 @@ export default function PhoneMockup({ screenshot, alt = "", label, children, cla
         <div className="absolute inset-0 overflow-hidden rounded-[2.05rem] bg-[var(--bg)]">
           {screenshot ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={asset(`/screenshots/${screenshot}`)} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
+            <img src={asset(`/screenshots/${screenshot}`)} srcSet={shotSrcSet(screenshot)} sizes="(max-width: 1023px) 234px, 304px" alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
           ) : (
             <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center" style={{ background: "var(--hero-grad)" }}>
               <div className="relative flex flex-col items-center gap-3 text-[#191916]">
