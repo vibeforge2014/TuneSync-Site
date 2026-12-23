@@ -93,7 +93,7 @@ python3 cut_showreel.py && PROMO_LANG=en python3 cut_showreel.py
 
 ### 官网用的压缩版
 
-官网首页（`src/components/marketing/Showreel.tsx`）播放 `public/video/showreel-{zh-CN,en}[-vertical].{mp4,jpg}`，每个 10–12 MB。改片后重新压一遍，海报取 8.75 秒（来源滚筒停在 Plex）；片长变了同时改 `i18n/messages/*.json` 里 `home.reel.title` 的秒数。
+官网首页已换成 49 秒的新影片（`public/video/film-{zh-CN,en}[-vertical].{mp4,jpg}`），这支 42 秒的不再使用，网页版已从 `public/video/` 移走；需要时可从提交 `372649c` 取回。下面是当时的压制方法：每个 10–12 MB，海报取 8.75 秒（来源滚筒停在 Plex）。
 
 ```bash
 # 在 TuneSync-Site 根目录；竖屏用 1800k 码率、海报 720:1280
