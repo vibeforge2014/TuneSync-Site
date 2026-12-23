@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Languages, Minus, Pause, Play, Plus, Sparkles } from "lucide-react";
@@ -37,7 +38,7 @@ function buildTimeline(texts: string[], translations: string[], cjk: boolean) {
     const start = (INTRO_BEATS + i * LINE_BEATS + (i >= VERSE ? GAP_BEATS : 0)) * BEAT;
     const vocalEnd = start + LINE_BEATS * BEAT * SUNG[i % SUNG.length];
     // CJK lyrics are timed per character, Latin per word (keeping the trailing space).
-    const units = cjk ? Array.from(text) : text.split(/(?<=\s)/);
+    const units = cjk ? Array.from(text) : (text.match(/\S*\s|\S+/g) ?? []);
     const weights = units.map((u, k) => {
       const base = u.trim() ? Math.max(1, u.trim().length * (cjk ? 1 : 0.35) + (cjk ? 0 : 1)) : 0.3;
       if (k === units.length - 1) return base * 2.4; // the last word is held
@@ -396,7 +397,7 @@ export default function LiveLyrics() {
             <span className="section-kicker">{t("kicker")}</span>
           </Reveal>
           <Reveal variant="clip" delay={60}>
-            <h2 id="live-title" className="live-title">{t("title")}</h2>
+            <h2 id="live-title" className="live-title"><Phrases>{t("title")}</Phrases></h2>
           </Reveal>
 
           <Reveal variant="lift" delay={160} className="live-player">

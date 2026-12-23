@@ -1,3 +1,4 @@
+import Phrases from "../site/Phrases";
 import type { LucideIcon } from "lucide-react";
 import PhoneMockup from "./PhoneMockup";
 import Reveal from "./Reveal";
@@ -36,7 +37,7 @@ export default function FeatureRow({
             <span className="inline-flex items-center gap-2"><Icon className="size-3.5" />{eyebrow}</span>
           </Reveal>
           <Reveal variant="clip" delay={40}>
-            <h2 className="feature-title">{title}</h2>
+            <h2 className="feature-title"><Phrases>{title}</Phrases></h2>
           </Reveal>
           <Reveal variant="fade" delay={140}>
             <p className="feature-description">{description}</p>

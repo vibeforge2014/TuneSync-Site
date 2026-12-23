@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Reveal from "./Reveal";
@@ -300,7 +301,7 @@ export default function StudioEQ() {
             <span className="section-kicker">{t("kicker")}</span>
           </Reveal>
           <Reveal variant="clip" delay={60}>
-            <h2 id="eq-title" className="eq-title">{t("title")}</h2>
+            <h2 id="eq-title" className="eq-title"><Phrases>{t("title")}</Phrases></h2>
           </Reveal>
         </div>
 

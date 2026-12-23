@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
@@ -348,7 +349,7 @@ export default function Showreel() {
             <span className="section-kicker">{t("kicker")}</span>
           </Reveal>
           <Reveal variant="clip" delay={60}>
-            <h2 id="reel-title" className="reel-title">{t("title")}</h2>
+            <h2 id="reel-title" className="reel-title"><Phrases>{t("title")}</Phrases></h2>
           </Reveal>
         </div>
 

@@ -1,3 +1,4 @@
+import Phrases from "../../../../components/site/Phrases";
 import { getTranslations } from "next-intl/server";
 import DocsArticle from "../../../../components/docs/DocsArticle";
 import Body from "../../../../content/how-it-works/lyrics-timing";
@@ -15,7 +16,7 @@ export default async function LyricsTimingPage({ params }: { params: Promise<{ l
   const t = await getTranslations("docs.principles.lyricsTiming");
   return (
     <DocsArticle path="/docs/lyrics-timing">
-      <h1>{t("title")}</h1>
+      <h1><Phrases>{t("title")}</Phrases></h1>
       <p className="text-lg text-[var(--fg-muted)]">{t("lead")}</p>
       <Body zh={locale.startsWith("zh")} />
     </DocsArticle>

@@ -986,7 +986,7 @@ html[lang^="zh"] .hero-title { font-size: clamp(3.4rem, 6vw, 6.8rem); line-heigh
 .live-row { --dist: 1; display: block; width: 100%; margin: 0; will-change: transform; opacity: calc(0.92 - var(--dist) * 0.16); filter: blur(calc(var(--dist) * 1.1px)); scale: 0.965; transform-origin: 0 50%; transition: opacity 600ms var(--ease-out-soft), filter 600ms var(--ease-out-soft), scale 700ms var(--ease-spring); }
 .live-row[data-active] { opacity: 1; filter: none; scale: 1; }
 .live-line { padding: 0.32em 0; border: 0; background: none; color: inherit; cursor: pointer; font: inherit; font-size: clamp(1.9rem, 3.3vw, 3.3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.14; text-align: left; }
-html[lang^="zh"] .live-title, html[lang^="zh"] .story-title { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang^="zh"] :is(.live-title, .story-title, .eq-title) { word-break: keep-all; overflow-wrap: anywhere; }
 html[lang^="zh"] .live-line { letter-spacing: 0.01em; line-height: 1.25; }
 .live-words { display: block; }
 /* Only the line being sung carries the fill; sung lines fall back to rest, as in the app. */
@@ -2013,7 +2013,8 @@ html.theme-anim *::after {
 @media (max-width: 767px) {
   /* Type: Chinese headlines break at punctuation, never inside a word. */
   :is(.reel-title, .crate-title, .deck-title, .live-title, .lab-title, .eq-title, .feature-title) { font-size: clamp(1.95rem, 9.2vw, 3.2rem); line-height: 1.08; }
-  html[lang^="zh"] :is(.reel-title, .crate-title, .deck-title, .live-title, .lab-title, .eq-title, .feature-title, .cta-title, .prose-doc h1) { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.16; }
+  html[lang^="zh"] :is(.reel-title, .crate-title, .deck-title, .live-title, .lab-title, .eq-title, .feature-title, .cta-title) { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.16; }
+  html[lang^="zh"] .prose-doc h1 { line-height: 1.16; }
   .prose-doc h1 { font-size: clamp(2.1rem, 9.4vw, 3.4rem); line-height: 1.1; }
   .cta-title { font-size: clamp(2.7rem, 12.4vw, 4.6rem); line-height: 0.98; }
   html[lang^="zh"] .cta-title { line-height: 1.1; }
@@ -2071,7 +2072,7 @@ html.theme-anim *::after {
   /* …and one swipeable row on the home page. */
   .story-fallback { padding-block: 3.75rem; border-top: 1px solid var(--border); }
   .story-swipe-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
-  .story-track { display: flex; gap: 0.75rem; overflow-x: auto; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .story-track { display: flex; gap: 0.75rem; overflow-x: auto; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; padding-bottom: 2px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .story-track::-webkit-scrollbar { display: none; }
   .story-track .feature-story { flex: 0 0 min(84vw, 23rem); overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elevated); scroll-snap-align: start; scroll-snap-stop: always; }
   .story-track .feature-story-grid { height: 100%; flex-direction: column-reverse; justify-content: flex-end; gap: 0; padding: 0; }

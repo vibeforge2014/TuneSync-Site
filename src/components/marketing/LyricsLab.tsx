@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { RotateCcw, Sparkles } from "lucide-react";
@@ -192,7 +193,7 @@ export default function LyricsLab() {
             <span className="section-kicker">{t("kicker")}</span>
           </Reveal>
           <Reveal variant="clip" delay={60}>
-            <h2 id="lab-title" className="lab-title">{t("title")}</h2>
+            <h2 id="lab-title" className="lab-title"><Phrases>{t("title")}</Phrases></h2>
           </Reveal>
         </div>
 
