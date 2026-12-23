@@ -19,7 +19,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
 			<ScreenshotPlaceholder
 				label={t('shotSettings')}
 				hint={t('shotHint')}
-				screenshot={`${locale}/sources.png`}
+				screenshot={`${locale}/sources.webp`}
 			/>
 
 			<h2>{t('appearance.title')}</h2>

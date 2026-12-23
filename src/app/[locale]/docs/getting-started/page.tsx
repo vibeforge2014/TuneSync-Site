@@ -19,7 +19,7 @@ export default async function GettingStartedPage({
       <ScreenshotPlaceholder
         label={t("shotWelcome")}
         hint={t("shotHint")}
-        screenshot={`${locale}/sources.png`}
+        screenshot={`${locale}/sources.webp`}
       />
 
       <h2>{t("overview.title")}</h2>

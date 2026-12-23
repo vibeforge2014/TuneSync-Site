@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import CoverArt from "./CoverArt";
-import { SHELF } from "./albums";
+import { SLEEVES, type Album } from "./albums";
 import Reveal from "./Reveal";
 
 type Spring = { x: number; v: number; target: number };
@@ -34,7 +34,7 @@ const settled = (s: Spring) => Math.abs(s.target - s.x) < 0.0005 && Math.abs(s.v
 export default function Crate() {
   const t = useTranslations("home.crate");
   const f = useTranslations("features.library");
-  const albums = t.raw("albums") as { title: string; artist: string; tracks: string[] }[];
+  const albums = t.raw("albums") as Album[];
   const n = albums.length;
   const start = 3;
 
@@ -358,7 +358,7 @@ export default function Crate() {
 
   const shown = open ?? active;
   const album = albums[shown];
-  const meta = SHELF[shown];
+  const meta = SLEEVES[album.cover];
 
   return (
     <section className="crate" aria-labelledby="crate-title">
@@ -391,7 +391,7 @@ export default function Crate() {
               aria-current={i === active ? "true" : undefined}
               tabIndex={open !== null ? -1 : i === active ? 0 : -1}
               data-playing={open === i && playing >= 0 ? "" : undefined}
-              style={{ ["--accent" as string]: SHELF[i].accent }}
+              style={{ ["--accent" as string]: SLEEVES[a.cover].accent }}
               onClick={() => {
                 if (open === i) closeAlbum();
                 else if (open !== null) return;
@@ -403,7 +403,7 @@ export default function Crate() {
                 <span className="crate-vinyl-disc" />
               </span>
               <span className="crate-sleeve">
-                <CoverArt motif={SHELF[i].motif} />
+                <CoverArt cover={a.cover} />
               </span>
             </button>
           ))}

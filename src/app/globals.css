@@ -1117,7 +1117,7 @@ html[lang^="zh"] .live-line { letter-spacing: 0.01em; line-height: 1.25; }
 .deck-stage[data-dragging] { cursor: grabbing; }
 .deck-stage:focus-visible { outline: 2px solid var(--brand); outline-offset: 10px; border-radius: 1.2rem; }
 .deck-card { --shade: 0; position: absolute; inset: 0; overflow: hidden; border-radius: 1.1rem; box-shadow: 0 30px 60px -24px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06); transform-origin: 50% 90%; will-change: transform; }
-.deck-card svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.deck-card img { display: block; width: 100%; height: 100%; pointer-events: none; }
 .deck-card::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade); pointer-events: none; }
 .deck-meta { position: relative; height: 3.6rem; margin-top: 2rem; overflow: hidden; }
 .deck-meta-swap { animation: deck-meta-in 520ms var(--ease-out-soft) both; }
@@ -1281,7 +1281,7 @@ html[lang^="zh"] .crate-title { word-break: keep-all; overflow-wrap: anywhere; }
 .crate-stage[data-open] .crate-item[aria-current] { cursor: pointer; }
 .crate-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 6px; }
 .crate-sleeve { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 6px; background: #222; box-shadow: 0 34px 48px -30px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.06); -webkit-box-reflect: below 4px linear-gradient(transparent 64%, rgba(255,255,255,.2)); }
-.crate-sleeve svg { display: block; width: 100%; height: 100%; }
+.crate-sleeve img { display: block; width: 100%; height: 100%; }
 /* A soft sheen that sits on the sleeve, not in the art. */
 .crate-sleeve::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.14), transparent 38%); pointer-events: none; }
 .crate-vinyl { --out: 62%; position: absolute; inset: 3%; z-index: 0; border-radius: 50%; transform: translateX(calc(var(--p, 0) * var(--out))); }

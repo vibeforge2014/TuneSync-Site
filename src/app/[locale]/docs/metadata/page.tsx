@@ -22,7 +22,7 @@ export default async function MetadataPage({ params }: { params: Promise<{ local
 			<ScreenshotPlaceholder
 				label={t('shotMetadata')}
 				hint={t('shotHint')}
-				screenshot={`${locale}/library.png`}
+				screenshot={`${locale}/library.webp`}
 			/>
 
 			<h2>{t('sources.title')}</h2>
