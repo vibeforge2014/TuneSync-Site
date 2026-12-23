@@ -242,7 +242,7 @@
 		},
 		"reel": {
 			"kicker": "影片",
-			"title": "49 秒，看完 TuneSync。",
+			"title": "49 秒，看完 TuneSync。",
 			"label": "TuneSync 介绍影片",
 			"play": "播放影片",
 			"pause": "暂停",
@@ -254,7 +254,7 @@
 		},
 		"lab": {
 			"kicker": "端侧 AI",
-			"title": "歌词时间轴，在 iPhone 上算出来。",
+			"title": "歌词时间轴，在 iPhone 上算出来。",
 			"modeLabel": "生成类型",
 			"mode": {
 				"word": "逐字歌词",
@@ -318,7 +318,7 @@
 		"lyrics": {
 			"title": "歌词与 K 歌",
 			"desc": "在 iPhone 上生成逐字与同步歌词；扫光跟着真实演唱走，双语歌词、间奏倒数一应俱全。",
-			"featureTitle": "歌词时间轴，在 iPhone 上算出来",
+			"featureTitle": "歌词时间轴，在 iPhone 上算出来",
 			"featureDesc": "只有纯文本或逐句歌词？TuneSync 直接在 iPhone 上生成时间轴：本机分离人声、识别演唱，再把歌词逐行、逐字对齐，音频不用上传。有逐字时间就逐字扫光，并在歌手唱完时停下；只有逐句时间就整行点亮。长间奏显示呼吸的三点，开唱前依次点亮倒数；时间不准时，每首歌可按 0.1 秒单独校准。",
 			"featureB1": "在设备上生成逐字歌词与同步歌词",
 			"featureB2": "本机分离人声、识别演唱，音频不用上传",

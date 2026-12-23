@@ -1,8 +1,9 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useRef } from "react";
 import { Server, Music4, ListMusic, Mic, AudioWaveform, PlayCircle, type LucideIcon } from "lucide-react";
-import { asset } from "../../lib/assets";
+import { asset, shotSrcSet } from "../../lib/assets";
 
 const ICONS: Record<string, LucideIcon> = {
   sources: Server,
@@ -196,7 +197,7 @@ export default function ScrollStory({ chapters, kicker }: { chapters: StoryChapt
                 return (
                   <article key={c.key} className="story-chapter" aria-labelledby={`story-${c.key}`}>
                     <p className="story-eyebrow"><Icon className="size-3.5" />{c.eyebrow}</p>
-                    <h2 id={`story-${c.key}`} className="story-title">{c.title}</h2>
+                    <h2 id={`story-${c.key}`} className="story-title"><Phrases>{c.title}</Phrases></h2>
                     <p className="story-description">{c.description}</p>
                     <ul className="story-bullets">
                       {c.bullets.map((b) => <li key={b}>{b}</li>)}
@@ -230,6 +231,8 @@ export default function ScrollStory({ chapters, kicker }: { chapters: StoryChapt
                       key={c.key}
                       className="story-screen"
                       src={asset(`/screenshots/${c.screenshot}`)}
+                      srcSet={shotSrcSet(c.screenshot)}
+                      sizes="(max-width: 1023px) 234px, 304px"
                       alt={c.label}
                       loading={i < 2 ? "eager" : "lazy"}
                       decoding="async"

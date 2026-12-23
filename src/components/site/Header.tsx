@@ -42,6 +42,13 @@ export default function Header() {
     { href: "/docs", label: t("docs") },
   ];
 
+  // The phone menu has room for the pages the desktop bar leaves to the footer.
+  const menuLinks: { href: "/features" | "/docs" | "/docs/getting-started" | "/support"; label: string }[] = [
+    ...links,
+    { href: "/docs/getting-started", label: t("gettingStarted") },
+    { href: "/support", label: t("support") },
+  ];
+
   function isActive(href: string) {
     return href === "/features" ? pathname.replace(/\/$/, "") === href : pathname.startsWith(href);
   }
@@ -72,15 +79,15 @@ export default function Header() {
           </div>
           <ThemeToggle />
           {iosUrl && (
-            <div className="hidden md:block">
-              <a href={iosUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !min-h-0 !px-4 !py-2 !text-xs">
-                {t("download")}<ArrowUpRight className="size-3.5" />
+            <div className="max-[359px]:hidden">
+              <a href={iosUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !min-h-11 !px-4 !py-2 !text-xs md:!min-h-0">
+                {t("download")}<ArrowUpRight className="hidden size-3.5 md:block" />
               </a>
             </div>
           )}
           <button
             type="button"
-            className="icon-button relative inline-flex size-9 items-center justify-center rounded-full border text-[var(--fg)] md:hidden"
+            className="icon-button relative inline-flex size-11 md:size-9 items-center justify-center rounded-full border text-[var(--fg)] md:hidden"
             style={{ borderColor: "var(--border)" }}
             aria-label={t("menu")}
             aria-expanded={open}
@@ -98,7 +105,7 @@ export default function Header() {
         <div className="mobile-menu-clip">
           <nav className="mobile-menu" aria-label="Mobile navigation" inert={!open}>
             <p className="mobile-menu-label">{t("menu")}</p>
-            {links.map((link, index) => (
+            {menuLinks.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -114,7 +121,7 @@ export default function Header() {
             <div className="mobile-menu-foot">
               <LangSwitcher />
               {iosUrl && (
-                <a href={iosUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-primary !min-h-0 !px-4 !py-2 !text-xs">
+                <a href={iosUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-primary">
                   {t("download")}
                 </a>
               )}

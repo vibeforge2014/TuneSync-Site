@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
@@ -309,7 +310,7 @@ export default function PlayerDeck() {
             <span className="section-kicker">{t("kicker")}</span>
           </Reveal>
           <Reveal variant="clip" delay={60}>
-            <h2 id="deck-title" className="deck-title">{t("title")}</h2>
+            <h2 id="deck-title" className="deck-title"><Phrases>{t("title")}</Phrases></h2>
           </Reveal>
         </div>
 
@@ -331,7 +332,7 @@ export default function PlayerDeck() {
                 aria-label={`${a.title} · ${a.artist}`}
                 aria-hidden={i !== current}
               >
-                <CoverArt cover={a.cover} />
+                <CoverArt cover={a.cover} sizes="(max-width: 900px) 350px, 480px" />
               </div>
             ))}
           </div>

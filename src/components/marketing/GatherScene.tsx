@@ -240,12 +240,11 @@ export default function GatherScene({ children }: { children: ReactNode }) {
     gl.bindVertexArray(null);
     const grooves = grooveTexture(gl);
 
-    // The icon is the one in the header, so it is normally in the cache already.
     const icon = gl.createTexture();
     let iconReady = false;
     let gone = false;
     const image = new Image();
-    image.src = asset("/logo-dark.png");
+    image.src = asset("/logo-512.webp");
     image
       .decode()
       .then(() => {

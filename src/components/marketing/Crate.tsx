@@ -1,5 +1,6 @@
 "use client";
 
+import Phrases from "../site/Phrases";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
@@ -365,7 +366,7 @@ export default function Crate() {
       <div className="container-page crate-head">
         <Reveal variant="fade">
           <span className="section-kicker">{f("title")}</span>
-          <h2 id="crate-title" className="crate-title">{f("featureTitle")}</h2>
+          <h2 id="crate-title" className="crate-title"><Phrases>{f("featureTitle")}</Phrases></h2>
         </Reveal>
         <Reveal variant="fade" delay={120}>
           <p className="crate-desc">{f("featureDesc")}</p>
@@ -403,7 +404,7 @@ export default function Crate() {
                 <span className="crate-vinyl-disc" />
               </span>
               <span className="crate-sleeve">
-                <CoverArt cover={a.cover} />
+                <CoverArt cover={a.cover} sizes="(max-width: 760px) 160px, 20vw" />
               </span>
             </button>
           ))}

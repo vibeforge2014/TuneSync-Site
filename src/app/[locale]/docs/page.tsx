@@ -35,7 +35,7 @@ export default async function DocsHomePage({ params }: { params: Promise<{ local
       <GlideGrid className="not-prose my-10 grid border-l border-t sm:grid-cols-2">
         {CARDS.map(({ href, icon: Icon, key }, i) => (
           <Link key={href} href={href} className="glide-cell group grid grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-r p-5" style={{ borderColor: "var(--border)" }}>
-            <span className="font-mono text-[10px] text-[var(--brand)]">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-xs md:text-[10px] text-[var(--brand)]">{String(i + 1).padStart(2, "0")}</span>
             <span className="flex items-center gap-2 text-sm font-semibold"><Icon className="size-4" strokeWidth={1.6} />{tc(key)}</span>
             <ArrowUpRight className="size-4 text-[var(--fg-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
