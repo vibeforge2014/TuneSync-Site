@@ -14,8 +14,8 @@ const HOME_SIZE = 0.56;
 const FOCAL = 1 / Math.tan((40 * Math.PI) / 360);
 
 /** Where each library floats, in fractions of the opening view. */
-const WIDE: [number, number][] = [[-0.74, 0.5], [-0.38, 0.55], [0, 0.32], [0.37, 0.55], [0.75, 0.47], [0.38, -0.06], [0.76, -0.34]];
-const TALL: [number, number][] = [[-0.56, 0.66], [0.08, 0.62], [0.66, 0.67], [-0.6, 0.34], [0.02, 0.27], [0.62, 0.36], [0.42, -0.02]];
+const WIDE: [number, number][] = [[-0.74, 0.5], [-0.38, 0.55], [0, 0.32], [0.37, 0.55], [0.75, 0.47], [0.38, -0.06], [0.03, -0.2], [0.76, -0.34]];
+const TALL: [number, number][] = [[-0.56, 0.66], [0.08, 0.62], [0.66, 0.67], [-0.6, 0.34], [0.02, 0.27], [0.62, 0.36], [-0.36, -0.03], [0.42, -0.02]];
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -39,7 +39,7 @@ void main() {
   int source = int(aDisc.z + 0.5);
   float r = aDisc.x, seed = aDisc.w;
 
-  /* At home: seven libraries, each its own mark. They sway but never turn their back. */
+  /* At home: eight libraries, each its own mark. They sway but never turn their back. */
   vec3 local = aHome.xyz;
   local.xz = turn(0.36 * sin(uTime * 0.55 + aDisc.z * 1.3)) * local.xz;
   local.yz = turn(0.12 * sin(uTime * 0.4 + aDisc.z)) * local.yz;
@@ -140,7 +140,7 @@ function points(total: number, marks: ReturnType<typeof markSamplers>) {
 }
 
 /**
- * "Spread across half a dozen apps", then not. Seven point clouds — one per
+ * "Spread across half a dozen apps", then not. Eight point clouds — one per
  * source — are wound groove by groove into a single record as the page scrolls,
  * and the camera drops to its surface, where the hero record's groove map stands
  * up as terrain. If that record is playing, the terrain is being written live.
@@ -208,7 +208,8 @@ export default function GatherScene({ children }: { children: ReactNode }) {
       const halfW = (halfH * width) / height;
       const tall = width / height < 0.95;
       homes = (tall ? TALL : WIDE).map(([x, y]) => [x * halfW, y * halfH, 0.001] as Vec3);
-      homeSize = Math.min(HOME_SIZE, halfW * 0.21);
+      // Tall screens stack three rows, so a mark must also leave room for the label above it.
+      homeSize = Math.min(HOME_SIZE, halfW * 0.21, tall ? halfH * 0.12 : Infinity);
     };
 
     let progress = -1;

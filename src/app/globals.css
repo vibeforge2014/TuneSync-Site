@@ -731,7 +731,7 @@ html[lang^="zh"] .hero-title { font-size: clamp(3.4rem, 6vw, 6.8rem); line-heigh
 }
 .source-rail-inner span:not(:last-child)::after { content: "✳"; color: var(--brand); }
 
-/* Gather — seven libraries wound into one record while the stage stays pinned. */
+/* Gather — eight libraries wound into one record while the stage stays pinned. */
 .gather { position: relative; height: 380vh; border-bottom: 1px solid var(--border); }
 .gather-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .gather-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -1654,6 +1654,7 @@ html.theme-anim *::after {
 }
 
 @media (max-width: 1100px) {
+  .source-rail-inner, .source-rail-inner span { gap: 1rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.75fr); }
   .hero-copy { padding-inline: 2.5rem; }
   .hero-title { font-size: clamp(3.5rem, 6.5vw, 5.6rem); }
