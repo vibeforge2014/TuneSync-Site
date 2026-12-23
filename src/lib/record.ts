@@ -5,7 +5,7 @@ import { prefersReducedMotion } from "./spring";
  * The one record on the page. It owns the physics (motor, hand, needle), the
  * sound, and the "groove map" — a polar spectrogram the needle writes as the
  * disc turns under it. The hero draws that map as light in the vinyl and the
- * gather scene draws it as terrain, so both always show the same pressing.
+ * gather scene draws it as a waveform, so both always show the same pressing.
  */
 
 /** One revolution every 34 s when nobody is playing it. Degrees per ms. */
